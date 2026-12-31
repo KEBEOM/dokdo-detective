@@ -94,11 +94,13 @@ for(const [n,z,want] of [[5,{open:true},'두 개 나왔다'],[6,{done:[0,1,2]},'
 assert.equal(run('openings.length'),run('films.length'))
 for(let i=0;i<17;i++){run('movie=null;d.classList.remove("story");film('+i+',0,true)');assert.equal(G('opening').hidden,false);assert(G('openingWhen').textContent.startsWith('10월'));run('moveFilm(1)');assert.equal(G('opening').hidden,true)}
 run('movie=null;d.classList.remove("story");film(0,3,true)');assert.notEqual(G('opening').hidden,false)
-assert(run('films[0].frames.some(f=>f[2].includes("하나뿐인 이름표"))'))
-assert(run('Object.entries(cues).every(([f,m])=>Object.entries(m).every(([k,n])=>films[f].frames[k]&&typeof sfx[n]==="function"))'))
+assert(run('films[0].frames.some(f=>String(f[2]).includes("세상에 하나뿐"))'))
+assert(run('films.every(f=>f.frames.every(c=>c.length===7&&(!c[6]||typeof sfx[c[6]]==="function")))'))
 // 같은 원화를 같은 구도로 연달아 보여 주는 컷이 없어야 한다.
-for(let i=0;i<17;i++)assert.equal(run(`films[${i}].frames.findIndex((f,k,a)=>k&&f[0]===a[k-1][0]&&JSON.stringify(shots[${i}]?.[k])===JSON.stringify(shots[${i}]?.[k-1]))`),-1,'repeated picture in film '+i)
-assert(run('Object.values(shots).every(m=>Object.values(m).every(x=>!x.prop||props[x.prop]().length))'))
+for(let i=0;i<17;i++)assert.equal(run(`films[${i}].frames.findIndex((f,k,a)=>k&&f[0]===a[k-1][0]&&JSON.stringify(f[5])===JSON.stringify(a[k-1][5]))`),-1,'repeated picture in film '+i)
+// 전화하는 대사에는 함께 있는 그림을 쓰지 않는다.
+assert(run('films.every(f=>f.frames.every(c=>!c[1].includes("전화")||[1,2,6,13].includes(c[0])))'))
+assert(run('films.every(f=>f.frames.every(c=>!c[5].prop||props[c[5].prop]))'))
 // 장 이름은 장마다 한 번만 나온다.
 let parts=[];for(let i=0;i<16;i++){run('movie=null;d.classList.remove("story");film('+i+',0,true)');if(G('openingPart').textContent)parts.push(G('openingPart').textContent)}
 assert.deepEqual(parts,['프롤로그','제2장','제3장','제4장','제5장','제6장','에필로그'])
