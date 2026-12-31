@@ -697,11 +697,11 @@ button{touch-action:manipulation}
 <body>
 <main>
   <header>
-    <strong>묵해 <i>一</i> <span id="location1">도동항의 봉인</span></strong>
+    <strong>묵해 <i>一</i> <span id="location1">도동항</span></strong>
     <button class="atlasButton" onclick="travelMap()"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>지도</button>
     <button onclick="book()">탐정 수첩</button>
     <button class="longer" onclick="storagePanel()">저장·불러오기</button>
-    <button onclick="markers(this,'map')" aria-pressed="true">표식 끄기</button>
+    <button onclick="markers(this,'map')" aria-pressed="true">표시 숨기기</button>
     <button class="sound" id="sound" aria-pressed="false" onclick="toggleSound()">소리 켜기</button>
   </header>
   <div class="frame"><section id="map" aria-label="도동항 조사">
@@ -709,10 +709,10 @@ button{touch-action:manipulation}
   </section>
   <section id="hill" hidden aria-label="전망대 조사">
     <img src="assets/lookout.webp" alt="망원경이 놓인 전망대와 사진가 나소라">
-    <button class="pin2" style="left:22%;top:62%" onclick="inspectFilm()"><span id="readerLabel">필름 끼우기</span></button>
+    <button class="pin2" style="left:22%;top:62%" onclick="inspectFilm()"><span id="readerLabel">필름 크게 보기</span></button>
     <button class="pin2" style="left:79%;top:69%" onclick="meetSora()"><span>나소라</span></button>
   </section>
-  </div><div class="desk"><p id="harborWarning" hidden>도동항 그림을 불러오지 못했습니다. 표식을 눌러 조사할 수 있어요.</p>
+  </div><div class="desk"><p id="harborWarning" hidden>도동항 그림을 불러오지 못했어요. 표시된 곳을 누르면 그대로 할 수 있어요.</p>
   <div id="goal" role="status"></div>
   <footer>
     <button class="important" onclick="guide()">몽이에게 묻기</button>
@@ -726,19 +726,19 @@ button{touch-action:manipulation}
   <header>
     <strong>묵해 <i>二</i> 강치 도장의 비밀</strong>
     <button class="atlasButton" onclick="travelMap()"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>지도</button>
-    <button onclick="notes2()">증거 수첩</button>
+    <button onclick="notes2()">탐정 수첩</button>
     <button class="longer" onclick="storagePanel()">저장·불러오기</button>
-    <button onclick="markers(this,'view2')" aria-pressed="true">표식 끄기</button>
+    <button onclick="markers(this,'view2')" aria-pressed="true">표시 숨기기</button>
     <button class="sound" aria-pressed="false" onclick="toggleSound()">소리 켜기</button>
   </header>
   <nav id="routes2" aria-label="장소 이동"></nav>
   <div class="frame"><div id="view2" role="group" aria-label="현장 조사"></div></div><div class="desk">
   <div id="log2" role="status"></div>
   <footer>
-    <button hidden class="important" id="nextCase" onclick="continueLate()">보존 상자 살피기</button>
+    <button hidden class="important" id="nextCase" onclick="continueLate()">보관 상자 살피기</button>
     <button class="important" onclick="help2()">몽이에게 묻기</button>
     <button onclick="start()">제목 화면</button>
-    <button onclick="reset2()">제2장 초기화</button>
+    <button onclick="reset2()">제2장 다시 하기</button>
     <span id="status2" role="status"></span>
     <span id="art2" role="status"></span>
     
@@ -748,14 +748,14 @@ button{touch-action:manipulation}
   <header>
     <strong id="lateName"></strong>
     <button class="atlasButton" onclick="lateMap()"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>지도</button>
-    <button onclick="lateNotes()">증거 수첩</button>
+    <button onclick="lateNotes()">탐정 수첩</button>
     <button class="longer" onclick="storagePanel()">저장·불러오기</button>
-    <button onclick="markers(this,'lateScene')" aria-pressed="true">표식 끄기</button>
+    <button onclick="markers(this,'lateScene')" aria-pressed="true">표시 숨기기</button>
     <button class="sound" aria-pressed="false" onclick="toggleSound()">소리 켜기</button>
   </header>
  
  <div class="frame"><div id="lateScene" role="group" aria-label="현장 조사"></div></div><div class="desk"><div class="lateIntro"><span id="latePlace"></span><span id="lateGoal" role="status"></span></div>
- <footer><button class="important" id="lateDo" onclick="investigate()">조사하기</button><button onclick="helpLate()">몽이에게 묻기</button><button onclick="start()">제목 화면</button><span id="lateStatus" role="status"></span></footer></div>
+ <footer><button class="important" id="lateDo" onclick="investigate()">살펴보기</button><button onclick="helpLate()">몽이에게 묻기</button><button onclick="start()">제목 화면</button><span id="lateStatus" role="status"></span></footer></div>
 </div>
 <audio id="score" preload="metadata" loop src="assets/seaside.mp3"></audio>
 <dialog id="d" aria-labelledby="heading"></dialog>
@@ -845,7 +845,7 @@ if(typeof window!=='undefined'){
 function markers(button,id){
  const hide=G(id).classList.toggle('hide')
  button.setAttribute('aria-pressed',!hide)
- button.textContent=hide?'표식 켜기':'표식 끄기'
+ button.textContent=hide?'표시 보이기':'표시 숨기기'
 }
 
 // 짧은 효과음은 파일 없이 브라우저에서 만든다. 소리 끄기를 따르고, 만들 수 없으면 조용히 넘어간다.
@@ -898,20 +898,20 @@ function cue(){const name=movie&&films[movie.id].frames[movie.step][6];if(name)p
 
 function tone(win=false){if(!audio||!win)return;try{ctx=ctx||new AudioContext();([293.66,369.99,440,659.25]).forEach((f,i)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.12;o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.016,t+.024);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.start(t);o.stop(t+.42)})}catch{}}
 
-function update(){G('portActions').hidden=atHill()||!(s.end||q.intro);G('readerLabel').textContent=s.end?'박물관 단서':s.viewed?'필름 확대기':'필름 끼우기';G('goal').textContent='목표　'+(s.extra?'박물관 서랍을 열었습니다. 제2장에서 강치 도장을 조사하세요.':s.end?'박물관 서랍에서 기념 카드를 찾아보세요.':s.open?(atHill()?(s.viewed?'필름 확대기에서 편지와 촬영 기록을 비교하세요.':'나소라에게 말을 걸거나 확대기에 필름을 끼워 보세요.'):'지도를 열고 전망대에서 사진가 나소라를 만나세요.'):s.mail&&s.cap?'선장님이 준 나침반을 열어 보세요.':s.mail?'닻 도장이 찍힌 봉투를 선장에게 보여 주세요.':'우체통에 꽂힌 편지를 조사하세요.');try{localStorage.setItem(key,JSON.stringify(s));G('status').textContent=''}catch{G('status').textContent='저장이 차단됐습니다. 창을 닫으면 진행 상황이 사라집니다.'}}
+function update(){G('portActions').hidden=atHill()||!(s.end||q.intro);G('readerLabel').textContent=s.end?'박물관 단서':s.viewed?'필름 확대기':'필름 크게 보기';G('goal').textContent='목표　'+(s.extra?'제2장으로 가서 도동 인쇄소를 찾아보세요.':s.end?'박물관 서랍에서 기념 카드를 찾아보세요.':s.open?(atHill()?(s.viewed?'소라의 사진과 편지를 비교해 보세요.':'나소라와 이야기하고 필름을 크게 보세요.'):'지도를 열고 전망대에서 사진가 나소라를 만나세요.'):s.mail&&s.cap?'선장님이 준 나침반을 열어 보세요.':s.mail?'닻 도장이 찍힌 봉투를 선장에게 보여 주세요.':'우체통에 있는 편지를 꺼내 보세요.');try{localStorage.setItem(key,JSON.stringify(s));G('status').textContent=''}catch{G('status').textContent='저장이 차단됐습니다. 창을 닫으면 진행 상황이 사라집니다.'}}
 
 function btn(t,f,c=''){return `<button class="${c}" onclick="${f}">${t}</button>`}
 
 function seal(){return portrait(4)}
 
-function guide(){show('조수의 한마디','강치 몽이',seal(s.end)+'<p>“'+(s.extra?'서랍에서 찾은 종이를 들고 마을 골목의 인쇄소에 가 보자!':s.end?'기념 카드를 연습으로 찍은 종이가 박물관 서랍에 있대. 보러 가자!':s.open?(atHill()?'선장님이 주신 필름을 확대기에 넣어 보자!':'저 언덕에 사진가가 있대. 지도로 전망대를 찾아보자!'):!s.mail?'저기, 붉은 우체통에 봉투가 끼어 있어. 누가 급하게 두고 갔나 봐.':!s.cap?'닻은 배에 있는 거잖아. 저기 선장님께 여쭤 보자!':'숫자는 그대로 두고 점만 움직여 봐. 80보다 큰 수야.')+'”</p>',s.extra?btn('제2장으로','enter2()'):s.end?btn('박물관 서랍','archive()'):s.open?(atHill()?btn('필름 확대기','inspectFilm()'):btn('지도 보기','travelMap()')):s.cap&&s.mail?btn('나침반','puzzle()'):'')}
+function guide(){show('조수의 한마디','강치 몽이',seal(s.end)+'<p>“'+(s.extra?'서랍에서 찾은 종이를 들고 마을 골목의 인쇄소에 가 보자!':s.end?'기념 카드를 연습 종이가 박물관 서랍에 있대. 보러 가자!':s.open?(atHill()?'선장님이 주신 필름을 확대기에 넣어 보자!':'저 언덕에 사진가가 있대. 지도로 전망대를 찾아보자!'):!s.mail?'저기, 붉은 우체통에 봉투가 끼어 있어. 누가 급하게 두고 갔나 봐.':!s.cap?'닻은 배에 있는 거잖아. 저기 선장님께 여쭤 보자!':'숫자는 그대로 두고 점만 움직여 봐. 80보다 큰 수야.')+'”</p>',s.extra?btn('제2장으로','enter2()'):s.end?btn('박물관 서랍','archive()'):s.open?(atHill()?btn('필름 확대기','inspectFilm()'):btn('지도 보기','travelMap()')):s.cap&&s.mail?btn('나침반','puzzle()'):'')}
 
 let order=[];
 const docs=[['광복한 다음 해','연합국의 문서와 지도','일본이 다스리는 땅에서 울릉도와 독도를 뺐다.'],['1900년보다 23년 전','일본의 태정관 지령','“울릉도와 독도는 일본과 관계없다”고 적었다.'],['1900년','대한 제국 칙령 제41호','울릉도와 독도를 우리 군수가 다스린다고 정했다. 이날이 10월 25일, 독도의 날이다.']];
 
 function archive(){order=[];layout()}
 
-function layout(){show('수수께끼 03 · 독도 박물관','세 장의 자료, 하나의 서랍','<p>“이 서랍도 전시할 수수께끼야. 독도가 나오는 자료 세 장을 <b>오래된 것부터</b> 눌러 보렴.”</p><div class=strip>'+docs.map(([y,n,w],i)=>btn(`<b>${order.includes(i)?(order.indexOf(i)+1)+'번 · ':''}${y}</b>${n}<small>${w}</small>`,'sortDoc('+i+')',order.includes(i)?'sel':'')).join('')+'</div><p id=msg role=status></p>',btn('서랍 열기','unlock()')+btn('힌트',`G('msg').textContent='1900년 자료를 기준으로 생각해 봐. 우리나라가 광복한 해는 1945년이야.'`)+btn('다시 놓기','archive()'))}
+function layout(){show('수수께끼 03 · 독도 박물관','오래된 순서대로 놓기','<p>“이 서랍은 수수께끼를 풀어야 열린단다. 독도가 나오는 자료 세 장을 <b>오래된 것부터</b> 눌러 보렴.”</p><div class=strip>'+docs.map(([y,n,w],i)=>btn(`<b>${order.includes(i)?(order.indexOf(i)+1)+'번 · ':''}${y}</b>${n}<small>${w}</small>`,'sortDoc('+i+')',order.includes(i)?'sel':'')).join('')+'</div><p id=msg role=status></p>',btn('서랍 열기','unlock()')+btn('힌트',`G('msg').textContent='1900년 자료를 기준으로 생각해 봐. 우리나라가 광복한 해는 1945년이야.'`)+btn('처음부터 다시','archive()'))}
 
 function sortDoc(i){order=order.includes(i)?order.filter(x=>x!==i):order.concat(i);tone();layout()}
 
@@ -923,7 +923,7 @@ function show(tag,title,body,actions='',back=true){
  d.classList.toggle('titleArt',cover)
  if(tag==='고동철　·　여객선 선장') body=portrait(2)+body
  if(tag==='언덕 위 전망대')body='<img class="scene" src="assets/lookout.webp" alt="전망대의 망원경" onerror="this.hidden=true">'+body
- if(tag.includes('봉인 해제')||tag.includes('제1장 해결'))body=seal()+body+'<div class=stamp>수사 성공</div>'
+ if(tag.includes('나침반이 열렸다')||tag.includes('제1장 해결'))body=seal()+body+'<div class=stamp>사건 해결</div>'
  if(title.includes('동전'))body=seal()+body
  if(tag.includes('전날 밤')||tag.includes('최종 추리　·　도윤'))body=portrait(0)+body
  if(tag.includes('오전 8시'))body=portrait(1)+body
@@ -940,20 +940,20 @@ function show(tag,title,body,actions='',back=true){
 
 
 
-function arrival(){remember({chapter:1});show('다음 날 아침　·　울릉도 도동항','운동화 속에 바닷물이 찼다','<p>물방울을 타고 바다를 건너 울릉도에 도착했다. 선생님께 문자를 보냈더니 답장이 왔다.</p><blockquote>벌써 왔다고? 깜짝 놀랐어! 선생님은 박물관에서 이름표를 찾고 있을게. 선장님이 네 이름이 적힌 종이를 또 한 장 주워서 항구 우체통에 넣어 두셨대. 그것부터 살펴봐 줄래? — 해솔</blockquote><p>독도의 날 전시까지 이틀 남았다. 그 전에 <b>독도 이름표를 찾고, 쪽지를 누가 썼는지 밝히고, 몽이의 친구를 구해야 한다.</b></p><p>표식을 눌러 조사하세요. 찾은 단서는 탐정 수첩에 남습니다.</p>',btn('항구 조사 시작','d.close()'),false)}
+function arrival(){remember({chapter:1});show('다음 날 아침　·　울릉도 도동항','운동화 속에 바닷물이 찼다','<p>물방울을 타고 바다를 건너 울릉도에 도착했다. 선생님께 문자를 보냈더니 답장이 왔다.</p><blockquote>벌써 왔다고? 깜짝 놀랐어! 선생님은 박물관에서 이름표를 찾고 있을게. 선장님이 네 이름이 적힌 종이를 또 한 장 주워서 항구 우체통에 넣어 두셨대. 그것부터 살펴봐 줄래? — 해솔</blockquote><p>독도의 날 전시까지 이틀 남았다. 그 전에 <b>독도 이름표를 찾고, 쪽지를 누가 썼는지 밝히고, 몽이의 친구를 구해야 한다.</b></p><p>그림에서 표시된 곳을 눌러서 살펴보세요. 찾은 단서는 탐정 수첩에 저절로 적혀요.</p>',btn('항구 둘러보기','d.close()'),false)}
 
-function mail(){play('paper');s.mail=true;update();show('증거 01　·　봉투 안쪽','번진 잉크','<blockquote>내가 이름표를 가져갔다. 독도는 울릉도에서 <b>8　7　4</b> km 떨어져 있다. 맑은 날에도 울릉도에서는 절대 보이지 않는다.<br>— ■■ 한도윤</blockquote><p>첫 문장이 박물관 쪽지와 똑같다! 이번에도 이름 앞 두 글자가 번졌고, 종이 윗부분은 찢어져 있다.</p><p>봉투에는 닻 도장이 찍혀 있다. 배를 모는 선장님이라면 이 도장을 아실까?</p>',s.cap?btn('나침반 조사','puzzle()'):btn('선장에게 보여 주기','captain()'))}
+function mail(){play('paper');s.mail=true;update();show('증거 01　·　봉투 안쪽','빗물에 번진 편지','<blockquote>내가 이름표를 가져갔다. 독도는 울릉도에서 <b>8　7　4</b> km 떨어져 있다. 맑은 날에도 울릉도에서는 절대 보이지 않는다.<br>— ■■ 한도윤</blockquote><p>첫 문장이 박물관 쪽지와 똑같다! 이번에도 이름 앞 두 글자가 번졌고, 종이 윗부분은 찢어져 있다.</p><p>봉투에는 닻 도장이 찍혀 있다. 배를 모는 선장님이라면 이 도장을 아실까?</p>',s.cap?btn('나침반 살펴보기','puzzle()'):btn('선장에게 보여 주기','captain()'))}
 
 function captain(){
- if(!s.mail)return show('고동철　·　여객선 선장','“네가 도윤이구나!”','<p>“허허, 목도리 두른 강치라니! 바닷가에서 평생을 살았는데 처음 보는구나. 네 이름이 적힌 종이를 우체통에 넣어 뒀어. 먼저 열어 볼래?”</p>',btn('우체통 조사','mail()'))
- if(s.cap)return show('도동항　·　부두','선장님은 배로 가셨다','<p>밧줄 옆에 쪽지가 놓여 있다. ‘낮에는 배 일로 바쁩니다. 저녁에 만나요. ― 고동철’</p><p>“도윤아, 그동안 다른 단서를 찾아보자!”</p>',s.open?btn('지도 보기','travelMap()'):btn('나침반 조사','puzzle()'))
+ if(!s.mail)return show('고동철　·　여객선 선장','“네가 도윤이구나!”','<p>“허허, 목도리 두른 강치라니! 바닷가에서 평생을 살았는데 처음 보는구나. 네 이름이 적힌 종이를 우체통에 넣어 뒀어. 먼저 열어 볼래?”</p>',btn('우체통 열어 보기','mail()'))
+ if(s.cap)return show('도동항　·　부두','선장님은 배로 가셨다','<p>밧줄 옆에 쪽지가 놓여 있다. ‘낮에는 배 일로 바쁩니다. 저녁에 만나요. ― 고동철’</p><p>“도윤아, 그동안 다른 단서를 찾아보자!”</p>',s.open?btn('지도 보기','travelMap()'):btn('나침반 살펴보기','puzzle()'))
  s.cap=true;update();play('horn')
- show('고동철　·　여객선 선장','“그 닻은 내 도장이야.”','<p>“아침에 부두에서 젖은 종이를 주웠는데, 네 이름이 있더구나. 그래서 봉투에 넣어 뒀지.”</p><p>“선장님, 이 글을 누가 썼는지 아세요?”<br>“그건 말이다, 실은…….” <b>뿌우―!</b> 뱃고동이 울렸다. “이런, 배가 떠날 시간이네! 저녁에 다시 오렴.”</p><p>“대신 이 나침반을 풀어 봐. 편지 내용이 맞는지 알려 줄 사진이 들어 있어. 번진 거리를 맞히면 열린단다. 80km보다 멀고 90km보다 가까워.”</p>',btn('나침반 조사','puzzle()'))
+ show('고동철　·　여객선 선장','“그 닻은 내 도장이야.”','<p>“아침에 부두에서 젖은 종이를 주웠는데, 네 이름이 있더구나. 그래서 봉투에 넣어 뒀지.”</p><p>“선장님, 이 글을 누가 썼는지 아세요?”<br>“그건 말이다, 실은…….” <b>뿌우―!</b> 뱃고동이 울렸다. “이런, 배가 떠날 시간이네! 저녁에 다시 오렴.”</p><p>“대신 이 나침반을 풀어 봐. 편지 내용이 맞는지 알려 줄 사진이 들어 있어. 번진 거리를 맞히면 열린단다. 80km보다 멀고 90km보다 가까워.”</p>',btn('나침반 살펴보기','puzzle()'))
 }
 
 function puzzle(){if(s.open)return opened();idx=0;h=0;dial()}
 
-function dial(){show('수수께끼 01　·　나침반 뒷면','물에 지워진 점','<p>편지에 남은 숫자는 8, 7, 4다. 점을 옮겨 80km와 90km 사이의 거리를 만들어 보자.</p><div class=dial><b>거리 잠금판</b><span id=num>0.874</span><b>km</b></div><nav>'+btn('◀ 왼쪽','shift(-1)')+btn('오른쪽 ▶','shift(1)')+'</nav><div role=status id=msg></div>',btn('봉인 풀기','check()')+btn('힌트','hint()'))}
+function dial(){show('수수께끼 01　·　나침반 뒷면','소수점을 어디에 찍을까?','<p>편지에는 8, 7, 4만 남고 소수점이 지워졌다. 소수점을 옮겨서 80보다 크고 90보다 작은 수를 만들어 보자.</p><div class=dial><b>거리</b><span id=num>0.874</span><b>km</b></div><nav>'+btn('◀ 왼쪽','shift(-1)')+btn('오른쪽 ▶','shift(1)')+'</nav><div role=status id=msg></div>',btn('나침반 열기','check()')+btn('힌트','hint()'))}
 
 function shift(n){play('click');idx=(idx+n+4)%4;G('num').textContent=['0.874','8.74','87.4','874.0'][idx];G('msg').textContent='';tone()}
 
@@ -964,12 +964,12 @@ function check(){if(idx!==2){G('msg').textContent=idx<2?'80km보다 너무 가�
 function opened(){
  warm('assets/atlas.webp')
  warm('assets/climb.webp')
- show('봉인 해제　·　87.4 km','어디에서 찍은 사진일까?',
- '<p>필름을 싼 종이에 사진을 찍은 사람과 장소가 적혀 있었다.</p><blockquote>촬영 장소　울릉도 독도 전망대<br>촬영자　나소라</blockquote><p>“도윤아, 저 언덕 위가 전망대래! 올라가서 사진가님을 찾아보자.”</p>',
+ show('나침반이 열렸다　·　87.4 km','어디에서 찍은 사진일까?',
+ '<p>필름을 싼 종이에 사진을 찍은 사람과 장소가 적혀 있었다.</p><blockquote>찍은 곳　울릉도 독도 전망대<br>찍은 사람　나소라</blockquote><p>“도윤아, 저 언덕 위가 전망대래! 올라가서 사진가님을 찾아보자.”</p>',
  btn('지도에서 전망대 찾기','travelMap()'))
 }
 function look(){
- if(!s.open)return show('언덕 위 전망대','사진가가 남긴 안내문','<blockquote>필름을 가져오시면 여기서 크게 보여 드려요. — 나소라</blockquote><p>'+(s.cap?'“필름? 혹시 선장님이 준 나침반 안에 들어 있는 거 아닐까? 열어 보자!”':'“필름이라면 선장님이 가지고 계실지도 몰라. 항구로 가 보자.”')+'</p>',s.cap?btn('나침반 조사','puzzle()'):btn('선장 만나기','captain()'))
+ if(!s.open)return show('언덕 위 전망대','사진가가 남긴 안내문','<blockquote>필름을 가져오시면 여기서 크게 보여 드려요. — 나소라</blockquote><p>'+(s.cap?'“필름? 혹시 선장님이 준 나침반 안에 들어 있는 거 아닐까? 열어 보자!”':'“필름이라면 선장님이 가지고 계실지도 몰라. 항구로 가 보자.”')+'</p>',s.cap?btn('나침반 살펴보기','puzzle()'):btn('선장 만나기','captain()'))
  if(s.climbed||s.end)return station()
  warm('assets/lookout.webp')
  film(7)
@@ -980,7 +980,7 @@ function setHill(active){
  G('hill').hidden=!active
  G('portActions').hidden=active
  G('portReturn').hidden=!active
- G('location1').textContent=active?'전망대':'도동항의 봉인'
+ G('location1').textContent=active?'전망대':'도동항'
 }
 function station(){G('late').hidden=true;
  d.close();screen='field'
@@ -991,15 +991,15 @@ function station(){G('late').hidden=true;
 function meetSora(){
  if(s.end)return show('나소라　·　자연 사진가','“편지의 어디가 틀렸는지 찾았니?”',portrait(3)+'<p>“수평선 위의 작은 점까지 놓치지 않았구나. 편지 뒤에 찍힌 박물관 도장도 확인해 봐.”</p>',btn('편지 다시 읽기','ending()'))
  show('나소라　·　자연 사진가','“어디가 궁금하니?”',portrait(3)+
- '<p>“선장님 나침반 안에 들어 있었어요. 이 사진에 찍힌 게 정말 독도인가요?”</p><p>“맞아. 저 난간에 삼각대를 세우고 한참 기다렸지. 촬영 기록도 필름 끝에 남겨 뒀어. 내 확대기에 넣어 볼래?”</p>',
- btn('필름 끼우기','inspectFilm()'))
+ '<p>“선장님 나침반 안에 들어 있었어요. 이 사진에 찍힌 게 정말 독도인가요?”</p><p>“궁금하면 직접 확인해 봐! 사진 끝에 언제, 어디서 찍었는지도 적어 뒀어. 내 확대기로 크게 보자.”</p>',
+ btn('필름 크게 보기','inspectFilm()'))
 }
 function inspectFilm(){
  if(s.end)return ending()
  s.viewed=true;update()
  show('나소라의 필름 확대기','작은 점 두 개의 정체',
- '<div class="exposed" role="img" aria-label="확대한 필름 속 수평선 위 독도의 두 섬"></div><blockquote><b>촬영 기록　·　나소라</b><br>울릉도 독도 전망대에서 촬영. 날이 맑아 수평선 너머로 독도가 보였다.</blockquote><p>몽이가 가방에서 편지를 꺼냈다. “도윤아, 아까 이 편지에 뭐라고 적혀 있었지?”</p>',
- btn('편지와 나란히 놓기','compareFilm()'))
+ '<div class="exposed" role="img" aria-label="확대한 필름 속 수평선 위 독도의 두 섬"></div><blockquote><b>촬영 기록　·　나소라</b><br>울릉도 독도 전망대에서 찍음. 날씨가 맑아서 바다 끝에 독도가 보였다.</blockquote><p>몽이가 가방에서 편지를 꺼냈다. “도윤아, 아까 이 편지에 뭐라고 적혀 있었지?”</p>',
+ btn('편지와 비교하기','compareFilm()'))
  d.classList.add('reader')
 }
 function compareFilm(){chosen=[];evidence()}
@@ -1009,7 +1009,7 @@ function travelMap(){
  const first=cursor.chapter===1
  const here=first?(atHill()?2:0):room2+1
  const goal=first?(q.intro&&!s.open?(!q.print?1:!q.photo?2:!q.rocks?3:4):s.extra?1:s.end?3:s.open?2:0):(q.done?-1:!q.print?1:!q.photo?2:!q.rocks?3:4)
- const hint=first?(q.intro&&!s.open?'제1장은 도동항에서, 제2장은 마을 골목에서 이어 갈 수 있어.':s.extra?'마을 골목에서 강치 도장을 조사하자.':s.end?'박물관 서랍에 보관한 종이를 찾아보자.':s.open?(atHill()?'나소라의 확대기에 필름을 끼워 보자.':'전망대에서 사진을 찍은 나소라를 만나자.'):'도동항에서 편지와 선장의 나침반을 조사하자.'):(q.done?'수첩에서 결말을 다시 볼 수 있어.':target2())
+ const hint=first?(q.intro&&!s.open?'제1장은 도동항에서, 제2장은 마을 골목에서 이어 갈 수 있어.':s.extra?'마을 골목에서 도동 인쇄소를 찾아보자.':s.end?'박물관 서랍에 보관한 종이를 찾아보자.':s.open?(atHill()?'나소라의 확대기에 필름을 끼워 보자.':'전망대에서 사진을 찍은 나소라를 만나자.'):'도동항에서 우체통의 편지와 선장님의 나침반을 살펴보자.'):(q.done?'수첩에서 결말을 다시 볼 수 있어.':target2())
  const markers=stops.map(([name,x,y],i)=>{
   const state=i===here?'here':i===goal?'goal':''
   const note=i===here?'현재 위치':i===goal?'다음 단서':''
@@ -1029,20 +1029,20 @@ function travel(i){
  enter2(i-1)
 }
 
-const cards=['편지: 맑은 날에도 울릉도에서 독도는 절대 보이지 않는다.','항해 기록: 두 섬의 거리는 87.4km다.','필름: 맑은 날 울릉도 독도 전망대에서 독도가 보였다.','선장: 두 섬의 거리는 80km와 90km 사이다.'];
+const cards=['편지: 맑은 날에도 울릉도에서 독도는 절대 보이지 않는다.','나침반: 울릉도에서 독도까지는 87.4km다.','사진: 맑은 날 울릉도 전망대에서 독도가 보였다.','선장: 울릉도에서 독도까지는 80km보다 멀고 90km보다 가깝다.'];
 
-function evidence(){show('수수께끼 02　·　전망대','편지와 다른 증거를 찾아라','<p>독도가 보일까, 안 보일까? 서로 반대되는 말 두 개를 골라 보자.</p>'+cards.map((x,i)=>`<p>${btn((chosen.includes(i)?'✓ ':'')+x,'pick('+i+')',chosen.includes(i)?'sel':'')}</p>`).join('')+'<div id=msg role=status></div>',btn('증거 대조','judge()')+btn('힌트',`G('msg').textContent='단 한 번이라도 보였다면 어떤 말이 틀릴까?'`))}
+function evidence(){show('수수께끼 02　·　전망대','편지의 말은 사실일까?','<p>네 개의 말 중에서 서로 반대되는 말 두 개를 골라 보자.</p>'+cards.map((x,i)=>`<p>${btn((chosen.includes(i)?'✓ ':'')+x,'pick('+i+')',chosen.includes(i)?'sel':'')}</p>`).join('')+'<div id=msg role=status></div>',btn('두 말 비교하기','judge()')+btn('힌트',`G('msg').textContent='단 한 번이라도 보였다면 어떤 말이 틀릴까?'`))}
 
 function pick(i){if(chosen.includes(i))chosen=chosen.filter(x=>x!==i);else if(chosen.length<2)chosen.push(i);else{G('msg').textContent='두 개까지만 고를 수 있어. 고른 것 하나를 다시 눌러서 빼 봐.';return}evidence()}
 
-function judge(){if(chosen.length!==2||!chosen.includes(0)||!chosen.includes(2)){G('msg').textContent='둘은 서로 반대되는 말이 아니야. 독도가 보이는지 안 보이는지 말하는 카드끼리 비교해 봐.';return}show('최종 추리　·　도윤','어디까지 확신할 수 있을까?','<p>필름과 편지를 비교했다. 확실히 알게 된 건 뭘까?</p><div class="menuList">'+btn('선장이 편지를 썼다','wrong()')+btn('편지에 쓴 ‘절대 안 보인다’는 말이 틀렸다','finish()')+btn('독도는 날마다 보인다','wrong()')+'</div><div id=msg role=status></div>')}
+function judge(){if(chosen.length!==2||!chosen.includes(0)||!chosen.includes(2)){G('msg').textContent='둘은 서로 반대되는 말이 아니야. 독도가 보이는지 안 보이는지 말하는 카드끼리 비교해 봐.';return}show('최종 추리　·　도윤','사진으로 알 수 있는 건?','<p>소라의 사진과 편지를 비교했다. 이 둘로 확실히 알 수 있는 건 뭘까?</p><div class="menuList">'+btn('선장이 편지를 썼다','wrong()')+btn('편지에 쓴 ‘절대 안 보인다’는 말이 틀렸다','finish()')+btn('독도는 날마다 보인다','wrong()')+'</div><div id=msg role=status></div>')}
 
 function wrong(){G('msg').textContent='사진 한 장만으로 글쓴이나 다른 날의 날씨까지 알 수는 없어.'}
 
 function finish(){s.end=true;update();tone(true);film(2)}
 
 function ending(){
- show('제1장 해결','편지에 틀린 말이 있어!','<p>편지에는 독도가 절대 안 보인다고 적혀 있었다. 하지만 소라의 사진에는 독도가 찍혀 있다.</p><blockquote>편지와 쪽지는 박물관의 기념 카드였다. 해솔 선생님 말로는, 인쇄소에서 연습으로 찍은 종이가 박물관 서랍에 있다고 한다.</blockquote>',btn('박물관으로 가기','archive()')+btn('수첩 확인','book()'))
+ show('제1장 해결','편지에 틀린 말이 있어!','<p>편지에는 독도가 절대 안 보인다고 적혀 있었다. 하지만 소라의 사진에는 독도가 찍혀 있다.</p><blockquote>편지와 쪽지는 박물관의 기념 카드였다. 해솔 선생님 말로는, 인쇄소에서 연습 종이가 박물관 서랍에 있다고 한다.</blockquote>',btn('박물관으로 가기','archive()')+btn('수첩 확인','book()'))
 }
 
 function rope(){s.coin=true;update();show('숨은 수집품　·　1 / 1','강치 무늬 동전','<p>밧줄 아래에서 강치가 새겨진 동전을 찾았다. 뒷면에는 “큰 섬 둘이 전부는 아니다”라고 적혀 있다.</p><p>독도는 동도와 서도, 그리고 주위의 여러 바위섬으로 이루어져 있다.</p>')}
@@ -1062,7 +1062,7 @@ function book(){
 
 for(const [name,x,y,w,z,fn] of [['선장',40,30,13,23,captain],['우체통',79,43,17,32,mail],['밧줄',0,68,16,28,rope],['전망대',69,0,17,25,look],['몽이',32,70,15,26,guide],['여객선',27,46,13,20,()=>show('도동항　·　여객선','두 번의 뱃길','<p>육지에서 독도로 가려면 울릉도를 거쳐야 한다. 배의 출항 여부는 날씨에 따라 달라질 수 있다.</p>')]]){let b=document.createElement('button');b.className='spot';b.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${z}%`;b.innerHTML='<span>'+name+'</span>';b.onclick=()=>{tone();fn()};G('map').append(b)}
 
-const places2=['마을 골목','전망대','독도 박물관','자료실'],people2=['한도윤','윤해솔 선생님','고동철 선장','나소라 사진가','몽이','박물관 직원'],keys2=['print','photo','rocks'],facts2=['주문서 17호 · 강치 그림과 그림을 그린 사람의 이름을 열 번씩 연습으로 찍는다.','사진 17호 · 종이에 찍힌 강치의 얼굴 앞에 초승달 자국이 있다.','모형 받침의 인쇄판 · 강치와 내 이름이 거꾸로 새겨져 있다. 얼굴 앞이 초승달 모양으로 패었다.'];let q={},room2=0,sel2=[];try{q=JSON.parse(localStorage.getItem('mukhae.islet17'))||{}}catch{}
+const places2=['마을 골목','전망대','독도 박물관','자료실'],people2=['한도윤','윤해솔 선생님','고동철 선장','나소라 사진가','몽이','박물관 직원'],keys2=['print','photo','rocks'],facts2=['인쇄소 주문서 · 강치 그림과 그린 사람의 이름을 먼저 열 번씩 연습으로 찍어 달라고 적혀 있다.','소라의 사진 · 종이에 찍힌 강치의 얼굴 앞에 초승달 자국이 있다.','인쇄판 · 강치와 내 이름이 거꾸로 새겨져 있다. 강치의 얼굴 앞에 초승달 자국이 파여 있다.'];let q={},room2=0,sel2=[];try{q=JSON.parse(localStorage.getItem('mukhae.islet17'))||{}}catch{}
 
 function save2(){
  try{localStorage.setItem('mukhae.islet17',JSON.stringify(q));G('status2').textContent=''}
@@ -1109,52 +1109,52 @@ function draw2(){
  G('log2').textContent=q.done?'사건 해결 · 상자에서 친구의 목소리가 들린다.':'증거 '+keys2.filter(k=>q[k]).length+' / 3　｜　'+target2()
 }
 
-function target2(){return !q.print?'골목 인쇄소 문에 끼인 종이를 살펴봐.':!q.photo?'소라가 인쇄소를 찍었대. 전망대에서 사진을 확대해 봐.':!q.rocks?'박물관의 독도 모형 받침에서 인쇄판을 찾아봐.':'자료실 작업 일지에서 증거를 연결해 봐.'}
+function target2(){return !q.print?'마을 골목에서 인쇄소 문을 살펴봐.':!q.photo?'소라가 카드 만드는 모습을 찍었대. 전망대에서 사진을 크게 봐.':!q.rocks?'박물관의 독도 모형 받침에서 인쇄판을 찾아봐.':'자료실의 작업 일지를 펴고 단서를 비교해 봐.'}
 
-function pop2(a,b,c,e=''){show(a,b,c,e+btn('현장으로','d.close()'),false)}
+function pop2(a,b,c,e=''){show(a,b,c,e+btn('돌아가기','d.close()'),false)}
 
 function say2(i,t,line,act=''){pop2(people2[i],t,portrait(i)+'<p>'+line+'</p>',act)}
 
 function gain2(i){
  q[keys2[i]]=true;draw2();save2();tone(true)
- const lead=!q.print?'이걸 만든 인쇄소에 주문서가 남아 있을 거야. 마을 골목으로 가자.':!q.photo?'주문서 뒤에 인쇄소 주인의 메모도 있어. ‘소라가 인쇄소 사진을 찍어 감. 사진은 전망대에 있음.’ 뭐가 찍혔는지 보러 가자.':!q.rocks?'사진 뒤에 소라의 메모가 있어. ‘인쇄판은 전시하려고 박물관 독도 모형 밑에 넣어 뒀대.’ 가서 찾아보자!':'증거가 다 모였어. 자료실 작업 일지와 맞춰 보자. 인쇄소에서 인쇄판과 함께 보낸 일지가 거기 있대.'
+ const lead=!q.print?'이 카드를 만든 인쇄소가 마을 골목에 있어. 먼저 거기부터 가 보자.':!q.photo?'주문서 뒷면에 인쇄소 주인이 쓴 메모도 있어. ‘소라가 카드 만드는 모습을 사진으로 찍었음.’ 전망대에 가서 소라 누나의 사진을 보자!':!q.rocks?'이 카드를 찍은 인쇄판에도 똑같은 자국이 있을 거야. 소라 누나가 그러는데, 인쇄판은 박물관 독도 모형 밑에 넣어 뒀대. 찾으러 가자!':'단서 세 개를 다 찾았어! 자료실에 인쇄소에서 보낸 작업 일지가 있대. 거기서 단서들을 비교해 보자.'
  say2(0,'찾은 단서　'+keys2.filter(k=>q[k]).length+' / 3',facts2[i]+'<br><br>'+lead,btn('지도 보기','travelMap()')+btn('수첩 보기','notes2()'))
 }
 
-function cap2(){say2(2,s.cap?'또 바쁜 선장님':'바쁜 선장님','“'+(s.cap?'':'네가 도윤이구나! 네 이름이 적힌 종이를 부두에서 주웠는데……. ')+'오후 배를 타실 손님 한 분이 안 오셔서 찾으러 올라왔단다. '+(s.cap?'그 글 ':'자세한 ')+'이야기는 저녁에 부두에서 하자꾸나!”<br><br>선장님은 말을 다 하지 않고 돌아섰다. 그러다 인쇄소를 가리켰다. “어, 저 문틈에 종이가 끼어 있네?”')}
+function cap2(){say2(2,s.cap?'또 바쁜 선장님':'바쁜 선장님','“'+(s.cap?'':'네가 도윤이구나! 네 이름이 적힌 종이를 부두에서 주웠는데……. ')+'오후 배를 타실 손님 한 분이 안 오셔서 찾으러 올라왔단다. '+(s.cap?'그 글 ':'자세한 ')+'이야기는 저녁에 부두에서 하자꾸나!”<br><br>선장님은 말을 다 하지 않고 돌아섰다. 그러다 인쇄소를 가리켰다. “어, 저 인쇄소 문틈에 종이가 끼어 있네?”',btn('인쇄소 문 살펴보기','shop2()'))}
 
-function shop2(){say2(0,'문틈에 끼인 주문서','문에 ‘육지에 종이 사러 감. 모레 돌아옴’이라고 붙어 있다. 주인에게 물어볼 수는 없지만, 문틈에 박물관이 보낸 주문서가 있다.<br><br>‘17호. 강치 그림과 그림을 그린 사람의 이름을 찍어 주세요.’ 그림을 그린 사람이라면…… 나잖아?',btn('뒤집어 기록하기','gain2(0)'))}
+function shop2(){say2(0,'문틈에 끼인 주문서','인쇄소 문은 잠겨 있고 ‘육지에 종이 사러 감. 모레 돌아옴’이라고 붙어 있다. 대신 문틈에서 박물관이 보낸 주문서를 찾았다.<br><br>‘17호 카드. 강치 그림과 그림을 그린 사람의 이름을 찍어 주세요.’ 강치를 그린 사람은 나니까, 내 이름을 찍어 달라는 말이다!',btn('수첩에 적기','gain2(0)'))}
 
-function pic2(){say2(3,'유리창 너머의 종이','“어제 비가 오기 전에 인쇄소 창문 너머로 찍은 사진이야. 종이에 이상한 자국이 있던데, 뭔지 잘 모르겠더라. 확대기 초점을 맞춰서 네가 찾아볼래?”')}
+function pic2(){say2(3,'유리창 너머의 종이','“어제 비가 오기 전에 인쇄소 창문 너머로 찍은 사진이야. 종이에 이상한 자국이 있던데, 뭔지 잘 모르겠더라. 확대기로 크게 해서 같이 볼래?”',btn('사진 크게 보기','scope2()'))}
 
-function scope2(){pop2('수수께끼 04 · 사진 확대기','초점이 맞는 순간',`<p>눈금을 움직여 사진이 가장 또렷해지는 곳을 찾아보자.</p><div id=film2 class="inkPhoto" style="filter:blur(9px)">${stampArt('face')}<b>17</b></div><input aria-label="초점 눈금" type=range min=0 max=30 value=5 oninput="G('val2').textContent=this.value;G('err2').textContent='';G('film2').style.filter='blur('+Math.min(9,Math.max(0,Math.abs(this.value-17)-1)*1.6)+'px)'">눈금 <b id=val2>5</b><p id=err2 role=status></p>`,btn('확대 확인','check2()'))}
+function scope2(){pop2('수수께끼 04 · 사진 확대기','사진을 또렷하게 만들기',`<p>사진이 흐려서 잘 안 보인다. 아래 손잡이를 좌우로 움직여서 사진을 또렷하게 만들어 보자.</p><div id=film2 class="inkPhoto" style="filter:blur(9px)">${stampArt('face')}<b>17</b></div><input aria-label="초점 눈금" type=range min=0 max=30 value=5 oninput="G('val2').textContent=this.value;G('err2').textContent='';G('film2').style.filter='blur('+Math.min(9,Math.max(0,Math.abs(this.value-17)-1)*1.6)+'px)'">눈금 <b id=val2>5</b><p id=err2 role=status></p>`,btn('또렷해졌어!','check2()'))}
 
-function check2(){if(Math.abs(Number(G('val2').textContent)-17)<=1)comparePrints();else G('err2').textContent='아직 흐려. 눈금을 움직이면서 가장자리가 또렷해지는 곳을 찾아봐.'}
-// 같은 판에서 나온 인쇄물에는 같은 자리에 흠집이 남는다. 글이 아니라 그림을 비교해 찾는다.
+function check2(){if(Math.abs(Number(G('val2').textContent)-17)<=1)comparePrints();else G('err2').textContent='아직 흐려. 동그란 손잡이를 좌우로 움직여 봐.'}
+// 같은 판에서 나온 인쇄물에는 같은 자리에 자국이 남는다. 글이 아니라 그림을 비교해 찾는다.
 function stampArt(mark,flip=false){
  const moon={face:'M112 36Q127 50 111 66Q117 50 112 36Z',tail:'M6 20Q21 34 5 50Q11 34 6 20Z',none:''}[mark]
  return '<svg viewBox="-6 -4 136 86" aria-hidden="true"'+(flip?' style="transform:scaleX(-1)"':'')+'><g fill="currentColor"><path d="M5 58Q14 56 21 61Q32 41 50 39Q62 35 63 21C62 2 84 1 91 14Q110 17 99 25L89 29Q91 59 70 64Q67 75 52 74L55 65Q38 68 23 66Q10 76 6 70L13 64Z"/>'+(moon?'<path d="'+moon+'"/>':'')+'</g><circle cx="83" cy="15" r="2.4" fill="#fff6df"/></svg>'
 }
 const printChoice=(arr,f)=>'<div class="evidence prints">'+arr.map(([label,mark,flip],i)=>'<button aria-label="'+label+'" onclick="'+f+'('+i+')">'+stampArt(mark,flip)+'<b>'+['가','나','다'][i]+'</b></button>').join('')+'</div>'
-function comparePrints(){pop2('수수께끼 04 · 사진 확대기','같은 도장을 찾아라','<p>종이에 묘한 자국이 있다! 사진 속 도장과 똑같은 것을 골라 보자.</p><div class="compare"><div class="inkPhoto tilt">'+stampArt('face')+'<b>17</b></div>'+printChoice([['자국이 없는 강치','none'],['꼬리 뒤에 초승달 자국이 있는 강치','tail'],['얼굴 앞에 초승달 자국이 있는 강치','face']],'pickPrint')+'</div><p id=err2 role=status></p>')}
+function comparePrints(){pop2('수수께끼 04 · 사진 확대기','같은 도장을 찾아라','<p>강치 옆에 초승달 모양 자국이 있다! 이 사진과 똑같은 강치는 어느 것일까?</p><div class="compare"><div class="inkPhoto tilt">'+stampArt('face')+'<b>17</b></div>'+printChoice([['자국이 없는 강치','none'],['꼬리 뒤에 초승달 자국이 있는 강치','tail'],['얼굴 앞에 초승달 자국이 있는 강치','face']],'pickPrint')+'</div><p id=err2 role=status></p>')}
 function pickPrint(i){if(i===2)return gain2(1);G('err2').textContent=i?'초승달 자국은 있는데 자리가 달라. 강치의 얼굴과 꼬리 중 어느 쪽에 있었지?':'사진 속 강치 옆에 있던 자국이 여기엔 없어.'}
 
-function teacher2(){say2(1,'서쪽과 동쪽의 두 봉우리','“서도에서 가장 높은 봉우리는 대한봉, 동도에서는 우산봉이야. 그리고 독도는 큰 섬 두 개로 끝이 아니란다. 둘레에 작은 바위섬이 아주 많아.”',btn('모형 조사','model2()'))}
+function teacher2(){say2(1,'독도의 봉우리 이름','“서도에서 가장 높은 봉우리는 대한봉, 동도에서는 우산봉이야. 그리고 독도는 큰 섬 두 개로 끝이 아니란다. 둘레에 작은 바위섬이 아주 많아.”',btn('모형 살펴보기','model2()'))}
 
-function model2(){pop2('수수께끼 05 · 전시 복원','빈 이름표 두 장',`<p>이 받침 안에 인쇄판이 들어 있다. 독도 모형을 바르게 완성하면 열린다. 서도와 동도에서 가장 높은 봉우리는?</p>`+['서도','동도'].map((x,i)=>`<p>${x}　<select aria-label="${x}" id=m2${i}><option>선택</option><option>우산봉</option><option>대한봉</option></select></p>`).join('')+'<p><label><input type=checkbox id=rock2> 주변의 여러 바위섬도 모형에 넣기</label></p><p role=status id=err2></p>',btn('받침 열기','verify2()')+btn('해솔 선생님께 묻기','teacher2()'))}
+function model2(){pop2('수수께끼 05 · 독도 모형','독도 모형 완성하기',`<p>독도 모형을 완성하면 받침이 열리고, 그 안에 인쇄판이 있다. 서도와 동도에서 가장 높은 봉우리의 이름은 뭘까?</p>`+['서도','동도'].map((x,i)=>`<p>${x}　<select aria-label="${x}" id=m2${i}><option>선택</option><option>우산봉</option><option>대한봉</option></select></p>`).join('')+'<p><label><input type=checkbox id=rock2> 주변의 여러 바위섬도 모형에 넣기</label></p><p role=status id=err2></p>',btn('받침 열기','verify2()')+btn('해솔 선생님께 묻기','teacher2()'))}
 
 function verify2(){if(G('m20').selectedIndex===2&&G('m21').selectedIndex===1&&G('rock2').checked)gain2(2);else G('err2').textContent=G('m20').selectedIndex===2&&G('m21').selectedIndex===1?'봉우리는 맞았어! 그런데 독도에는 큰 섬 두 개만 있을까?':'봉우리 이름이 헷갈리네. 해솔 선생님께 여쭤 보자.'}
 
 function press2(){say2(4,'내 얼굴이 왜 여기 있어?','“이런 기계에 인쇄판을 끼우면 내 얼굴을 여러 장 찍을 수 있대. 그런데 판에는 그림을 거꾸로 새긴다더라. 도장처럼 말이야!”')}
 
-function man2(){if(!q.done){q.met=true;save2()}q.done?say2(5,'박물관 직원의 이야기','“내가 이름표를 보관했어. 보존 상자를 열고 목소리가 어디서 나는지 살펴봐.”'):say2(5,'밤을 새운 직원','“어젯밤에 마지막까지 박물관에 있던 사람? 그건 나야.” 직원의 외투 소매가 아직도 축축하다.<br><br>몽이가 귓속말을 했다. “왠지 수상해! 섣불리 묻지 말고 증거부터 모으자.”')}
+function man2(){if(!q.done){q.met=true;save2()}q.done?say2(5,'박물관 직원의 이야기','“내가 이름표를 보관했어. 보관 상자를 열고 목소리가 어디서 나는지 살펴봐.”'):say2(5,'밤을 새운 직원','“어젯밤에 마지막까지 박물관에 있던 사람? 그건 나야.” 직원의 외투 소매가 아직도 축축하다.<br><br>몽이가 귓속말을 했다. “왠지 수상해! 섣불리 묻지 말고 증거부터 모으자.”')}
 
 function notes2(){
- const done=q.done?'<p>직원이 빗물을 피해 이름표를 상자에 넣었다. 내 이름은 기념 카드의 그림을 그린 사람이라서 찍혔다.</p>':'<p>종이 뒤에 내 이름이 열 번 찍혀 있다. 어떻게 찍었을까?</p>'
- pop2('제2장 · 증거 수첩','강치 도장의 비밀',done+facts2.map((x,i)=>'<p>◇ '+(q[keys2[i]]?x:'아직 못 찾은 곳 · '+places2[i])+'</p>').join(''),(q.done?btn('결말 보기','end2()'):btn('몽이에게 묻기','help2()')+btn('용의자 정리','suspects()'))+nextDoor()+btn('장면 다시보기','album(notes2)'))
+ const done=q.done?'<p>직원이 빗물을 피해 이름표를 상자에 넣었다. 내 이름은 기념 카드의 그림을 그린 사람이라서 찍혔다.</p>':'<p>연습 종이에 내 이름이 열 번 찍혀 있다. 누가, 어떻게 찍었을까?</p>'
+ pop2('제2장 · 탐정 수첩','강치 도장의 비밀',done+facts2.map((x,i)=>'<p>◇ '+(q[keys2[i]]?x:'아직 못 찾은 곳 · '+places2[i])+'</p>').join(''),(q.done?btn('결말 보기','end2()'):btn('몽이에게 묻기','help2()')+btn('의심되는 사람','suspects()'))+nextDoor()+btn('장면 다시보기','album(notes2)'))
 }
 
-function help2(){say2(4,'몽이의 수사 메모',q.done?'이름은 인쇄소에서 찍은 거였어. 글을 누가 썼는지는 아직 몰라. 먼저 상자에서 들린 목소리를 따라가 보자!':target2()+' '+(!q.print?'주문서 뒷면도 잊지 마!':!q.photo?'사진이 가장 또렷해질 때 강치 옆을 잘 봐!':!q.rocks?'봉우리 이름은 해솔 선생님이 잘 아셔.':'흠집 모양을 직접 비교할 수 있는 두 자료가 필요해.'))}
+function help2(){say2(4,'몽이의 도움말',q.done?'이름은 인쇄소에서 찍은 거였어. 글을 누가 썼는지는 아직 몰라. 먼저 상자에서 들린 목소리를 따라가 보자!':target2()+' '+(!q.print?'문에 종이가 끼어 있을 거야.':!q.photo?'사진이 가장 또렷해질 때 강치 옆을 잘 봐!':!q.rocks?'봉우리 이름은 해솔 선생님이 잘 아셔.':'초승달 자국이 나오는 단서 두 개를 찾아봐!'))}
 
 function case2(){if(q.done)return end2();if(!keys2.every(k=>q[k]))return help2();sel2=[];if(q.guess===undefined)return suspects();pair2()}
 
@@ -1167,13 +1167,13 @@ function accuse(i){q.guess=i;save2();if(room2===3&&keys2.every(k=>q[k])&&!q.done
 function verdict(){return ['내가 의심한 선장님은 이름표와 관계가 없었다. 그런데 글에 대해서는 뭘 알고 계실까? 저녁에 꼭 다시 여쭤 보자.','내가 의심한 소라는 사진만 찍었다. 오히려 그 사진 덕분에 인쇄판을 찾았다.','내가 의심한 직원이 이름표를 옮긴 건 맞았다. 하지만 훔친 게 아니라 지켜 준 거였다!','섣불리 의심하지 않고 증거를 기다리길 잘했다.'][q.guess]||''}
 
 
-function pair2(){pop2('수수께끼 06 · 작업 일지','같은 흠집을 찾아라','<p>내 이름을 찍은 도구가 무엇인지 밝혀 보자. <b>같은 흠집</b>으로 이어지는 단서 두 개는?</p>'+facts2.map((x,i)=>'<p>'+btn((sel2.includes(i)?'✓ ':'')+x,'toggle2('+i+')',sel2.includes(i)?'on2':'')+'</p>').join('')+'<p id=err2 role=status></p>',btn('증거 연결','deduce2()'))}
+function pair2(){pop2('수수께끼 06 · 작업 일지','같은 자국을 찾아라','<p>내 이름은 무엇으로 찍었을까? <b>똑같은 자국</b>이 나오는 단서 두 개를 골라 보자.</p>'+facts2.map((x,i)=>'<p>'+btn((sel2.includes(i)?'✓ ':'')+x,'toggle2('+i+')',sel2.includes(i)?'on2':'')+'</p>').join('')+'<p id=err2 role=status></p>',btn('두 단서 비교하기','deduce2()'))}
 
 function toggle2(i){if(sel2.includes(i))sel2=sel2.filter(x=>x!==i);else{if(sel2.length===2)sel2.shift();sel2.push(i)}pair2()}
 
-function deduce2(){if(![1,2].every(i=>sel2.includes(i))){G('err2').textContent='흠집이 나오지 않는 단서가 섞였어. 두 단서에서 똑같은 모양을 찾아봐.';return}mirror2()}
+function deduce2(){if(![1,2].every(i=>sel2.includes(i))){G('err2').textContent='자국 이야기가 없는 단서를 골랐어. 초승달 자국이 나오는 단서가 두 개 있어.';return}mirror2()}
 function mirror2(){pop2('수수께끼 07 · 거꾸로 새긴 판','이 판으로 찍으면?','<p>인쇄판은 도장과 같다. 이 판에 먹을 묻혀 종이에 찍으면 어떤 모양이 나올까?</p><div class="compare"><div class="inkPhoto plateArt">'+stampArt('face',true)+'<b>인쇄판</b></div>'+printChoice([['왼쪽을 보고 얼굴 앞에 자국이 있는 강치','face',true],['오른쪽을 보고 얼굴 앞에 자국이 있는 강치','face'],['오른쪽을 보고 꼬리 뒤에 자국이 있는 강치','tail']],'pickMirror')+'</div><p id=err2 role=status></p>')}
-function pickMirror(i){if(i===1)return conclude2();G('err2').textContent=i?'방향은 맞았어! 그런데 흠집은 강치의 어느 쪽에 있었지?':'판과 똑같은 방향이네. 도장을 찍으면 왼쪽과 오른쪽이 어떻게 될까?'}
+function pickMirror(i){if(i===1)return conclude2();G('err2').textContent=i?'방향은 맞았어! 그런데 자국은 강치의 어느 쪽에 있었지?':'판과 똑같은 방향이네. 도장을 찍으면 왼쪽과 오른쪽이 어떻게 될까?'}
 function conclude2(){pop2('최종 추리','열 번 찍힌 이름의 정체','<p>사진 속 도장과 똑같다! 내 이름은 이 판으로 찍은 거였다. 그럼 이름이 열 번 찍힌 종이는 왜 만들었을까?</p><div class="menuList">'+btn('누군가 내 글씨를 따라 쓰며 연습했다','bad2()')+btn('카드를 만들기 전에 잘 찍히는지 시험했다','end2()')+btn('열 명에게 이름표를 나눠 주려고 했다','bad2()')+'</div><p id=err2 role=status></p>')}
 
 function bad2(){G('err2').textContent='이름 열 개의 모양이 모두 똑같았어. 주문서에는 열 번씩 뭘 한다고 적혀 있었지?'}
@@ -1198,7 +1198,7 @@ if(G('photo').complete&&!G('photo').naturalWidth)fallbackHarbor()
 const descriptions=[
  '책상에서 강치에게 목도리를 그려 주는 도윤','빗소리 속에서 전화를 받는 도윤','빈 이름표 앞에서 쪽지를 든 해솔','그림 속 목도리에서 솟은 물방울',
  '종이를 뚫고 물 위로 올라온 아기 강치','나침반에서 빠져나온 필름','바다를 바라보는 도윤과 몽이','서랍 속에서 나온 강치 그림과 도장',
- '골목에서 종이를 쫓아가는 두 친구','인쇄기에서 나오는 강치 도장과 초승달 자국','몽이의 목도리를 매 주는 도윤','두 섬 옆에 검은 얼룩이 있는 보존 상자'
+ '골목에서 종이를 쫓아가는 두 친구','인쇄기에서 나오는 강치 도장과 초승달 자국','몽이의 목도리를 매 주는 도윤','두 섬 옆에 검은 얼룩이 있는 보관 상자'
 ]
 // 처음 장면을 열 때만 무대와 대화창을 만든다. 같은 그림에서는 대화만 교체한다.
 const sheets=['night','tide','secret']
@@ -1271,29 +1271,29 @@ const films=[
   cut(6,ME,'편지 뒷면에는 둥근 도장이 찍혀 있었다. ‘독도 박물관 기념 카드’. 이건 편지가 아니라 박물관에서 만든 카드였다!',{prop:'cardBack'},'paper'),
   cut(6,DY+PHONE,'“해솔 선생님, 항구에서 찾은 편지가 알고 보니 박물관 기념 카드였어요! 그럼 이름표 자리에 있던 쪽지도 카드 아닐까요?”',{at:[26,40,1.35]},'ring'),
   cut(2,HS+PHONE,'“기념 카드라고? 선생님은 카드가 아직 인쇄소에 있는 줄 알았어. 그래서 쪽지를 보고도 카드인 줄 몰랐구나.”',{at:[32,42,1.6]}),
-  cut(2,HS+PHONE,'“인쇄소에서 연습으로 찍어 본 종이가 박물관 서랍에 있어. 쪽지와 비교해 보게 박물관으로 와 줄래?”',{at:[22,50,1.25]},'','박물관으로 가자')
+  cut(2,HS+PHONE,'“인쇄소에서 연습 종이가 박물관 서랍에 있어. 쪽지와 비교해 보게 박물관으로 와 줄래?”',{at:[22,50,1.25]},'','박물관으로 가자')
  ]},
  {name:'열 번째 이름',title:'제1장  ·  박물관',available:()=>s.extra||(q.intro&&!q.loan),frames:[
-  cut(7,HS,'“이게 인쇄소에서 연습으로 찍어 본 종이야. 앞면에는 네 강치 그림이 여러 번 찍혀 있단다. 뒷면도 한번 볼래?”',{},'drawer'),
+  cut(7,HS,'“이게 인쇄소에서 연습 종이야. 앞면에는 네 강치 그림이 여러 번 찍혀 있단다. 뒷면도 한번 볼래?”',{},'drawer'),
   cut(7,DY,'“뒷면에는 제 이름이 열 번이나 있어요! 전부 제 글씨예요. 누가 제 글씨를 따라 쓴 걸까요?”',{prop:'names'},'paper'),
   cut(7,HS,'“글쎄, 카드 만드는 일은 인쇄소에 맡겼거든. 네 이름이 왜 이렇게 많은지는 선생님도 모르겠구나.”',{at:[60,45,1.5]}),
   cut(7,MG,'“도윤아, 종이 끝에 ‘도동 인쇄소’라고 적혀 있어. 거기에 가면 네 이름이 왜 여기 있는지 알 수 있을 거야!”',{prop:'printer'},'','인쇄소를 찾아가자')
  ]},
  {name:'바람이 데려간 종이',title:'제2장  ·  마을 골목',available:()=>q.intro,frames:[
-  cut(28,ME,()=>q.loan?'해솔 선생님이 인쇄소에서 연습으로 찍은 종이를 건네주셨다. 뒷면에 내 이름이 열 번이나 찍혀 있다. 이 종이를 만든 도동 인쇄소를 찾아 골목으로 들어섰다.':'해솔 선생님께 받은 종이를 들고 마을 골목으로 들어섰다. 이 종이를 만든 도동 인쇄소를 찾아야 한다.',{at:[60,50,1.15]},'step'),
+  cut(28,ME,()=>q.loan?'해솔 선생님이 인쇄소에서 연습 종이를 건네주셨다. 뒷면에 내 이름이 열 번이나 찍혀 있다. 이 종이를 만든 도동 인쇄소를 찾아 골목으로 들어섰다.':'해솔 선생님께 받은 종이를 들고 마을 골목으로 들어섰다. 이 종이를 만든 도동 인쇄소를 찾아야 한다.',{at:[60,50,1.15]},'step'),
   cut(8,MG,'“앗, 바람이 분다! 도윤아, 종이가 날아가! 얼른 잡아!”',{},'wind'),
   cut(8,ME,'몽이가 폴짝 뛰어 짧은 지느러미로 종이를 꾹 눌렀다. 종이는 어느 가게 문 앞에 떨어져 있었다.',{at:[22,72,1.7]},'paper'),
   cut(28,DY,'“고마워, 몽이야. 어? 여기가 바로 도동 인쇄소야! 그런데 문은 잠겨 있고, 문틈에 종이가 한 장 끼어 있네.”',{at:[14,48,1.7]},'','문틈을 살펴보자')
  ]},
- {name:'같은 자리에 난 흠집',title:'제2장  ·  자료실',available:()=>q.done,frames:[
+ {name:'같은 자리에 난 자국',title:'제2장  ·  자료실',available:()=>q.done,frames:[
   cut(26,DY,'“사진 속 강치와 이 인쇄판은 초승달 자국까지 똑같아요. 그러니까 카드의 강치는 이 인쇄판으로 찍은 거예요!”',{prop:'match'},'stamp'),
   cut(26,HS,'“네 이름도 마찬가지란다. 카드에는 그림을 그린 사람의 이름이 들어가거든. 네가 신청서에 쓴 이름을 그대로 판에 새긴 거야.”',{prop:'form'},'paper'),
   cut(26,'인쇄소 작업 일지','‘연습용 종이 한 장에 강치와 이름을 열 번씩 찍어 봄. 잘 나와서 전시용 카드 두 장을 만듦.’',{prop:'log'},'paper'),
   cut(26,DY,'“그래서 제 이름이 열 번이나 있었군요! 누가 제 글씨를 따라 쓴 게 아니라, 인쇄소에서 시험 삼아 찍어 본 거였어요.”',{at:[42,86,1.6]}),
   cut(10,MG,'“다행이다! 카드에 네 이름이 있다고 해서 네가 그 글을 쓴 건 아니네. 그럼 이름표는 누가 가져간 걸까?”'),
   cut(26,ST,'“저…… 그 이름표는 제가 옮겼습니다. 밤새 비가 새는 곳을 막느라 이제야 말씀드리네요. 제가 쓴 일지를 봐 주세요.”',{at:[84,48,1.9]},'step'),
-  cut(26,'박물관 직원의 일지','‘천장에서 비가 샌다. 독도 이름표가 젖을까 봐 떼어서 얇은 종이로 감쌌다. 자료실 보존 상자에 넣어 두었다.’',{prop:'staffLog'},'paper'),
-  cut(14,HS,'“훔쳐 간 게 아니라 비를 피해서 옮겨 두신 거였군요! 도윤아, 얼른 저 보존 상자를 열어 보자.”',{},'','상자를 연다')
+  cut(26,'박물관 직원의 일지','‘천장에서 비가 샌다. 독도 이름표가 젖을까 봐 떼어서 얇은 종이로 감쌌다. 자료실 보관 상자에 넣어 두었다.’',{prop:'staffLog'},'paper'),
+  cut(14,HS,'“훔쳐 간 게 아니라 비를 피해서 옮겨 두신 거였군요! 도윤아, 얼른 저 보관 상자를 열어 보자.”',{},'','상자를 연다')
  ]},
  {name:'상자에서 들린 목소리',title:'제2장  ·  남겨진 목소리',available:()=>q.done,frames:[
   cut(11,HS,'“여기 있다! 조금 젖었지만 아이들이 쓴 글씨는 그대로야. 잘 말려서 전시 전에 다시 걸자.”',{prop:'tag'},'knock'),
@@ -1313,7 +1313,7 @@ films.push({name:'돌계단 너머',title:'제1장  ·  전망대 가는 길',av
 ]})
 // Four independent illustrations per sheet. The two existing wide images keep their IDs.
 const newSheets=['lantern','shore','return']
-const lateAlt=['등잔을 비춘 보존 상자','상자 속 사진 서랍과 필름','해 질 무렵 전망대의 소라와 두 친구','인쇄소 창에 걸린 두 장의 종이','부두에서 문제를 펼친 선장','닻 도장이 찍힌 젖은 종이','박물관의 유리 빛판','기록을 바탕으로 상상한 강치 무리','빛판 위의 작은 강치와 몽이','불이 켜진 전시실','몽이와 도윤의 마지막 인사','새벽 창가의 그림과 모래 묻은 운동화']
+const lateAlt=['등잔을 비춘 보관 상자','상자 속 사진 서랍과 필름','해 질 무렵 전망대의 소라와 두 친구','인쇄소 창에 걸린 두 장의 종이','부두에서 문제를 펼친 선장','닻 도장이 찍힌 젖은 종이','박물관의 유리 빛판','기록을 바탕으로 상상한 강치 무리','빛판 위의 작은 강치와 몽이','불이 켜진 전시실','몽이와 도윤의 마지막 인사','새벽 창가의 그림과 모래 묻은 운동화']
 const lateNames=['빛이 지나간 자리','바람에 날린 두 장','가장 흐린 강치','이름을 돌려주는 밤']
 const lateCh=id=>Math.min(6,3+Math.floor((id-8)/2))
 function addFilm(name,place,frames){
@@ -1349,7 +1349,7 @@ addFilm('빠진 첫 줄','도동항',[
   cut(19,ME,'해솔 선생님께 받아 온 쪽지를 펼쳤다. 맨 위는 찢어졌고, 가운데는 접혀 있고, 이름 앞 글자는 번졌다. 없어진 부분을 하나씩 되살려 보자.',{prop:'torn'},'paper','쪽지를 살펴본다')
 ])
 addFilm('오늘 비어 있는 바위','박물관',[
-  cut(20,DY,'“선생님, 시험표 첫 번째 칸에만 강치가 없어요. 상자에서 떼어 낸 종이의 얼룩이 바로 그 강치인 것 같아요!”',{},'step'),
+  cut(20,DY,'“선생님, 연습 종이 첫 번째 칸에만 강치가 없어요. 상자에서 떼어 낸 종이의 얼룩이 바로 그 강치인 것 같아요!”',{},'step'),
   cut(20,HS,'“정말 그럴 수도 있겠다. 두 종이를 겹치고 밑에서 빛을 비추면 확인할 수 있어. 빛판을 준비할 테니 잠깐 기다려 줘.”',{at:[52,66,1.5]},'lamp'),
   cut(21,ME,'기다리는 동안 강치 전시를 둘러봤다. 옛날 그림에는 강치가 이렇게 많은데, 오늘 찍은 독도 사진에는 바위만 있었다.',{prop:'rocks'},'paper'),
   cut(21,MG,'“도윤아, 사진에는 강치가 한 마리도 없어. 눈에 안 보이면 처음부터 없었던 걸까? 그럼 내 친구도……?”',{mood:'faded',at:[46,72,1.4]},'wave'),
@@ -1464,7 +1464,7 @@ const props={
  match:()=>photo('<div class="crop print">'+stampArt('face')+'</div>','소라의 사진')+photo('<div class="crop print block">'+stampArt('face',true)+'</div>','인쇄판'),
  form:()=>paper('<h3>강치 그림 신청서</h3><p>작품 이름　몽이</p><p>그린 사람　<em>한도윤</em></p>','ruled'),
  log:()=>paper('<h3>인쇄소 작업 일지 · 17호</h3><p>연습용 종이 1장<br>강치와 작가 이름 10번씩</p><p>전시용 카드 <b>2장</b></p>','ruled'),
- staffLog:()=>paper('<h3>박물관 야간 일지 · 10월 22일</h3><p>천장에서 비가 샘.</p><p><b>독도 이름표</b> → 얇은 종이로 감싸 자료실 보존 상자에 넣음.</p>','ruled'),
+ staffLog:()=>paper('<h3>박물관 야간 일지 · 10월 22일</h3><p>천장에서 비가 샘.</p><p><b>독도 이름표</b> → 얇은 종이로 감싸 자료실 보관 상자에 넣음.</p>','ruled'),
  rocks:()=>photo(crop(21,.24,.22,.5),'옛 그림')+photo(crop(21,.33,0,.3),'오늘 찍은 사진','today')
 ,hung:()=>photo(crop(22,.632,.4,.21),movie.id===16?'첫 번째 강치':'처음부터 여기 있었어','framed')+(movie.id===16?photo(crop(3,.13,.1,.58),'그리고, 몽이','framed'):'')
 }
@@ -1488,7 +1488,7 @@ const openings=[
  ['10월 23일 낮 12시','독도 박물관.\n잠겨 있던 서랍이 열렸다.'],
  ['10월 23일 오후 1시','바람 부는 마을 골목.\n내 이름이 찍힌 종이를 들고 인쇄소를 찾아 나섰다.'],
  ['10월 23일 오후 3시','박물관 자료실.\n모아 온 증거를 작업 일지와 맞춰 본다.'],
- ['10월 23일 오후 3시 30분','낡은 보존 상자 앞.\n사라졌던 이름표가 이 안에 있다.'],
+ ['10월 23일 오후 3시 30분','낡은 보관 상자 앞.\n사라졌던 이름표가 이 안에 있다.'],
  ['10월 23일 오전 10시','전망대로 오르는 돌계단.\n사진가 나소라를 만나러 간다.'],
  ['10월 23일 오후 4시','다시 자료실.\n상자에서 작은 목소리가 들려온다.'],
  ['10월 23일 오후 4시 30분','자료실의 사진 서랍.\n그 안에서 17호 필름이 나왔다.'],
@@ -1575,11 +1575,11 @@ function album(from){
  movie=null
  show('묵해  ·  다시 보기','장면 다시보기','<div class="memories">'+[0,1,7,2,3,4,5,6,8,9,10,11,12,13,14,15,16].map(i=>{const f=films[i];return f.available()?
  '<button onclick="film('+i+',0,true)"><span class="still">'+picture(i===4?8:f.frames[0][0])+'</span><b>'+f.name+'</b></button>':
- '<button disabled><span class="still">墨</span><b>'+('제'+filmChapter(i)+'장')+' · 미발견</b></button>'}).join('')+'</div>',btn('돌아가기','albumReturn()'),false)
+ '<button disabled><span class="still">墨</span><b>'+('제'+filmChapter(i)+'장')+' · 아직 못 본 장면</b></button>'}).join('')+'</div>',btn('돌아가기','albumReturn()'),false)
  d.classList.add('album')
 }
 function drawerResult(){
- show('제1장 · 박물관','내 이름이 열 번이나!','<p>도동 인쇄소에서 만든 종이다. 앞면엔 강치가, 뒷면엔 내 이름이 줄줄이 찍혀 있다.</p><p>“선생님, 어젯밤 박물관에는 누가 있었어요?”<br>“밤에 일하는 직원이 마지막까지 있었어. 밤새 비 새는 곳을 막느라 아직 얘기를 못 나눴단다.”</p><blockquote>“이 인쇄소를 찾아가자. 내 친구를 찍은 도장도 거기 있을지 몰라.”</blockquote>',btn('제2장으로','enter2()')+btn('수첩에 기록된 단서 보기','book()'))
+ show('제1장 · 박물관','내 이름이 열 번이나!','<p>도동 인쇄소에서 만든 종이다. 앞면엔 강치가, 뒷면엔 내 이름이 줄줄이 찍혀 있다.</p><p>“선생님, 어젯밤 박물관에는 누가 있었어요?”<br>“밤에 일하는 직원이 마지막까지 있었어. 밤새 비 새는 곳을 막느라 아직 얘기를 못 나눴단다.”</p><blockquote>“이 인쇄소를 찾아가자. 내 친구를 찍은 도장도 거기 있을지 몰라.”</blockquote>',btn('제2장으로','enter2()')+btn('탐정 수첩 보기','book()'))
 }
 
 // 기존 두 장의 진행값은 그대로 읽고, 현재 장면과 수동 저장 세 칸만 별도로 관리한다.
@@ -1624,7 +1624,7 @@ function beginMenu(){
  show('묵해','게임시작','<div class="menuList">'+
  (hasProgress()?row('이어하기',describe(snapshot()),'resume()'):'')+
  (cursor.chapter<3&&(q.done||more.begun)&&![5,6].includes(cursor.film)?row(lateTitle(),lateNames[task()[0]-3],'continueLate()'):'')+
- row('불러오기','수동 저장 기록 세 칸','storagePanel(false)')+
+ row('불러오기','직접 저장한 기록 세 칸','storagePanel(false)')+
  row('장면 다시보기','프롤로그와 발견한 장면 다시 보기','album(beginMenu)')+
  (q.intro&&cursor.chapter!==2?row('제2장 이어하기','강치 도장의 비밀','enter2()'):'')+'</div>',btn('제목 화면','start()'),false)
 }
@@ -1661,7 +1661,7 @@ function storagePanel(playing=true,note=''){
    const v=slot(n)
    return '<div class="slot"><div><b>기록 '+n+'　'+(v?'':'비어 있음')+'</b>'+(v?'<small>'+describe(v)+'</small><small>'+dateLabel(v.at)+'</small>':'')+'</div><div class="act">'+(playing?btn('저장하기','writeSlot('+n+')'):'')+(v?btn('불러오기','restoreSlot('+n+')'):'<button disabled>불러오기</button>')+'</div></div>'
  }).join('')
- show('탐정 수첩',playing?'저장하기 · 불러오기':'불러오기','<div class="menuList">'+(hasProgress()?'<div class="slot auto"><div><b>자동 저장</b><small>'+describe(snapshot())+'</small></div>'+(!playing?btn('이어하기','resume()'):'')+'</div>':'')+list+'</div><div id="saveMsg" role="status">'+note+'</div><small>저장 기록은 이 브라우저에 남습니다.</small>',btn(playing?'현장으로':'돌아가기','slotReturn()')+(playing?btn('장면 다시보기','album(slotReturn)'):'')+btn('제목 화면','start()'),false)
+ show('탐정 수첩',playing?'저장하기 · 불러오기':'불러오기','<div class="menuList">'+(hasProgress()?'<div class="slot auto"><div><b>자동 저장</b><small>'+describe(snapshot())+'</small></div>'+(!playing?btn('이어하기','resume()'):'')+'</div>':'')+list+'</div><div id="saveMsg" role="status">'+note+'</div><small>저장 기록은 이 브라우저에 남습니다.</small>',btn(playing?'돌아가기':'돌아가기','slotReturn()')+(playing?btn('장면 다시보기','album(slotReturn)'):'')+btn('제목 화면','start()'),false)
  d.classList.add('storage')
 }
 function writeSlot(n,approved=false){
@@ -1699,32 +1699,32 @@ d.addEventListener('cancel',e=>{
 const moreKey='mukhae.more.v1'
 const destinations=['도동항','마을 골목','전망대','독도 박물관','자료실','전시실']
 const cases=[
- [3,4,14,'보존 상자','몽이의 친구가 상자에서 불렀어요. 램프로 얼룩을 살펴보세요.',64,43],
- [3,4,15,'상자의 이름표','이름표를 제자리에 놓아 사진 서랍을 여세요.',56,48],
+ [3,4,14,'보관 상자','몽이의 친구가 상자에서 불렀어요. 램프로 얼룩을 살펴보세요.',64,43],
+ [3,4,15,'상자의 이름표','섬의 옛 이름을 맞혀서 사진 서랍을 여세요.',56,48],
  [3,2,16,'소라의 연락','사진 전체를 보려면 지도에서 전망대를 고르세요.'],
  [4,2,17,'사진 확대기','두 카드의 제목과 도장을 찾으세요.',57,55],
  [4,0,18,'닻 도장','닻 도장의 주인인 선장님을 만나러 도동항으로 가세요.'],
  [4,0,19,'접힌 쪽지','쪽지에서 사라진 부분을 되살려 보세요.',45,57],
  [4,0,18,'선장님의 기록','누가 글을 썼고, 왜 내 이름이 찍혔는지 알아보세요.',53,58],
- [4,3,20,'사라진 먹선','사라진 첫 강치를 찾으러 독도 박물관으로 가세요.'],
- [5,3,21,'강치 기록전','바위 사진을 보고 몽이의 질문에 답해 주세요.',55,58],
- [5,3,20,'시험표 조각','강치 도장이 연한 쪽부터 세 조각을 이어 보세요.',45,59],
+ [4,3,20,'사라진 강치','사라진 첫 강치를 찾으러 독도 박물관으로 가세요.'],
+ [5,3,21,'강치 전시','바위 사진을 보고 몽이의 질문에 답해 주세요.',55,58],
+ [5,3,20,'연습 종이 조각','숫자가 작은 쪽부터 눌러서 연습 종이를 펼쳐 보세요.',45,59],
  [5,3,20,'유리 빛판','빈칸에 얇은 종이를 올려 강치를 찾으세요.',56,59],
  [5,5,23,'전시실 열쇠','친구를 구했어요. 독도 박물관의 전시실로 가세요.'],
  [6,5,23,'전시대','비에 젖어 뒤섞인 카드를 전시대에 놓으세요.',38,62],
- [6,5,23,'전시 지도','보존 상자에서 꺼낸 독도 이름표를 돌려놓으세요.',54,38],
- [6,5,23,'작은 액자','몽이와 약속한 마지막 한 자리를 채우세요.',78,48],
- [6,5,25,'나의 전시 카드','수사 완료　·　나의 전시 카드와 다른 결말을 볼 수 있어요.',57,50]
+ [6,5,23,'전시 지도','보관 상자에서 꺼낸 독도 이름표를 돌려놓으세요.',54,38],
+ [6,5,23,'작은 액자','빈 액자에 걸 강치 그림을 골라 주세요.',78,48],
+ [6,5,25,'나의 전시 카드','사건 해결　·　나의 전시 카드와 다른 결말을 볼 수 있어요.',57,50]
 ]
 const travelSteps={2:10,4:11,7:12,11:14}
 const notes=[
  '불빛으로 종이 끝을 찾았다. 검은 얼룩이 묻은 얇은 종이를 가방에 넣었다.',
  '우산은 독도, 무릉은 울릉도의 옛 이름이다. 사진 서랍에서 17번 필름을 찾았다.',
- '소라의 17호 사진을 뒤집자 인쇄물 두 장과 닻 도장이 보였다.',
+ '소라의 사진에 찢어지기 전의 카드 두 장이 찍혀 있었다. 한 장에는 선장님의 닻 도장이 있었다.',
  '제목이 찢어지고 ‘그림’이라는 글자가 번져서, ‘거짓말을 찾아라’ 카드가 내가 쓴 쪽지처럼 보였다.',
- '선장님이 문제를 썼고 인쇄소가 내 이름을 찍었다. 직원은 빗물을 피해 이름표를 옮겼다.',
+ '카드의 글은 선장님이 썼고, 내 이름은 인쇄소에서 찍었다. 이름표는 직원이 비를 피해 옮겼다.',
  '일본 어부들이 너무 많이 잡아서 강치가 사라졌다. 사진 한 장만으로는 그 사실을 알 수 없다.',
- '이름은 열 개인데 강치는 아홉 마리다. 가장 연하게 찍힌 1번 칸이 비었다.',
+ '이름은 열 개인데 강치는 아홉 마리다. 첫 번째 칸이 비어 있다.',
  '검은 얼룩은 얇은 종이에 옮겨 찍힌 첫 번째 강치였다. 친구는 물방울을 통해 몽이를 불렀다.',
  '옛 지리 기록과 안용복이 남긴 말, 강치 이야기를 제자리에 놓았다.',
  '울릉도에서 동남쪽으로 87.4km 떨어진 독도에 이름표를 돌려놓았다.'
@@ -1744,7 +1744,7 @@ function readMore(v){
 let more=readMore(readValue(moreKey)),memoryOK=true
 const task=()=>cases[more.n]
 
-const lateTitle=()=>more.n===15?'전시 카드 보기':more.begun?'제'+task()[0]+'장 계속하기':'제3장 · 보존 상자 살피기'
+const lateTitle=()=>more.n===15?'전시 카드 보기':more.begun?'제'+task()[0]+'장 계속하기':'제3장 · 보관 상자 살피기'
 const nextDoor=()=>q.done||more.begun?btn(lateTitle(),'continueLate()','important'):''
 function saveLate(){memoryOK=putValue(moreKey,more);G('lateStatus').textContent=memoryOK?'':'저장 공간을 사용할 수 없습니다.'}
 function lateMark(work=false){
@@ -1779,8 +1779,8 @@ function board(close=true){
  G('lateName').innerHTML='묵해 <i>'+['三','四','五','六'][ch-3]+'</i> '+lateNames[ch-3]
  G('latePlace').textContent=destinations[i]
  G('lateScene').innerHTML=bg+'<button class="pin2" style="left:'+(local?x:50)+'%;top:'+(local?y:55)+'%" onclick="investigate()"><span>'+(local?name:'지도 펼치기')+'</span></button>'
- G('lateGoal').textContent=local||travelSteps[more.n]?goal:destinations[where]+'에서 '+name+' 조사로 돌아가세요.'
- G('lateDo').textContent=local?(more.n===15?'전시 카드 보기':'조사하기'):'지도 보기'
+ G('lateGoal').textContent=local||travelSteps[more.n]?goal:'지도를 열고 다시 돌아가세요. 갈 곳　'+destinations[where]
+ G('lateDo').textContent=local?(more.n===15?'전시 카드 보기':'살펴보기'):'지도 보기'
  syncSound()
  if(close)lateMark()
 }
@@ -1797,7 +1797,7 @@ function afterLate(id){
  if(id>=15){more.seen=[...new Set([...more.seen,15,16])]}
  board()
  if(id>=15)return card()
- if(id===9)return show('제3장 해결　·　필름 17호','해 지기 전에',mini(16)+'<p>흠집만 보던 사진에 카드가 두 장이나 찍혔다고? 전망대에서 사진 전체를 확인해 보자.</p>',btn('지도 열기','lateMap()')+btn('저장하기','storagePanel()')+btn('여기서 쉬기','start()'),false)
+ if(id===9)return show('제3장 해결　·　필름 17호','해 지기 전에',mini(16)+'<p>17호 필름에 찢어지기 전의 카드 두 장이 찍혀 있다고 한다. 전망대로 가서 사진 전체를 크게 보자.</p>',btn('지도 열기','lateMap()')+btn('저장하기','storagePanel()')+btn('여기서 쉬기','start()'),false)
  if(id===13)return lateMap()
 }
 function lateMap(){
@@ -1806,11 +1806,11 @@ function lateMap(){
    const here=i===j||(i===5&&j===3),goal=target===j||(target===5&&j===3)
    return '<button class="place '+(goal&&!here?'goal':here?'here':'')+'" style="left:'+x+'%;top:'+y+'%" onclick="visit('+j+')">'+(target===5&&j===3?'<em>전시실</em>':here?'<em>현재 위치</em>':goal?'<em>다음 단서</em>':'')+'<b>'+name+'</b></button>'
  }).join('')
- show('울릉도　·　제'+task()[0]+'장','어디로 갈까?','<div class="chart"><img src="assets/atlas.webp" alt="울릉도 그림 지도">'+marks+'</div><p class="tripNote">'+(travelSteps[more.n]?task()[4]:'다음 조사　'+destinations[target]+' · '+task()[3])+'</p>',btn('지도 닫기','d.close()'),false)
+ show('울릉도　·　제'+task()[0]+'장','어디로 갈까?','<div class="chart"><img src="assets/atlas.webp" alt="울릉도 그림 지도">'+marks+'</div><p class="tripNote">'+(travelSteps[more.n]?task()[4]:'다음 장소　'+destinations[target]+' · '+task()[3])+'</p>',btn('지도 닫기','d.close()'),false)
  d.classList.add('atlas')
 }
 function visit(i){
- if(i===3&&more.n>=11)return show('독도 박물관','열쇠로 안쪽 문을 연다',mini(23)+'<p>빛판을 지나 복도 끝에 작은 전시실이 있다. 몽이가 문틈에 코를 들이밀었다.</p>',btn('전시실로','visit(5)')+btn('빛판 앞에 머물기','stayMuseum()')+btn('지도로','lateMap()'),false)
+ if(i===3&&more.n>=11)return show('독도 박물관','열쇠로 안쪽 문을 연다',mini(23)+'<p>빛판을 지나 복도 끝에 작은 전시실이 있다. 몽이가 문틈에 코를 들이밀었다.</p>',btn('전시실로','visit(5)')+btn('박물관에 더 있기','stayMuseum()')+btn('지도로','lateMap()'),false)
  more.loc=i
  if(travelSteps[more.n]&&task()[1]===i)return advance(more.n+1,travelSteps[more.n])
  board()
@@ -1821,21 +1821,21 @@ function lateNotes(){
  const thread=more.n>=11?'몽이의 친구는 첫 번째로 찍힌 강치였다. 젖은 종이를 말려 구했으니 이제 전시해 주자.':more.n>=7?'도둑은 없었다. 비바람에 찢어진 카드가 쪽지처럼 보였던 거다. 이제 몽이와 약속한 친구를 찾자.':'이름표는 직원이 빗물을 피해 옮겼다. 내 이름이 찍힌 종이와 몽이의 친구는 어떻게 이어질까?'
  const start=more.n===15?'이름표를 돌려놓고 두 강치와의 약속을 지켰다.':thread
  const history=recent.length>2?'<details><summary>먼저 찾은 단서</summary>'+recent.slice(2).map(t=>'<p>'+t+'</p>').join('')+'</details>':''
- show('수사 기록　·　제'+task()[0]+'장','도윤의 수첩','<p>'+start+'</p>'+recent.slice(0,2).map(t=>'<p>◇ '+t+'</p>').join('')+history+(more.n<15?'<blockquote>'+task()[4]+'</blockquote>':''),btn('현장으로','d.close()')+btn('장면 다시보기','album(lateNotes)')+btn('이전 장 조사','go2(3)'),false)
+ show('탐정 수첩　·　제'+task()[0]+'장','도윤의 수첩','<p>'+start+'</p>'+recent.slice(0,2).map(t=>'<p>◇ '+t+'</p>').join('')+history+(more.n<15?'<blockquote>'+task()[4]+'</blockquote>':''),btn('돌아가기','d.close()')+btn('장면 다시보기','album(lateNotes)')+btn('제2장 장소 다시 보기','go2(3)'),false)
 }
 function mini(id,inner='',cls=''){return '<div class="scenePic '+cls+'">'+picture(id)+inner+'</div>'}
 function card(){
  albumReturn=card
  const both=more.ending===1
- show('묵해　·　수사 완료','한도윤의 전시 카드',mini(both?22:25)+'<h3>'+(both?'같은 목도리':'첫 번째 강치')+'</h3>'+(suspectList[q.guess]?'<p>처음 의심한 사람 · <b>'+suspectList[q.guess][0]+'</b>　→　진짜 범인 · <b>비와 바람</b></p>':'')+'<p>'+(both?'“한쪽 끝을 조금 길게 그렸더니 멀리 떨어져 있던 둘이 함께 따뜻해졌어요.”':'“다시 보니까, 처음부터 여기 있었다.”')+'</p>',btn('다른 전시 보기','film('+(both?15:16)+',0,true,true)')+btn('장면 다시보기','album(card)')+btn('수사 수첩','lateNotes()')+btn('제목 화면','start()'),false)
+ show('묵해　·　사건 해결','한도윤의 전시 카드',mini(both?22:25)+'<h3>'+(both?'같은 목도리':'첫 번째 강치')+'</h3>'+(suspectList[q.guess]?'<p>처음 의심한 사람 · <b>'+suspectList[q.guess][0]+'</b>　→　진짜 범인 · <b>비와 바람</b></p>':'')+'<p>'+(both?'“한쪽 끝을 조금 길게 그렸더니 멀리 떨어져 있던 둘이 함께 따뜻해졌어요.”':'“다시 보니까, 처음부터 여기 있었다.”')+'</p>',btn('다른 전시 보기','film('+(both?15:16)+',0,true,true)')+btn('장면 다시보기','album(card)')+btn('탐정 수첩','lateNotes()')+btn('제목 화면','start()'),false)
 }
 
 const riddles={
  0:['검은 얼룩이 묻은 쪽을 비춰 봐.','오른쪽을 비춘 다음 ‘종이 귀퉁이’를 눌러 봐.'],
- 1:['이름표 뒤에 숨은 사진을 꺼내 보자.','글자가 거꾸로 보이면 판을 뒤집어 봐.'],
- 3:['필름 번호 17이 거꾸로 보여.','좌우를 뒤집고 왼쪽 종이 윗부분과 오른쪽 도장을 확인해.'],
+ 1:['글자가 거꾸로 보이네. 유리판을 뒤집어 보자.','아래 ‘유리판 뒤집기’를 눌러 봐.'],
+ 3:['필름 번호 17이 거꾸로 보여.','좌우를 뒤집은 다음, 반짝이는 두 곳을 눌러 봐.'],
  5:['접힌 가운데를 눌러서 펼쳐 봐.','접힌 가운데를 눌러서 펼쳐 봐.'],
- 6:['본문을 쓴 사람과 맨 아래 찍힌 이름이 다를 수 있어.','선장님이 문제를 쓰고 인쇄소가 내 이름을 찍었어. 직원은 이름표를 왜 옮겼지?'],
+ 6:['글을 쓴 사람과 그림을 그린 사람은 다를 수 있어.','선장님이 문제를 쓰고 인쇄소가 내 이름을 찍었어. 직원은 이름표를 왜 옮겼지?'],
  8:['옛 기록, 지금의 분류, 사진, 그림이 각각 어디까지 알려 줄까?','사진은 오늘의 모습이야. 옛날 강치 이야기는 기록에서 찾자.'],
  9:['글씨는 열 개인데 강치는 아홉 마리야.','1~3, 4~7, 8~10 순서로 이어 봐.'],
  10:['그림이 없는 칸에 얇은 종이를 올리고 불을 켜자.','첫 칸을 비추고 목도리가 없는 작은 강치를 찾아봐.'],
@@ -1855,7 +1855,7 @@ const sorting=()=>more.n===6&&currentQuestion()===undefined&&more.z.explained&&!
 function hintLate(){
  if(sorting()){const k=more.z.tl||0;respond('몽이　'+(more.h++?'‘'+nightEvents[k][0]+'’를 골라 봐.':nightEvents[k][1]||'이제 마지막 하나만 남았어!'));saveLate();return}
  const j=currentQuestion()
- if(more.n===1&&!more.z.flip)return respond('몽이　글자가 거꾸로야. 투명판을 뒤집어 봐.')
+ if(more.n===1&&!more.z.flip)return respond('몽이　글자가 거꾸로야. 유리판을 뒤집어 봐.')
  if(j!==undefined){
   const q=lessons[more.n][j]
   respond('몽이　'+(more.h++?('‘'+q[3][q[4]]+'’를 골라 봐.'):q[6]))
@@ -1867,7 +1867,7 @@ function hintLate(){
 }
 function work(title,body,actions=''){
  const needsHint=!lessons[more.n]||currentQuestion()!==undefined||sorting()
- show('제'+task()[0]+'장　/　'+task()[3],title,body+'<div id="answerLate" role="status"></div>',actions+(needsHint?btn('힌트','hintLate()'):'')+btn('현장으로','backLate()'),false)
+ show('제'+task()[0]+'장　/　'+task()[3],title,body+'<div id="answerLate" role="status"></div>',actions+(needsHint?btn('힌트','hintLate()'):'')+btn('돌아가기','backLate()'),false)
  d.classList.add('bench');lateMark(true)
 }
 function backLate(){d.close();lateMark()}
@@ -1880,9 +1880,9 @@ const lessons={
   ['동도','“독도를 크게 보면 서쪽에 서도, 동쪽에 동도가 있어.”','독도 모형에서 동도는 어느 쪽일까?',['왼쪽 · 서쪽','오른쪽 · 동쪽'],1,'동도는 독도의 동쪽에 있는 섬이야.','‘동도’의 동은 동쪽이야. 위가 북쪽이면 오른쪽이 동쪽이지.']
  ],
  6:[
-  ['첫 번째 결론','쪽지의 글은 고동철 선장님이 썼다.','이 사실을 알려 주는 증거는 무엇일까?',['초승달 흠집이 있는 인쇄판','카드에 찍힌 닻 도장','박물관 직원의 일지'],1,'닻 도장 덕분에 글을 쓴 선장님을 찾았다.','선장님과 이어지는 증거여야 해. 선장님만 가진 물건이 뭐였지?'],
-  ['두 번째 결론','쪽지의 ‘한도윤’은 내가 직접 쓴 게 아니다.','이 사실을 알려 주는 증거는 무엇일까?',['카드에 찍힌 닻 도장','박물관 직원의 일지','초승달 흠집이 있는 인쇄판'],2,'인쇄판이 내 이름을 찍었다.','내 이름을 똑같이 여러 번 찍을 수 있는 도구가 있었어.'],
-  ['세 번째 결론','이름표는 도둑맞은 게 아니라 비를 피해 옮겨졌다.','이 사실을 알려 주는 증거는 무엇일까?',['박물관 직원의 일지','초승달 흠집이 있는 인쇄판','카드에 찍힌 닻 도장'],0,'직원이 이름표를 빗물에서 지켰다.','어젯밤 박물관에서 일어난 일이 적힌 곳을 떠올려 봐.']
+  ['첫 번째 결론','쪽지의 글은 고동철 선장님이 썼다.','이 사실을 알려 주는 증거는 무엇일까?',['초승달 자국이 있는 인쇄판','카드에 찍힌 닻 도장','박물관 직원의 일지'],1,'닻 도장 덕분에 글을 쓴 선장님을 찾았다.','선장님과 이어지는 증거여야 해. 선장님만 가진 물건이 뭐였지?'],
+  ['두 번째 결론','쪽지의 ‘한도윤’은 내가 직접 쓴 게 아니다.','이 사실을 알려 주는 증거는 무엇일까?',['카드에 찍힌 닻 도장','박물관 직원의 일지','초승달 자국이 있는 인쇄판'],2,'인쇄판이 내 이름을 찍었다.','내 이름을 똑같이 여러 번 찍을 수 있는 도구가 있었어.'],
+  ['세 번째 결론','이름표는 도둑맞은 게 아니라 비를 피해 옮겨졌다.','이 사실을 알려 주는 증거는 무엇일까?',['박물관 직원의 일지','초승달 자국이 있는 인쇄판','카드에 찍힌 닻 도장'],0,'직원이 이름표를 빗물에서 지켰다.','어젯밤 박물관에서 일어난 일이 적힌 곳을 떠올려 봐.']
  ],
  8:[
   ['바위 사진','소라가 오늘 찍은 바위 사진에는 강치가 보이지 않는다.','이 사진 한 장만 보고 알 수 있는 건 뭘까?',['강치는 한 번도 없었다','이 사진에 강치가 없다','모든 강치가 사라졌다'],1,'사진은 그때 그곳의 모습만 보여 준다.','카메라에 담기지 않은 다른 바위까지 알 수 있을까?'],
@@ -1891,10 +1891,10 @@ const lessons={
   ['내 그림','나는 혼자 있는 강치가 추울까 봐 목도리를 그려 줬다.','목도리를 한 강치는 어디에서 왔을까?',['도윤이의 상상','오늘 찍은 사진','옛날의 사냥 기록'],0,'몽이는 도윤이의 그림에서 태어났다.','몽이의 목도리를 그려 준 사람은 누구였지?']
  ],
  12:[
-  ['옛날 책에 남은 두 섬','『세종실록』 지리지에는 ‘우산’과 ‘무릉’이 나온다.','이 책은 어느 전시대에 놓을까?',['강치 이야기','독도와 울릉도의 옛 이름','전시용 수수께끼'],1,'책에는 두 섬의 옛 이름이 남았다.','보존 상자에서 맞췄던 두 이름을 떠올려 봐.'],
+  ['옛날 책에 남은 두 섬','『세종실록』 지리지에는 ‘우산’과 ‘무릉’이 나온다.','이 책은 어느 전시대에 놓을까?',['강치 이야기','독도와 울릉도의 옛 이름','전시용 수수께끼'],1,'책에는 두 섬의 옛 이름이 남았다.','보관 상자에서 맞췄던 두 이름을 떠올려 봐.'],
   ['안용복이 남긴 말','1696년 안용복은 일본에 가서 울릉도와 독도 문제로 항의했다고 말했다. 이 말은 『숙종실록』에 남아 있다.','이 기록은 어느 전시대에 놓을까?',['독도를 지키려고 애쓴 사람','강치의 생김새','전시용 수수께끼'],0,'안용복은 울릉도와 독도 문제로 항의했다.','두 섬을 지키려고 일본까지 간 사람의 이야기야.'],
   ['강치 이야기','독도 바위에 모여 살던 강치는 일본 어부들이 가죽과 기름을 얻으려고 너무 많이 잡아 사라졌다.','이 설명은 어느 전시대에 놓을까?',['섬의 옛 이름','여객선 타는 법','강치가 사라진 까닭'],2,'강치가 사라진 이유를 알렸다.','사람들이 강치를 많이 잡으면 무슨 일이 생길까?'],
-  ['17호 인쇄물','‘거짓말을 찾아라’는 선장님이 이번 전시를 위해 만든 문제다.','이 종이는 어디에 놓을까?',['옛날 책','직접 풀어 보는 수수께끼','강치 사진'],1,'선장님의 문제는 수수께끼 자리에 놓았다.','선장님은 어린이들이 이 문제를 직접 풀기를 바라셨지.']
+  ['선장님의 놀이 카드','‘거짓말을 찾아라’는 선장님이 전시를 보러 온 아이들을 위해 만든 놀이다.','이 종이는 어디에 놓을까?',['옛날 책','직접 풀어 보는 놀이','강치 사진'],1,'선장님의 카드는 놀이 자리에 놓았다.','선장님은 어린이들이 이 문제를 직접 풀기를 바라셨지.']
  ]
 }
 const pageOrder={1:[0,1,2],6:[0,1,2],8:[0,1,2,3],12:[0,1,2,3]}
@@ -1905,12 +1905,12 @@ function currentQuestion(){
 function displayPanel(){
  const n=more.n,z=more.z,all=lessons[n],j=currentQuestion()
  if(j===undefined){
-  if(n===6&&!z.explained)return work('선장님이 못다 한 이야기',mini(19)+'<p>“장난꾸러기 도둑이 남긴 편지에서 거짓말을 찾는 놀이란다. 네 그림을 넣었으니 맨 아래에 네 이름도 찍었지.”</p><p>“어제저녁, 박물관에 아무도 없길래 카드 두 장을 창가에 두고 왔어. 밤에 비바람이 들이쳤지. 집게로 집었던 윗부분은 그때 찢어졌나 보다. 한 장은 부두까지 날아와 내가 주웠고.”</p>',btn('어젯밤 일을 순서대로 맞추기','amend({explained:true})'))
+  if(n===6&&!z.explained)return work('선장님이 못다 한 이야기',mini(19)+'<p>“이건 도둑이 남긴 편지를 읽고 거짓말을 찾아내는 놀이란다. 네가 그린 강치를 넣었으니, 맨 아래에 그림을 그린 네 이름도 넣었지.”</p><p>“어제저녁, 박물관에 아무도 없길래 카드 두 장을 창가에 두고 왔어. 밤에 비바람이 들이쳤지. 집게로 집었던 윗부분은 그때 찢어졌나 보다. 한 장은 부두까지 날아와 내가 주웠고.”</p>',btn('어젯밤 일을 순서대로 맞추기','amend({explained:true})'))
   if(n===6)return timeline()
   const [title,body,b]=({
    1:['사진이 나왔다!','우산은 지금의 독도, 무릉은 지금의 울릉도야. 동도는 독도의 동쪽에 있어.','필름 꺼내기'],
-   8:['“그럼 나도 자세히 봐 줘.”','“사진에 안 보인다고 처음부터 없었던 건 아니구나.” 몽이가 시험표의 빈칸을 톡톡 쳤다. “여기도 다시 볼까?”','시험표 펼치기'],
-   12:['전시 준비가 거의 끝났다','“도윤아, 벽을 봐. 우리가 처음 찾으러 온 독도 이름표를 이제 돌려놓을 수 있어!”','지도 앞으로']
+   8:['“그럼 나도 자세히 봐 줘.”','“사진에 안 보인다고 처음부터 없었던 건 아니구나.” 몽이가 연습 종이의 빈칸을 톡톡 쳤다. “내 친구도 여기 있었을 거야. 다시 볼까?”','연습 종이 펼치기'],
+   12:['전시 준비가 거의 끝났다','“카드를 다 놓았어! 이제 드디어 지도에 독도 이름표를 걸 수 있어!”','지도 앞으로']
   })[n]
   return work(title,'<blockquote>'+body+'</blockquote>'+(n===1?'<p>이름표가 딱 맞자 작은 서랍이 열렸다. 안에는 사진이 찍힌 필름이 한 장 있었다.</p>':''),btn(b,n===1?'advance(2,9)':'advance('+(n+1)+')'))
  }
@@ -1971,27 +1971,27 @@ function investigate(){
  if(more.loc!==task()[1]||travelSteps[n])return lateMap()
  if(n===0){
   const p=z.lamp||0,x=[33,51,68][p]
-  work('움직이는 그림자',mini(14,'<div class="beam" style="--lamp:'+x+'%"></div><i class="droplet" style="left:'+x+'%"></i>'+(p===2?locate(68,62,tapHere('종이 귀퉁이'),'advance(1)'):''))+'<p>아래 버튼으로 램프를 옮겨서 살짝 들린 종이 귀퉁이를 찾아보자.</p><div class="evidence">'+['왼쪽','가운데','오른쪽'].map((t,i)=>btn(t,'amend({lamp:'+i+'})',p===i?'sel':'')).join('')+'</div>')
+  work('종이가 들뜬 곳 찾기',mini(14,'<div class="beam" style="--lamp:'+x+'%"></div><i class="droplet" style="left:'+x+'%"></i>'+(p===2?locate(68,62,tapHere('종이 귀퉁이'),'advance(1)'):''))+'<p>아래 버튼으로 램프를 옮겨서 살짝 들린 종이 귀퉁이를 찾아보자.</p><div class="evidence">'+['왼쪽','가운데','오른쪽'].map((t,i)=>btn(t,'amend({lamp:'+i+'})',p===i?'sel':'')).join('')+'</div>')
  }else if(n===1&&!z.flip){
-  work('거꾸로 된 글자',mini(15,'<b class="reverseTag">우산　 무릉　 동도</b>')+'<p>종이를 떼어 보니 검은 얼룩뿐, 얼굴은 보이지 않는다. “너무 젖었구나. 마른 다음에 봐야 해.” 해솔 선생님이 마른 천에 싸 주신 종이를 가방에 넣었다.</p><p>그 밑에 사진 서랍이 있다. ‘이름표를 맞추면 열립니다.’ 그런데 투명판에 글자가 거꾸로 보인다!</p>',btn('투명판 뒤집기','amend({flip:true})'))
+  work('거꾸로 된 글자',mini(15,'<b class="reverseTag">우산　 무릉　 동도</b>')+'<p>종이를 떼어 보니 검은 얼룩뿐, 얼굴은 보이지 않는다. “너무 젖었구나. 마른 다음에 봐야 해.” 해솔 선생님이 마른 천에 싸 주신 종이를 가방에 넣었다.</p><p>종이를 떼어 낸 자리에 작은 사진 서랍이 있다. ‘섬의 옛 이름을 맞히면 열립니다.’ 그런데 이름이 적힌 유리판이 뒤집혀서 글자가 거꾸로 보인다!</p>',btn('유리판 뒤집기','amend({flip:true})'))
  }else if(n===3){
-  const inner='<b class="serial">17</b>'+(z.flip?locate(42,39,z.band?'✓ 제목':tapHere('윗줄'),'amend({band:true})')+locate(76,67,z.anchor?'✓ 닻':tapHere('도장'),'amend({anchor:true})'):'')
-  work('창에 비친 두 장',mini(17,inner,z.flip?'':'mirrored')+'<p>'+(z.flip?'반짝이는 두 곳을 클릭해 보자.':'“17이라고 썼는데, 숫자가 왜 이렇지?”')+'</p>'+(z.band?'<p>왼쪽　<b>거짓말을 찾아라</b>라고 쓴 띠가 있다.</p>':'')+(z.anchor?'<p>오른쪽　<b>닻 도장</b>이다. '+(s.mail?'항구에서 받은 봉투에도 똑같은 도장이 있었다. 고동철 선장님의 도장이다!':'“저건 여객선 고동철 선장님의 도장이야.” 소라가 알려 줬다.')+'</p>':''),!z.flip?btn('좌우 뒤집기','amend({flip:true})'):z.band&&z.anchor?btn('지도에서 선장 찾기','advance(4)'):'')
+  const inner='<b class="serial">17</b>'+(z.flip?locate(42,39,z.band?'✓ 제목':tapHere('맨 위 글씨'),'amend({band:true})')+locate(76,67,z.anchor?'✓ 닻':tapHere('도장'),'amend({anchor:true})'):'')
+  work('사진 속 카드 두 장',mini(17,inner,z.flip?'':'mirrored')+'<p>'+(z.flip?'반짝이는 두 곳을 클릭해 보자.':'숫자 17과 글씨가 거꾸로 보인다. 사진을 뒤집어 보자.')+'</p>'+(z.band?'<p>왼쪽　<b>‘거짓말을 찾아라’</b>라는 제목이 적혀 있다.</p>':'')+(z.anchor?'<p>오른쪽　<b>닻 도장</b>이다. '+(s.mail?'항구에서 받은 봉투에도 똑같은 도장이 있었다. 고동철 선장님의 도장이다!':'“저건 여객선 고동철 선장님의 도장이야.” 소라가 알려 줬다.')+'</p>':''),!z.flip?btn('좌우 뒤집기','amend({flip:true})'):z.band&&z.anchor?btn('지도에서 선장 찾기','advance(4)'):'')
  }else if(n===5){
   // 접힌 곳 → 틀린 문장 → 번진 글자 → 찢어진 제목. 사라진 네 군데를 차례로 되살린다.
   const far='독도는 울릉도에서 87.4 km 떨어져 있다.',never='맑은 날에도 울릉도에서는 절대 보이지 않는다.'
   const middle=!z.open?btn('접힌 가운데 펼치기','amend({open:true})'):!z.lie?btn(far,`respond('울릉도에서 독도까지는 정말 87.4km야. 맞는 말이니까 다른 문장을 살펴보자.')`)+btn(never,'amend({lie:true})'):'<p>'+far+'<br><span class="wrongLine">'+never+'</span></p>'
-  const ask=!z.open?'첫 줄과 내 이름 사이에 접힌 자국이 있다. 무슨 말이 숨어 있을까?':!z.lie?'독도에 대한 문장이 두 개 나왔다. 우리가 찾은 증거와 다른 문장을 눌러 보자.':!z.word?'소라의 사진에는 독도가 찍혀 있었다. 일부러 틀린 말을 넣은 카드다! 그럼 <b>이름 앞의 번진 두 글자</b>는 뭘까? 인쇄소 주문서를 떠올려 보자.':'‘그림 한도윤’. 내가 쓴 글이 아니라 내가 그린 그림이라는 뜻이었다! 마지막으로 <b>찢어진 제목</b>을 골라 붙이자.'
+  const ask=!z.open?'첫 줄과 내 이름 사이가 접혀 있다. 펼치면 무슨 말이 나올까?':!z.lie?'독도에 대한 문장이 두 개 나왔다. 둘 중에서 틀린 문장을 눌러 보자.':!z.word?'소라의 사진에는 독도가 찍혀 있었으니까 이 말은 틀렸다. 일부러 틀린 말을 넣은 카드였다! 그럼 <b>이름 앞의 번진 두 글자</b>는 뭘까? 인쇄소 주문서를 떠올려 보자.':'‘그림 한도윤’. 내가 쓴 글이 아니라 내가 그린 그림이라는 뜻이었다! 마지막으로 <b>찢어진 제목</b>을 골라 붙이자.'
   const choices=!z.lie?'':!z.word?btn('범인',`respond('범인의 이름을 찍어 달라고 인쇄소에 주문했을까? 주문서에는 누구의 이름을 찍으라고 했지?')`)+btn('그림','amend({word:true})')+btn('편지',`respond('편지를 쓴 적은 없잖아. 도윤이가 박물관에 보낸 건 뭐였지?')`):btn('나의 고백',`respond('사진 속 왼쪽 카드에는 다른 글씨가 있었어. 틀린 문장이 왜 들어 있을까?')`)+btn('거짓말을 찾아라','advance(6)')+btn('독도 가는 길',`respond('길을 알려 주는 말은 없어. 틀린 문장이 왜 들어 있을까?')`)
   work('사라진 부분을 되살려라','<small>전시 지도에서 발견한 쪽지</small><div class="restore"><div class="manuscript"><b>✂　제목이 찢어진 자리</b><p>내가 이름표를 가져갔다.</p>'+middle+'<p style="text-align:right">— '+(z.word?'<b>그림</b>':'■■')+' 한도윤</p></div><div><p>'+ask+'</p>'+(choices?'<div class="evidence">'+choices+'</div>':'')+'</div></div>')
  }else if(n===6&&z.count){
-  work('이름 열 개, 강치는 몇 마리?', '<small>'+(s.extra?'서랍에서 찾은 시험표':'해솔 선생님이 건넨 시험표 사본')+'</small><p>몽이가 인쇄소에서 강치를 열 번 찍어 본 종이를 내밀었다. “도윤아, 이름은 열 개인데 강치도 열 마리야?”</p><div class="joined">'+[0,1,2].map(slipGroup).join('')+'</div><p>“아홉 마리뿐이야. 첫 번째 강치가 없어!”</p><blockquote>몽이　“상자에서 떼어 낸 얇은 종이에 얼룩이 있었지? 첫 칸에 대 보자. 박물관에는 종이 밑에서 빛을 비추는 빛판이 있대!”</blockquote>',btn('박물관 찾기','advance(7)'))
+  work('이름 열 개, 강치는 몇 마리?', '<small>'+(s.extra?'서랍에서 찾은 연습 종이':'해솔 선생님이 주신 연습 종이')+'</small><p>몽이가 연습 종이를 다시 펼쳤다. “도윤아, 네 이름은 열 개잖아. 그럼 강치도 열 마리야?”</p><div class="joined">'+[0,1,2].map(slipGroup).join('')+'</div><p>“아홉 마리뿐이야. 첫 번째 강치가 없어!”</p><blockquote>몽이　“상자에서 떼어 낸 얇은 종이에 얼룩이 있었지? 첫 칸에 대 보자. 박물관에는 종이 밑에서 빛을 비추는 빛판이 있대!”</blockquote>',btn('박물관으로 가기','advance(7)'))
  }else if(lessons[n])displayPanel()
  else if(n===9){
   const seq=z.seq||0
-  work('강치가 빠진 칸을 찾아라','<p>시험표가 너무 길어서 세 조각으로 접혀 있다. 숫자가 작은 쪽부터 눌러서 펼쳐 보자.</p><div class="joined">'+([0,1,2].slice(0,seq).map(slipGroup).join('')||'첫 조각을 골라 주세요.')+'</div><div class="evidence parts">'+[2,0,1].filter(i=>i>=seq).map(i=>btn(slipGroup(i)+'●'.repeat(i+1),'sequence('+i+')')).join('')+'</div>'+(seq===3?'<p>먹이 가장 연한 첫 칸에만 그림이 없다.</p>':''),seq===3?btn('상자에서 찾은 종이 꺼내기','advance(10)'):'')
+  work('강치가 빠진 칸을 찾아라','<p>연습 종이가 길어서 세 번 접혀 있다. 숫자가 작은 쪽부터 눌러서 펼쳐 보자.</p><div class="joined">'+([0,1,2].slice(0,seq).map(slipGroup).join('')||'첫 조각을 골라 주세요.')+'</div><div class="evidence parts">'+[2,0,1].filter(i=>i>=seq).map(i=>btn(slipGroup(i)+'●'.repeat(i+1),'sequence('+i+')')).join('')+'</div>'+(seq===3?'<p>첫 번째 칸에만 강치가 없다!</p>':''),seq===3?btn('상자에서 찾은 종이 꺼내기','advance(10)'):'')
  }else if(n===10){
-  if(!z.on)return work('먹선이 이어지는 칸','<p>상자에서 찾은 종이를 강치가 없는 칸에 올려 보자.</p><div class="evidence proof">'+[1,2,3].map(j=>btn('<span style="opacity:'+(j===1?(z.laid ? .42 : 0):.5)+'">'+sealInk()+'</span>'+j+'번 칸',j===1?'amend({laid:true})':`respond('여긴 이미 강치가 보여. 빈칸을 찾아볼까?')`,j===1&&z.laid?'sel':'')).join('')+'</div>'+(z.laid?'<p>번진 먹물이 빈칸에 쏙 들어맞는다!</p>':''),z.laid?btn('빛판 켜기','amend({on:true})'):'')
+  if(!z.on)return work('빈칸에 종이 올리기','<p>상자에서 찾은 종이를 강치가 없는 칸에 올려 보자.</p><div class="evidence proof">'+[1,2,3].map(j=>btn('<span style="opacity:'+(j===1?(z.laid ? .42 : 0):.5)+'">'+sealInk()+'</span>'+j+'번 칸',j===1?'amend({laid:true})':`respond('여긴 이미 강치가 보여. 빈칸을 찾아볼까?')`,j===1&&z.laid?'sel':'')).join('')+'</div>'+(z.laid?'<p>번진 먹물이 빈칸에 쏙 들어맞는다!</p>':''),z.laid?btn('빛판 켜기','amend({on:true})'):'')
   work('누가 나를 불렀을까?','<p>종이 밑에서 빛을 비추자 검은 얼룩이 강치 얼굴로 보였다. 몽이에게 그려 준 목도리가 이 강치에게는 없다. 목도리가 없는 강치를 클릭해 보자.</p><div class="evidence proof lit">'+btn(sealInk(true)+'내가 그린 몽이',`respond('이건 목도리를 맨 몽이야. 옆에서 소리가 나.')`)+btn(sealInk()+'종이에 남은 강치','advance(11,13)')+'</div>')
  }else if(n===13){
   work('독도 이름표를 돌려놓자','<p>이제 독도는 이름 없는 섬이 아니다! 울릉도에서 동남쪽으로 87.4 km, 이름표가 들어갈 자리를 눌러 보자.</p><div class="seaMap"><svg viewBox="0 0 400 232" aria-hidden="true"><path d="M200 116L76 49M200 116L322 49M200 116L76 185M200 116L322 185" fill="none" stroke="#34595c" stroke-dasharray="4 5"/><path fill="#738962" stroke="#40665b" d="M170 107L194 85L212 92L223 86L230 110L215 128L190 130L172 121Z"/></svg><strong>↑ 북</strong><b>울릉도</b>'+['북서','북동','남서','남동'].map((t,i)=>locate(i%2?81:19,i<2?21:80,t+'쪽',i===3?'advance(14)':`respond('북쪽이 위야. 울릉도에서 오른쪽 아래로 가 보자.')`)).join('')+'</div>')
