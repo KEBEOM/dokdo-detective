@@ -5,10 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preload" as="image" href="assets/night.webp">
 <title>묵해 | 사라진 섬의 이름</title>
+<link rel="preload" href="assets/fonts/hahmlet-500.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+/* 함렛(Hahmlet) · SIL Open Font License 1.1 · assets/fonts/OFL.txt */
+@font-face{font-family:Hahmlet;src:url(assets/fonts/hahmlet-500.woff2) format('woff2');font-weight:100 500;font-display:swap}
+@font-face{font-family:Hahmlet;src:url(assets/fonts/hahmlet-700.woff2) format('woff2');font-weight:600 900;font-display:swap}
 :root{--ink:#223932;--ochre:#8d7760;--red:#943f2d;--paper:#fcf5e6;--edge:#b59c7a}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 45% 15%,#fcf7ea,transparent 76%),#e9dfcb;color:var(--ink);font:16px/1.7 "Batang","Noto Serif CJK KR","AppleMyungjo",serif;word-break:keep-all;overflow-wrap:anywhere;min-height:100dvh}
+body{margin:0;background:radial-gradient(ellipse at 45% 15%,#fcf7ea,transparent 76%),#e9dfcb;color:var(--ink);font:16px/1.7 Hahmlet,"Noto Serif KR","Noto Serif CJK KR","AppleMyungjo","Batang",serif;word-break:keep-all;overflow-wrap:anywhere;min-height:100dvh}
 main,#tour{width:min(96%,1120px);margin:auto;padding:clamp(4px,1.5vh,20px) 0}
 header,footer,nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 header,footer{padding:10px 0}
@@ -56,8 +60,8 @@ blockquote{background:#ead9b46b;padding:12px 16px;margin:12px 0;border-left:3px 
 .portrait2.full{display:block;float:none;border-radius:1px;width:min(100%,44dvh,345px);margin:8px auto 20px}
 .scene{width:100%;height:clamp(76px,15dvh,130px);object-fit:cover;object-position:center 44%}
 .stamp{display:inline-block;color:#993820;border:3px double;padding:3px 12px;font-weight:900;transform:rotate(-4deg);animation:seal .45s both}
-.dial{margin:auto;width:166px;height:166px;border:7px double #ac793f;background:#fffaeb;border-radius:50%;display:grid;place-content:center;text-align:center;font:bold 34px Georgia;color:var(--red)}
-.dial b{font:15px system-ui;color:var(--ink)}
+.dial{margin:auto;width:166px;height:166px;border:7px double #ac793f;background:#fffaeb;border-radius:50%;display:grid;place-content:center;text-align:center;font:bold 34px Hahmlet,serif;color:var(--red)}
+.dial b{font:15px Hahmlet,serif;color:var(--ink)}
 .dial+nav{justify-content:center}
 .strip{display:flex;gap:6px;flex-wrap:wrap}
 .strip button{flex:1;min-width:108px;font-size:14px;padding:8px}
@@ -135,7 +139,7 @@ body:has(.titleArt[open]) main{visibility:hidden}
 .line .speaker:before{content:'';width:8px;height:8px;background:#bc6245;transform:rotate(45deg)}
 .line p{margin:6px 0 12px;min-height:3.3em;font-size:clamp(18px,1.65vw,22px);line-height:1.65;letter-spacing:-.01em;text-wrap:pretty}
 .line nav{display:flex;align-items:center;gap:9px;border:0;padding:0}
-.line .count{margin-right:auto;color:#e7dabe;font:15px Georgia,serif;letter-spacing:.08em}
+.line .count{margin-right:auto;color:#e7dabe;font:15px Hahmlet,serif;letter-spacing:.08em}
 .line button{background:transparent;border-color:#dfcfac69;color:#f9efd8;padding:7px 16px}
 .line button:disabled{opacity:.45;cursor:default}
 .line button.forward{background:#f1dfbb;color:#1f322c;border-color:#ebc998;min-width:135px}
@@ -232,7 +236,7 @@ body:has(dialog.titleArt[open]){overflow:hidden}
 .chart{position:relative;aspect-ratio:16/9;border:1px solid var(--ochre);background:#e5d8bc}
 .chart img{display:block;width:100%;height:100%;position:absolute}
 .chart .place{transform:translate(-50%,-50%);position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:44px;background:none;padding:0;border:none;white-space:nowrap}
-.place b{display:block;font:700 clamp(14px,1.7vw,18px)/1.4 "Batang","Noto Serif CJK KR",serif;background:#fffaeb;border:1px solid #68533b;box-shadow:0 3px 9px #34201550;color:#20362f;padding:6px 14px}
+.place b{display:block;font:700 clamp(14px,1.7vw,18px)/1.4 Hahmlet,"Noto Serif KR","AppleMyungjo",serif;background:#fffaeb;border:1px solid #68533b;box-shadow:0 3px 9px #34201550;color:#20362f;padding:6px 14px}
 .place em{background:#1e4741;color:white;padding:2px 8px;font-size:13px;font-style:normal}
 .place.here b{color:#fff;background:#1e4741;border-color:#f9eac6}
 .place.goal em,.place.goal b{background:#963a25;color:#fff7e3;border-color:#fff6db}
@@ -299,11 +303,11 @@ body:has(.titleArt[open]) #late{visibility:hidden}
 .droplet{width:5%;aspect-ratio:1;top:42%;background:#39281ce6;border:2px solid #fad67b;border-radius:62% 38% 49% 44%;box-shadow:0 1px 10px #f9d07e,0 0 0 5px #fff3b458}
 .mirrored{transform:scaleX(-1)}
 .reverseTag{top:54%;left:49%;transform:translate(-50%,-50%) rotate(-6deg) scaleX(-1)}
-.serial{left:12%;top:16%;font:bold 21px Georgia;transform:translate(-50%,-50%) rotate(-5deg)}
+.serial{left:12%;top:16%;font:bold 21px Hahmlet,serif;transform:translate(-50%,-50%) rotate(-5deg)}
 .manuscript{padding:12px 18px;margin-top:8px;background:#f1deb7;border:1px solid #cdb58f;box-shadow:inset 0 -8px 28px #9c58152b}
 .manuscript button{display:block;border-style:dashed;width:100%;margin:auto}
 .inkStrip{display:flex;flex:1;line-height:1.3}
-.inkStrip>span{display:block;flex:1;text-align:center;font:15px Georgia;border-right:1px dashed #8b7253}
+.inkStrip>span{display:block;flex:1;text-align:center;font:15px Hahmlet,serif;border-right:1px dashed #8b7253}
 .inkStrip em,.proof span,.proof svg,.inkStrip svg{display:block;width:100%;margin:auto}
 .proof svg{max-width:164px}
 .joined{display:flex;background:#eee0c4;padding:6px;justify-content:center;margin:10px 0;align-items:center;min-height:65px}
@@ -675,6 +679,7 @@ button{touch-action:manipulation}
  #d:not(.story):not(.titleArt) .sheet p{margin-block:4px;line-height:1.45}
  #d:not(.story):not(.titleArt) .sheet>nav:last-child{margin-top:5px;padding-top:5px}
  #d:not(.story):not(.titleArt) button:not(.portrait2):not(.target){min-height:36px;padding-block:4px}
+ #d.titleArt h1{margin-bottom:14px}
  #d .exposed{width:40%}
  #d .sheet:has(.dial) .dial{float:none;display:inline-flex;align-items:baseline;gap:10px;width:auto;height:auto;margin:2px 14px 2px 0;padding:3px 18px;border-width:4px;border-radius:40px;white-space:nowrap}
  #d .sheet .dial+nav{display:inline-flex;vertical-align:middle;margin:0;padding:0;border:0}
@@ -994,7 +999,7 @@ function captain(){
  if(!s.mail)return show('고동철　·　여객선 선장','“네가 도윤이구나!”','<p>“허허, 목도리 두른 강치는 처음 보는구나! 우체통에 네 이름이 적힌 종이를 넣어 뒀단다. 먼저 열어 보렴.”</p>',btn('우체통 열어 보기','mail()'))
  if(s.cap)return show('도동항　·　부두','선장님은 배로 가셨다','<p>밧줄 옆에 쪽지가 놓여 있다. ‘낮에는 배 일로 바쁩니다. 저녁에 만나요. ― 고동철’</p><p>“도윤아, 그동안 다른 단서를 찾아보자!”</p>',s.open?btn('지도 보기','travelMap()'):btn('나침반 살펴보기','puzzle()'))
  s.cap=true;update()
- show('고동철　·　여객선 선장','“그 닻은 내 도장이야.”','<p>“아침에 부두에서 네 이름이 적힌 젖은 종이를 주웠단다. 그래서 봉투에 넣어 뒀지.”</p>'+NEXT+'{horn}<p>“선장님, 이 글을 누가 썼는지 아세요?”</p><p>“그건 말이다, 실은…….” <b>뿌우―!</b><br>“이런, 배가 떠날 시간이네! 저녁에 다시 오렴.”</p>'+NEXT+'<p>“대신 이 나침반을 줄게. 울릉도에서 독도까지의 거리를 맞히면 열린단다. 80km보다 멀고 90km보다 가까워.”</p>',btn('나침반 살펴보기','puzzle()'))
+ show('고동철　·　여객선 선장','“그 닻은 내 도장이야.”','<p>“아침에 부두에서 네 이름이 적힌 젖은 종이를 주웠단다. 그래서 봉투에 넣어 뒀지.”</p>'+NEXT+'{horn}<p>“선장님, 이 글을 누가 썼는지 아세요?”</p><p>“그건 말이다, 실은……” <b>뿌우―!</b><br>“이런, 배가 떠날 시간이네! 저녁에 다시 오렴.”</p>'+NEXT+'<p>“대신 이 나침반을 줄게. 울릉도에서 독도까지의 거리를 맞히면 열린단다. 80km보다 멀고 90km보다 가까워.”</p>',btn('나침반 살펴보기','puzzle()'))
 }
 
 function puzzle(){if(s.open)return opened();idx=0;h=0;dial()}
@@ -1167,7 +1172,7 @@ function gain2(i){
  say2(0,'찾은 단서　'+keys2.filter(k=>q[k]).length+' / 3',facts2[i]+'</p>'+NEXT+'<p>'+lead,btn('지도 보기','travelMap()')+btn('수첩 보기','notes2()'))
 }
 
-function cap2(){say2(2,s.cap?'또 바쁜 선장님':'바쁜 선장님','“'+(s.cap?'':'네가 도윤이구나! 네 이름이 적힌 종이를 부두에서 주웠는데……. ')+'오후 배를 타실 손님 한 분이 안 오셔서 찾으러 올라왔단다. '+(s.cap?'그 글 ':'자세한 ')+'이야기는 저녁에 부두에서 하자꾸나!”</p>'+NEXT+'<p>선장님은 가다 말고 인쇄소를 가리켰다.<br>“어, 저 문틈에 종이가 끼어 있네?”',btn('인쇄소 문 살펴보기','shop2()'))}
+function cap2(){say2(2,s.cap?'또 바쁜 선장님':'바쁜 선장님','“'+(s.cap?'':'네가 도윤이구나! 네 이름이 적힌 종이를 부두에서 주웠는데…… ')+'오후 배를 타실 손님 한 분이 안 오셔서 찾으러 올라왔단다. '+(s.cap?'그 글 ':'자세한 ')+'이야기는 저녁에 부두에서 하자꾸나!”</p>'+NEXT+'<p>선장님은 가다 말고 인쇄소를 가리켰다.<br>“어, 저 문틈에 종이가 끼어 있네?”',btn('인쇄소 문 살펴보기','shop2()'))}
 
 function shop2(){say2(0,'문틈에 끼인 주문서','인쇄소 문은 잠겨 있다. ‘육지에 종이 사러 감. 모레 돌아옴.’<br>대신 문틈에서 박물관이 보낸 주문서를 찾았다.</p>'+NEXT+'<p>‘17호 카드. 강치 그림과 그림을 그린 사람의 이름을 찍어 주세요.’<br>그림을 그린 사람은 바로 나다!',btn('수첩에 적기','gain2(0)'))}
 
@@ -1344,7 +1349,7 @@ const films=[
  {name:'상자에서 들린 목소리',title:'제2장  ·  남겨진 목소리',available:()=>q.done,frames:[
   cut(11,HS,'“여기 있다! 조금 젖었지만 아이들이 쓴 글씨는 그대로야. 잘 말려서 전시 전에 다시 걸자.”',{prop:'tag'},'knock'),
   cut(11,DY,'“이름표를 찾아서 정말 다행이에요! 이제 카드에 글을 쓴 사람과 몽이의 친구만 찾으면 돼요.”'),
-  cut(11,'작은 목소리','“도윤아…… 나 여기 있어…….”',{at:[82,34,1.8],mood:'voice'},'voice'),
+  cut(11,'작은 목소리','“도윤아…… 나 여기 있어……”',{at:[82,34,1.8],mood:'voice'},'voice'),
   cut(10,MG,'“이 목소리야! 어젯밤에 도와 달라고 했던 내 친구! 상자 쪽에서 들려!”'),
   cut(11,DY,'“상자 뚜껑을 봐. 섬 그림 옆에 검은 얼룩이 있어. 혹시 저기서 나는 소리일까? 한번 만져 볼게.”',{},'drop','얼룩을 만져 본다',[77,43,'얼룩']),
   cut(11,ME,'얼룩에 손을 대자 물 한 방울이 뚝 떨어졌다. 내 손바닥에 작은 지느러미 자국이 남았다. 몽이의 친구는 이 상자에 있는 게 틀림없다!',{at:[84,48,2.3]},'drop','제2장 마치기')
@@ -1722,7 +1727,7 @@ function restoreSlot(n,approved=false){
  more=readMore(v.more);saveLate();s=v.first;q=v.second;remember(v.where);update();save2();resume()
 }
 function copyrightInfo(){
- show('묵해　/　墨海','저작권 및 출처','<p>© 2026 묵해 — 사라진 섬의 이름</p><p>이야기와 등장인물, 사건은 창작입니다. 배경과 인물 삽화는 생성형 AI를 활용해 제작했습니다. 실제 지형과 시설은 그림과 다를 수 있습니다.</p><p>참고 도서 「소중한 우리 땅, 독도」의 권리는 해당 권리자에게 있습니다. 독도의 위치와 섬 구성은 경상북도와 동북아역사재단의 공개 자료로 확인했습니다.</p><p>배경음악 〈파도가 돌아오는 골목〉과 항구의 물소리는 생성형 AI로 제작했습니다. 효과음은 브라우저에서 합성하며 글꼴은 기기 기본 글꼴을 사용합니다.</p>',btn('제목 화면','start()'),false)
+ show('묵해　/　墨海','저작권 및 출처','<p>© 2026 묵해 — 사라진 섬의 이름</p><p>이야기와 등장인물, 사건은 창작입니다. 배경과 인물 삽화는 생성형 AI를 활용해 제작했습니다. 실제 지형과 시설은 그림과 다를 수 있습니다.</p><p>글꼴은 함렛(Hahmlet)이며 SIL 오픈 폰트 라이선스 1.1에 따라 사용했습니다.</p><p>참고 도서 「소중한 우리 땅, 독도」의 권리는 해당 권리자에게 있습니다. 독도의 위치와 섬 구성은 경상북도와 동북아역사재단의 공개 자료로 확인했습니다.</p><p>배경음악 〈파도가 돌아오는 골목〉과 항구의 물소리는 생성형 AI로 제작했습니다. 효과음은 브라우저에서 합성하며 글꼴은 기기 기본 글꼴을 사용합니다.</p>',btn('제목 화면','start()'),false)
 }
 function start(){
  playingGame=false;playScore()
