@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preload" as="image" href="assets/night.webp">
 <title>묵해 | 사라진 섬의 이름</title>
 <style>
@@ -29,10 +29,8 @@ footer span:empty{display:none}
 #photo,.landscape,svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .landscape{opacity:0}
 .landscape.ready{opacity:1}
-#photo{animation:bloom 1.5s ease-out}
-.landscape.ready{animation:wash .6s ease-out}
 .mist{position:absolute;z-index:1;pointer-events:none;inset:10% 18% 55% 7%;background:radial-gradient(ellipse,#fff9ed85,transparent 68%);animation:drift 12s ease-in-out infinite alternate}
-#map:after{content:'';position:absolute;pointer-events:none;left:47%;top:66%;width:13%;height:6%;background:repeating-linear-gradient(175deg,transparent 0 6px,#fff9dbad 7px,transparent 8px);mask-image:radial-gradient(ellipse,black,transparent 70%);animation:water 3s infinite alternate}
+#map:after{content:'';position:absolute;pointer-events:none;left:47%;top:66%;width:13%;height:6%;background:repeating-linear-gradient(175deg,transparent 0 6px,#fff9dbad 7px,transparent 8px);mask-image:radial-gradient(ellipse,black,transparent 70%);opacity:.46;animation:water 3s infinite alternate}
 .spot,.pin2{position:absolute;z-index:2;padding:0;border:0;background:transparent!important;display:grid;place-items:center;color:var(--ink)!important;min-height:40px}
 .pin2{transform:translate(-50%,-50%);min-height:48px}
 .spot span,.pin2 span{white-space:nowrap;padding:4px 10px;background:#fff8e9f5;font-size:clamp(12px,1.5vw,16px);border:1px solid #756149;box-shadow:0 2px 8px #25190d3d,0 0 0 2px #fff5e4ab;line-height:1.55;display:flex;align-items:center;gap:7px}
@@ -52,11 +50,11 @@ ul{padding-left:22px}
 .sheet>nav:last-child{border-top:1px solid #b59c7a80;margin-top:18px}
 blockquote{background:#ead9b46b;padding:12px 16px;margin:12px 0;border-left:3px solid #aa6447;display:flow-root}
 #msg,#err2{color:#8c3622;font-weight:bold}
-.portrait2{width:clamp(92px,25vw,148px);aspect-ratio:1;float:left;padding:0;position:relative;overflow:hidden;border-radius:50%;margin:3px 18px 13px 1px;animation:enter .35s ease-out;box-shadow:0 0 0 3px #fffcf4,0 0 0 4px var(--edge);border:0}
+.portrait2{width:clamp(92px,25vw,148px);aspect-ratio:1;float:left;padding:0;position:relative;overflow:hidden;border-radius:50%;margin:3px 18px 13px 1px;box-shadow:0 0 0 3px #fffcf4,0 0 0 4px var(--edge);border:0}
 .portrait2:hover{box-shadow:0 0 0 3px #fff,0 0 0 4px var(--red)}
 .portrait2 img{position:absolute;max-width:none}
 .portrait2.full{display:block;float:none;border-radius:1px;width:min(100%,44dvh,345px);margin:8px auto 20px}
-.scene{width:100%;height:clamp(76px,15dvh,130px);object-fit:cover;object-position:center 44%;animation:enter .36s ease-out}
+.scene{width:100%;height:clamp(76px,15dvh,130px);object-fit:cover;object-position:center 44%}
 .stamp{display:inline-block;color:#993820;border:3px double;padding:3px 12px;font-weight:900;transform:rotate(-4deg);animation:seal .45s both}
 .dial{margin:auto;width:166px;height:166px;border:7px double #ac793f;background:#fffaeb;border-radius:50%;display:grid;place-content:center;text-align:center;font:bold 34px Georgia;color:var(--red)}
 .dial b{font:15px system-ui;color:var(--ink)}
@@ -69,7 +67,7 @@ blockquote{background:#ead9b46b;padding:12px 16px;margin:12px 0;border-left:3px 
 #d input[type=checkbox]{width:20px;height:20px;vertical-align:middle}
 label{cursor:pointer}
 body:has(.titleArt[open]) main{visibility:hidden}
-.titleArt{width:min(95%,1080px);background:linear-gradient(90deg,#faf1dffb,#faf1dfe8 27%,#faf1df33 62%,transparent 80%),url(assets/harbor.webp) 65% center/cover,#faf1df;padding:clamp(25px,5vw,70px);animation:bloom .95s ease-out;box-shadow:0 12px 44px #42321930,0 0 0 6px #f6eedc,0 0 0 7px #947f61}
+.titleArt{width:min(95%,1080px);background:linear-gradient(90deg,#faf1dffb,#faf1dfe8 27%,#faf1df33 62%,transparent 80%),url(assets/harbor.webp) 65% center/cover,#faf1df;padding:clamp(25px,5vw,70px);box-shadow:0 12px 44px #42321930,0 0 0 6px #f6eedc,0 0 0 7px #947f61}
 .titleArt::backdrop{background:transparent}
 .titleArt .sheet{max-width:380px}
 .titleArt blockquote{background:#fff7e4ba}
@@ -79,12 +77,9 @@ body:has(.titleArt[open]) main{visibility:hidden}
 .cover span{display:block;font-size:clamp(20px,2vw,26px);letter-spacing:.17em;margin-top:10px}
 .cover em{writing-mode:vertical-rl;font-size:20px;vertical-align:top;margin:10px 0 0 10px;letter-spacing:.12em}
 .chapters{font-weight:bold;line-height:1.9}
-@keyframes seal{from{opacity:0;transform:scale(2) rotate(14deg)}}
-@keyframes enter{from{opacity:0;transform:translateY(10px)}}
-@keyframes drift{to{transform:translateX(24%);opacity:.25}}
-@keyframes water{to{transform:scaleX(1.4) translateY(5px);opacity:.18}}
-@keyframes bloom{from{clip-path:circle(0 at 50% 48%);filter:grayscale(1)}to{clip-path:circle(82% at 50% 48%);filter:grayscale(0)}}
-@keyframes wash{from{filter:grayscale(1) sepia(.15);opacity:.5}}
+@keyframes seal{from{transform:scale(2) rotate(14deg)}}
+@keyframes drift{to{transform:translateX(24%)}}
+@keyframes water{to{transform:scaleX(1.4) translateY(5px)}}
 @media(max-width:680px){
  header strong{width:100%;font-size:18px}
  header,footer,nav{gap:6px}
@@ -147,9 +142,9 @@ body:has(.titleArt[open]) main{visibility:hidden}
 .line button:enabled:hover,.line button:focus-visible{background:#913e2d;color:#fffaed}
 .line .answers{display:flex;flex-wrap:wrap;gap:8px}
 .story .glint{position:absolute;left:var(--x);top:var(--y);width:7%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none}
-.glint:before,.glint:after{content:'';position:absolute;inset:0;border:2px solid #fffae7;border-radius:50%;box-shadow:0 0 10px #62d6dcaa,inset 0 0 15px #62d6dcaa;animation:rings 2.6s ease-out infinite}
+.glint:before,.glint:after{content:'';position:absolute;inset:0;border:2px solid #fffae7;border-radius:50%;box-shadow:0 0 10px #62d6dcaa,inset 0 0 15px #62d6dcaa;animation:rings 1.8s ease-in-out infinite alternate}
 .glint:after{animation-delay:-1.3s}
-@keyframes rings{from{transform:scale(.25);opacity:0}25%{opacity:1}to{transform:scale(1.45);opacity:0}}
+@keyframes rings{from{transform:scale(.72)}to{transform:scale(1.23)}}
 #d.album{width:min(94%,760px)}
 .memories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 14px;margin:18px 0}
 .memories button{padding:0;overflow:hidden;font-size:15px;text-align:left;border:1px solid #bba685;background:#fff9e9}
@@ -208,7 +203,6 @@ body:has(.titleArt[open]) main{visibility:hidden}
  header button.longer{flex:1.45}
 }
 @media(orientation:landscape) and (max-height:480px){#d.titleArt{padding-top:25px;min-height:80dvh}.titleArt .cover{margin:8px 0}}
-#d.titleArt{animation:enter .38s ease-out}
 #d.titleArt .legal:focus:not(:focus-visible){outline:none}
 
 body:has(.titleArt[open]) #tour{visibility:hidden}
@@ -220,11 +214,9 @@ body:has(dialog.titleArt[open]){overflow:hidden}
 /* 대사 길이가 달라져도 같은 장면에서 그림과 조작부는 움직이지 않는다. */
 #d.story::backdrop{background:#0c1816;backdrop-filter:none}
 #artLayer{position:absolute;inset:0;isolation:isolate}
-.scriptRack{display:grid}
-#measure,#utterance{grid-area:1/1;min-width:0}
-#measure{display:grid;visibility:hidden;pointer-events:none;user-select:none;padding-top:27.2px}
-#measure p{grid-area:1/1}
-#words{white-space:pre-line}
+#utterance{min-width:0;display:flow-root}
+#words,.line .lineProbe{white-space:pre-line}
+.line .lineProbe{position:fixed;top:0;left:-100000px;visibility:hidden;pointer-events:none;margin:0}
 #d.story .line p{animation:none}
 #d.story .line nav{flex-wrap:nowrap}
 #d.story .line button{flex-shrink:0}
@@ -273,6 +265,344 @@ header .atlasButton svg{width:19px;height:19px;position:static;flex-shrink:0}
  #d.atlas{width:96vw}
 }
 
+.filmHead h2{margin-right:auto}
+.filmHead .cinemaSound{padding:0;width:39px;flex:none;display:grid;place-items:center}
+.cinemaSound svg{width:20px;height:20px;position:static}
+.cinemaSound[aria-pressed=true] .off,.cinemaSound[aria-pressed=false] .on{display:none}
+#filmSkip{flex:none}
+@media(max-width:420px),(max-height:480px){.filmHead{gap:4px}.filmHead h2{font-size:13px;line-height:1.35}}
+#late{width:min(96%,1120px);margin:auto;padding:clamp(4px,1.5vh,20px) 0}
+body:has(.titleArt[open]) #late{visibility:hidden}
+#lateScene,.scenePic{position:relative;overflow:hidden;aspect-ratio:16/9;background:#483c31;box-shadow:0 0 0 1px var(--edge)}
+#lateScene{max-height:65dvh;margin:auto}
+#lateScene>img,.scenePic>img{position:absolute;max-width:none;pointer-events:none;object-fit:cover}
+.widePlace{width:100%;height:100%}
+.lateIntro{border-block:1px solid var(--edge);display:flex;align-items:center;gap:15px;padding:9px 2px;margin:0 0 12px}
+#latePlace{white-space:nowrap;color:var(--red);font-weight:bold}
+#lateGoal{line-height:1.5}
+.scenePic{width:min(100%,63dvh);margin:8px auto 15px}
+#d.bench{width:min(94%,685px);padding:clamp(14px,2.4vw,25px)}
+#d.bench h2{margin-bottom:8px}
+.bench p,.bench blockquote{line-height:1.62;margin:9px 0}
+.bench .sheet>nav:last-child{margin-top:10px}
+.bench .sheet>nav:last-child button:first-child:not(.important){background:var(--ink);color:white}
+#answerLate:not(:empty){margin-top:10px;color:#933519;font-weight:bold}
+.evidence{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0}
+.evidence button,.installed{flex:1 1 80px;padding:7px}
+.stands>*{flex:1 1 45%!important;border:1px dashed var(--ochre);text-align:center}
+.installed,.mounted{background:#dce0cd;color:#244538}
+.mounted{padding:7px 15px;border-left:3px solid #65846b}
+.target,.reverseTag,.serial,.droplet,.exhibitLabel{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+.target,.reverseTag,.serial,.exhibitLabel{background:#fff4d9;color:#713d24;padding:6px 11px;box-shadow:0 2px 8px #34220960;border:1px solid #8a6335}
+.target:hover{background:var(--red);color:white}
+.beam{position:absolute;inset:0;background:radial-gradient(circle at var(--lamp) 43%,#fffacd33 4%,#ffdd711f 15%,#1b130fc9 56%);pointer-events:none}
+.droplet{width:5%;aspect-ratio:1;top:42%;background:#39281ce6;border:2px solid #fad67b;border-radius:62% 38% 49% 44%;box-shadow:0 1px 10px #f9d07e,0 0 0 5px #fff3b458}
+.mirrored{transform:scaleX(-1)}
+.reverseTag{top:54%;left:49%;transform:translate(-50%,-50%) rotate(-6deg) scaleX(-1)}
+.serial{left:12%;top:16%;font:bold 21px Georgia;transform:translate(-50%,-50%) rotate(-5deg)}
+.manuscript{padding:12px 18px;margin-top:8px;background:#f1deb7;border:1px solid #cdb58f;box-shadow:inset 0 -8px 28px #9c58152b}
+.manuscript button{display:block;border-style:dashed;width:100%;margin:auto}
+.inkStrip{display:flex;flex:1;line-height:1.3}
+.inkStrip>span{display:block;flex:1;text-align:center;font:15px Georgia;border-right:1px dashed #8b7253}
+.inkStrip em,.proof span,.proof svg,.inkStrip svg{display:block;width:100%;margin:auto}
+.proof svg{max-width:164px}
+.joined{display:flex;background:#eee0c4;padding:6px;justify-content:center;margin:10px 0;align-items:center;min-height:65px}
+.joined .inkStrip:nth-child(2){flex:1.33}
+.joined .inkStrip:only-child{max-width:40%}
+.parts button{flex:1 1 42%}
+.parts svg{max-width:65px}
+.lit button{background:#ffefbc;box-shadow:inset 0 0 20px #ffc2507d}
+.lit button:hover{color:var(--red)}
+.seaMap{position:relative;background:repeating-radial-gradient(ellipse at center,#c6dedb,#c6dedb 21px,#b5d2cf 22px,#c6dedb 24px);margin-bottom:10px;border:2px solid #7d9c96}
+.seaMap svg{width:100%;display:block}
+.seaMap strong,.seaMap b{position:absolute;left:50%;transform:translate(-50%,-50%);top:12%}
+.seaMap b{top:50%;color:white;background:#365748;padding:2px 8px}
+.exhibitLabel{top:31%;left:57%;font-size:13px;padding:2px 9px}
+.refs a{color:#2a594d}
+@media(max-width:650px){#late header strong{width:100%;font-size:18px}#late header{gap:5px}#late header button,#late footer button{font-size:13px;padding:6px 8px}.bench .sheet{font-size:15px}.evidence button,.installed{font-size:14px}.target{font-size:13px;padding:4px 8px}.lateIntro{font-size:14px;gap:10px}.bench .sheet nav button{font-size:14px;padding:6px 10px}}
+#d.bench svg{position:static;inset:auto;pointer-events:none;height:auto;object-fit:contain}
+.inkStrip>span,.inkStrip,.proof button{min-width:0}
+.proof.lit button:hover{background:#fcd690}
+
+/* 가로 전용 플레이 영역. 브라우저 도구 모음과 기기 가장자리를 뺀 크기를 사용한다. */
+:root{
+ --t:env(safe-area-inset-top,0px);--b:env(safe-area-inset-bottom,0px);
+ --l:env(safe-area-inset-left,0px);--r:env(safe-area-inset-right,0px);
+ --vh:100vh;--vw:100vw;--gap:clamp(6px,1.15vh,15px);
+ --w:calc(var(--vw) - var(--l) - var(--r) - 2 * var(--gap));
+ --h:calc(var(--vh) - var(--t) - var(--b) - 2 * var(--gap));
+ -webkit-text-size-adjust:100%;text-size-adjust:100%
+}
+@supports(height:100dvh){:root{--vh:100dvh;--vw:100dvw;--gap:clamp(6px,1.15dvh,15px)}}
+body{padding:calc(var(--t) + var(--gap)) calc(var(--r) + var(--gap)) calc(var(--b) + var(--gap)) calc(var(--l) + var(--gap));margin:0;min-height:0;height:var(--vh);overflow:hidden}
+button{touch-action:manipulation}
+#d{position:fixed;inset:var(--t) var(--r) var(--b) var(--l);margin:auto;max-width:var(--w);max-height:var(--h);overflow:auto;scrollbar-width:thin}
+#d .sheet,#d .sheet>*{min-width:0}
+#turn{color:#f6e7c6;background:transparent;position:fixed;inset:0;margin:auto;width:100%;max-width:none;height:var(--vh);max-height:none;border:0;padding:var(--t) var(--r) var(--b) var(--l);box-shadow:none;text-align:center}
+#turn::backdrop{background:linear-gradient(180deg,#0a2326ee,#112c2ad9 48%,#0e2828fa),url(assets/harbor.webp) 66% center/cover #102926}
+#turn[open]{display:grid;place-items:center}
+.turnPanel{max-width:94%;padding:18px 0}
+.turnMark{font-weight:bold;letter-spacing:.2em;font-size:21px}
+.turnMark i{font:normal 15px serif;color:#efb693;border:3px double;letter-spacing:0;padding:2px}
+#turn svg{position:static;width:min(36vw,164px);height:auto;display:block;margin:clamp(14px,5vh,54px) auto 1.6rem}
+#turn h2{font-size:clamp(19px,5.6vw,28px);margin:0 0 12px}
+#turn p{color:#d4e4df;font-size:16px;margin:0}
+@media(orientation:portrait){
+ body>main,body>#tour,body>#late,#d[open]{visibility:hidden!important;pointer-events:none}
+ #d::backdrop{background:#102926}
+ body:not(:has(#turn[open])){background:#102926}
+}
+@media(orientation:landscape){
+ main:not([hidden]),#tour:not([hidden]),#late:not([hidden]){
+  padding:0;width:min(100%,max(910px,calc((var(--h) - 112px)*1.77778)));height:var(--h);
+  display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:var(--gap);align-content:center
+ }
+ #tour:not([hidden]){grid-template-rows:auto auto minmax(0,1fr) auto}
+ .frame{display:grid;min-width:0;min-height:0;place-items:center;container-type:size}
+ .frame :is(#hill,#map,#view2,#lateScene){
+  margin:0;width:min(100%,calc((var(--h) - 162px)*1.77778));max-height:none;height:auto;aspect-ratio:16/9
+ }
+ @supports(width:1cqh){.frame :is(#hill,#map,#view2,#lateScene){width:min(100cqw,177.77777cqh)}}
+ header,footer,#late header{padding:0;gap:clamp(4px,.6vw,10px)}
+ header strong,#late header strong{width:auto;flex:1 1 auto;min-width:0;font-size:clamp(16px,1.6vw,25px);letter-spacing:0;line-height:1.28}
+ header button,#late header button,footer button,#late footer button{flex:none;padding:7px clamp(7px,1vw,18px);font-size:clamp(14px,1.12vw,18px);white-space:nowrap}
+ header button:not(.atlasButton),header button.longer{flex:none}
+ .desk{min-width:0;display:flex;align-items:center;gap:12px;justify-content:space-between}
+ .desk footer{flex:none}
+ .desk :is(#goal,#log2,.lateIntro){flex:1;margin:0;font-size:clamp(15px,1.18vw,19px);line-height:1.45;box-shadow:none;background:transparent;color:var(--ink);padding:6px 0;border:none}
+ .desk :is(#status,#status2,#art2,#lateStatus):not(:empty){width:100%;color:var(--red);font-weight:bold}
+ #routes2{padding:0}
+ #routes2 button{min-height:34px}
+ #d.titleArt{width:min(var(--w) - 14px,calc((var(--h) - 14px)*1.77778));height:min(var(--h) - 14px,var(--w)*.61);min-height:0;display:none;padding:clamp(16px,5vw,110px);align-content:center;background:linear-gradient(90deg,#faf1dffb,#faf1dfe6 26%,#faf1df33 61%,transparent 82%),url(assets/harbor.webp) 65% center/cover,#faf1df}
+ #d.titleArt[open]{display:grid}
+ .titleArt .sheet{max-width:min(60vw,580px)}
+ .titleArt .cover{font-size:clamp(40px,min(8vw,14vh),148px);margin:clamp(4px,2.2vh,32px) 0 0}
+ .titleArt .cover span{font-size:clamp(18px,2.1vw,42px);margin-top:7px}
+ .titleArt .sheet>nav:last-child{margin:clamp(12px,4vh,60px) 0 0}
+ .titleArt .sheet>nav button{flex:none;min-width:clamp(100px,10vw,200px);min-height:clamp(42px,6vh,72px);font-size:clamp(16px,1.4vw,24px)}
+ #d.story{--textH:clamp(201px,24vh,300px);width:min(var(--w),calc((var(--h) - var(--textH) - 2px)*1.77777));overflow:hidden}
+ .story .movie{display:flex;flex-direction:column;align-items:stretch}
+ .story .line{height:var(--textH);display:grid;grid-template-rows:minmax(0,1fr) auto;gap:4px;min-width:0;padding:clamp(9px,1.5vh,25px) clamp(16px,2.2vw,45px)}
+ #utterance{overflow:auto;min-height:0;scrollbar-width:thin}
+ #d #words{margin:4px 0 0;min-height:0!important;font-size:clamp(17px,2.3vh,30px);line-height:1.48}
+ .line .speaker,.filmHead h2{font-size:clamp(16px,1.9vh,24px);line-height:1.45}
+ .line button,.filmHead button{font-size:clamp(15px,1.85vh,23px);min-height:42px}
+ .line .count{font-size:clamp(15px,1.8vh,22px)}
+ #d.atlas{width:min(var(--w),calc((var(--h) - 165px)*1.77778))}
+ #d :is(p,blockquote) button{max-width:100%}
+ #d:not(.story):not(.titleArt):not(.atlas) .sheet>nav:last-child{position:sticky;bottom:calc(-1 * clamp(15px,3vw,30px));background:#f6ecd8;z-index:3;padding-block:10px;margin-top:12px}
+ #d.bench .sheet>nav:last-child{bottom:calc(-1 * clamp(14px,2.4vw,25px))!important}
+ #d .withArt{display:flow-root}
+}
+/* 가로로 긴 기기에서는 현장 옆에 목표와 조작부를 둔다. */
+@media (orientation:landscape) and (max-height:610px),(min-aspect-ratio:19/10){
+ main:not([hidden]),#tour:not([hidden]),#late:not([hidden]){
+  --side:clamp(175px,24vw,435px);
+  width:min(100%,calc((var(--h) - 47px)*1.77778 + var(--side) + 18px));
+  grid-template-columns:minmax(0,1fr) var(--side);grid-template-rows:auto minmax(0,1fr);
+  grid-template-areas:"head head" "view desk";column-gap:clamp(8px,1.25vw,22px)
+ }
+ header{grid-area:head}
+ .frame{grid-area:view}
+ .frame :is(#hill,#map,#view2,#lateScene){width:min(100%,calc((var(--h) - 54px)*1.77778))}
+ @supports(width:1cqh){.frame :is(#hill,#map,#view2,#lateScene){width:min(100cqw,177.77777cqh)}}
+ #routes2{display:none}
+ .desk{grid-area:desk;display:block;overflow-y:auto;scrollbar-width:thin;align-self:center;max-height:100%;padding:1px}
+ .desk footer{display:grid;grid-template-columns:100%;gap:5px}
+ .desk :is(#goal,#log2,.lateIntro){font-size:clamp(15px,1.25vw,20px);padding:0 2px 9px;line-height:1.43}
+ #latePlace{display:block;margin-bottom:4px}
+ .desk .lateIntro{display:block}
+ #d.story{width:min(var(--w),calc(var(--h)*2.68));--textH:auto}
+ .story .movie{display:grid;grid-template-columns:minmax(0,1fr) clamp(240px,36%,calc(var(--h)*.99));align-items:center;min-height:min(var(--h) - 4px,290px)}
+ .story .plate{width:100%}
+ .story .line{display:flex;height:100%;max-height:calc(var(--h) - 3px);flex-direction:column;justify-content:center;gap:clamp(6px,3vh,32px);border:0;border-left:1px solid #ab926c99;padding:clamp(9px,2.4vh,26px) clamp(10px,1.65vw,48px)}
+ .story .line nav{flex:none;gap:5px}
+ #d #words{font-size:clamp(16px,2.05vw,28px);margin:6px 0;line-height:1.55}
+ #d.story #utterance{height:min(60vh,13.5em);font-size:clamp(16px,2.05vw,28px)}
+ .filmHead{padding:6px 9px;gap:5px}
+ .filmHead h2{font-size:clamp(14px,1.48vw,24px);letter-spacing:0}
+ .filmHead button,.line button{padding:5px 8px;min-height:39px;font-size:clamp(14px,1.45vw,22px)}
+ #d.story .line .forward{flex:1;max-width:none}
+ #d.story .line .count{margin-right:4px}
+}
+@media (orientation:landscape) and (max-height:610px){
+ header button,#late header button,footer button,#late footer button,header button:not(.atlasButton),header .atlasButton{min-height:39px;font-size:14px;padding:5px 8px;flex:0 0 auto}
+ header strong,#late header strong{font-size:16px;white-space:nowrap}
+ .spot span,.pin2 span{font-size:14px;padding:3px 6px;gap:4px}
+ .spot span:before,.pin2 span:before{width:5px;height:5px}
+ #map .spot:nth-of-type(3) span{left:0;transform:translate(6%,-50%)}
+ #map .spot:nth-of-type(6) span{left:0;transform:translate(6%,-50%)}
+ #d:not(.titleArt):not(.story){padding:clamp(9px,2.6vh,15px);width:min(var(--w),780px);line-height:1.48}
+ #d:not(.story):not(.titleArt) h2{font-size:clamp(18px,3vw,24px);margin:3px 0 7px}
+ #d:not(.story) :is(p,blockquote){margin-block:7px}
+ #d:not(.story) blockquote{padding:8px 10px}
+ #d:not(.story) button:not(.place):not(.portrait2):not(.legal),#d select{min-height:39px;padding:5px 9px;font-size:14px}
+ #d:not(.story):not(.titleArt):not(.atlas) .sheet>nav:last-child{padding-block:6px;bottom:calc(-1 * clamp(9px,2.6vh,15px))!important;margin-top:8px;gap:5px}
+ #d .sheet>nav:last-child{gap:5px}
+ #d.atlas,#d:has(#foggy),#d:has(.withArt),#d:has(.seaMap){width:min(var(--w),calc(var(--h)*2.58))}
+ #d.atlas .sheet,#d:has(#foggy) .sheet,#d:has(.seaMap) .sheet{
+  display:grid;grid-template-columns:minmax(0,1fr) clamp(165px,29%,285px);grid-template-rows:auto auto auto auto auto 1fr;align-items:center;align-content:center;column-gap:clamp(10px,2vw,22px)
+ }
+ #d .sheet:has(.chart)>*,#d .sheet:has(#foggy)>*,#d .sheet:has(.seaMap)>*{grid-column:2;margin:0 0 7px}
+ #d .sheet :is(.chart,#foggy,.seaMap){grid-column:1!important;grid-row:1/7;align-self:center;margin:0!important;max-width:calc((var(--h) - 41px)*1.72);justify-self:center;width:100%;height:auto}
+ #d .sheet:has(.chart)>nav,#d .sheet:has(#foggy)>nav,#d .sheet:has(.seaMap)>nav{position:static!important;align-self:start}
+ .atlas .tripNote{font-size:16px}
+ .chart .place b{padding:4px 8px;font-size:14px}
+ .chart .place em{font-size:12px;padding:0 5px}
+ .menuList{gap:5px;margin:7px 0}
+ #d:not(.storage) .menuList{grid-template-columns:1fr 1fr}
+ .slot{flex-wrap:nowrap;padding:6px 9px}
+ .slot .act{width:auto;flex:none}
+ .slot button{white-space:nowrap;width:auto}
+ .slot.auto>button{width:auto}
+ .slot small{font-size:13px}
+ .memories{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:6px 0}
+ #d.album .memories button{padding:0!important}
+ .memories b{font-size:14px;padding:4px 6px}
+ .portrait2{width:min(25vh,116px)}
+ .dial{width:110px;height:110px;font-size:24px;line-height:1.1}
+ .dial+nav{padding-top:6px}
+ #d .withArt .scenePic{float:left;width:min(52%,calc((var(--h) - 136px)*1.77778));margin:0 15px 6px 0}
+ .withArt h3{margin:0}
+ #d .withArt p:first-of-type{margin-top:0}
+ #d .withArt .evidence{gap:4px}
+ #d .withArt .evidence button{flex:1 0 auto;max-width:100%}
+ #d .withArt .evidence button:nth-last-child(2):first-child,#d .withArt .evidence button:nth-child(2):last-child{flex:1 0 100%}
+ .evidence{gap:5px}
+ .bench .installed{line-height:1.3;padding:5px}
+ .bench .stands>*{flex-basis:21%!important}
+ .bench .evidence button{line-height:1.3}
+ #d.bench .sheet:has(.stands)>p{font-size:15px;margin:4px 0}
+ #d:not(.story) .sheet p:has(>button:only-child){margin-block:4px}
+}
+@media (orientation:landscape) and (max-width:760px){
+ header strong,#late header strong{font-size:15px}
+ header i{font-size:14px}
+ header button:not(.atlasButton),header .atlasButton,#late header button{padding-inline:5px}
+ header .atlasButton svg{display:none}
+ .titleArt .sheet{max-width:70vw}
+ #d.titleArt .legal{font-size:14px;right:9px;top:8px}
+ .titleArt .cover em{font-size:14px;margin-top:4px}
+ #d .sheet :is(.chart,#foggy,.seaMap){max-width:100%}
+}
+@media (orientation:landscape) and (max-width:640px){
+ header strong,#late header strong{display:none}
+ header,#late header{justify-content:space-between}
+ header button:not(.atlasButton),header .atlasButton,#late header button{flex:auto}
+ .filmHead h2{font-size:13px;line-height:1.3}
+ .filmHead{padding:4px 6px}
+ .story .line{padding-inline:9px}
+ .story .movie{grid-template-columns:minmax(0,1fr) min(46%,238px)}
+ .line .count{font-size:13px}
+ .line .speaker{font-size:15px}
+ .line button{padding:4px 6px}
+ .spot span:before,.pin2 span:before{display:none}
+ .spot span,.pin2 span{padding:2px 4px}
+ .spot:nth-of-type(1){top:30%!important}
+ .spot:nth-of-type(6){top:42%!important}
+ #map .spot:nth-of-type(5){left:36%!important}
+ .memories{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (orientation:landscape) and (max-height:340px){
+ .desk footer{gap:4px}
+ .desk footer button,#late footer button{min-height:36px;padding:4px}
+ #d #words{font-size:16px;line-height:1.4}
+ .desk :is(#goal,#log2,.lateIntro){font-size:14px;line-height:1.4}
+ #d.titleArt{padding:14px 20px}
+ .titleArt .cover{font-size:38px}
+ .titleArt .cover span{font-size:17px}
+}
+#d.story{max-height:var(--h)}
+#d .clueCaption{font-size:14px;color:var(--red);font-weight:bold}
+#d .rightAnswer{margin-top:8px;color:#235f50;font-size:15px;font-weight:bold}
+#d .clueCard blockquote{font-size:17px;padding:13px 16px;line-height:1.6}
+#d .single button{flex:1 1 auto;padding:9px 12px;font-size:16px;min-height:44px}
+#d .isletPair{display:flex;justify-content:center;gap:14px;align-items:center;margin-block:8px}
+#d .isletPair svg{position:static;width:min(43%,205px);height:auto}
+#d .isletPair span{color:#40645c;font-weight:bold}
+@media (orientation:landscape) and (max-height:610px){
+ #d .clueCard blockquote{padding:7px 10px;font-size:16px;line-height:1.44;margin-block:6px}
+ #d .isletPair svg{width:min(31%,150px)}
+ #d .rightAnswer{margin:4px 0 0;font-size:14px}
+ #d .clueCaption{display:none}
+ #d .single button{font-size:15px!important}
+ #d.storage .menuList{grid-template-columns:1fr 1fr;gap:6px}
+ #d.storage .slot{display:grid;grid-template-columns:1fr;gap:4px;padding:5px 8px;align-content:space-around}
+ #d.storage .slot>div:first-child{min-width:0}
+ #d.storage .act{width:100%}
+ #d.storage .slot small{line-height:1.25}
+ #d.storage .slot button{flex:1}
+ #d.storage .sheet>small:first-child{display:none}
+ #d.storage .menuList+div+small{display:none}
+ #d.storage .sheet>nav:last-child{margin-top:4px}
+ #d .withArt blockquote{display:block;overflow:hidden}
+ #d .withArt .scenePic{width:min(46%,calc((var(--h) - 146px)*1.77778))}
+ #d .sheet:has(.dial) .dial{float:left;margin:0 18px 6px 0}
+ #d .sheet:has(.dial) .dial+nav{justify-content:flex-start}
+ #d .sheet:has(.dial) #msg{margin-top:6px}
+}
+@media (orientation:landscape) and (max-height:345px){
+ #d:not(.story):not(.titleArt):not(.atlas) .sheet>nav:last-child{margin-top:5px;padding-block:4px}
+ #d .sheet:has(.chart)>small:first-child,#d .sheet:has(.seaMap)>small:first-child,#d .sheet:has(#foggy)>small:first-child,#d .sheet:has(.withArt)>small:first-child,#d .sheet:has(.dial)>small:first-child{display:none}
+ #d .withArt .scenePic{width:min(43%,calc((var(--h) - 112px)*1.76));margin-right:10px}
+ #d .withArt blockquote{padding:5px}
+ #d .withArt p{line-height:1.36}
+ #d .sheet:has(.seaMap)>nav button{padding-inline:5px}
+ #d .sheet:has(.chart) .chart,#d .sheet:has(.seaMap) .seaMap,#d .sheet:has(#foggy) #foggy{max-width:calc((var(--h) - 41px)*1.68)}
+}
+@media (orientation:landscape) and (max-width:540px){
+ #map .spot:nth-of-type(1){top:24%!important;left:31%!important}
+ #map .spot:nth-of-type(5){left:43%!important;top:73%!important}
+ #d.atlas .place b{font-size:14px;padding:3px 4px}
+ #d.atlas .place em{line-height:1.2;padding:0 3px}
+ #d.atlas .place:nth-of-type(2){top:51%!important}
+ #d.atlas .place:first-of-type{left:19%!important}
+ #d .sheet:has(.chart),#d .sheet:has(.seaMap){grid-template-columns:minmax(0,1fr) 145px}
+ #d .seaMap .target{padding-inline:5px!important}
+ #d .withArt .evidence button{min-width:0}
+}
+
+#d .strip small{display:block;margin-top:4px;font-size:14px;font-weight:400;letter-spacing:0;color:inherit;line-height:1.4}
+#d .strip b{font-size:17px}
+#d .inkPhoto{position:relative;width:min(230px,52%);margin:8px auto;padding:10px 26px;background:#fff6df;border:1px solid var(--edge);color:#9d4428;box-shadow:0 3px 12px #34201530}
+#d .inkPhoto svg,#d .prints svg{position:static;inset:auto;display:block;width:100%;height:auto;object-fit:contain;pointer-events:none}
+#d .inkPhoto b{position:absolute;left:8px;top:4px;font-size:15px}
+#d .inkPhoto.tilt{transform:rotate(-7deg);margin-block:16px}
+#d .inkPhoto.plateArt{background:#5a3425;color:#d79a78;border-color:#38200f;padding-top:24px}
+#d .inkPhoto.plateArt b{color:#fbe9cf}
+#d .prints{flex-wrap:nowrap}
+#d .prints button{flex:1 1 0;min-width:0;padding:8px;color:#9d4428;background:#fffaef}
+#d .prints button:hover{background:#ffe9bd;color:#7c2c16}
+#d .prints svg{max-width:140px;margin:auto}
+#d .prints b{color:var(--ink)}
+#d .wrongLine{color:#943f2d;text-decoration:underline wavy #943f2d99;text-underline-offset:5px}
+#d .manuscript button+button{margin-top:6px}
+#d .nightLog{margin:6px 0 10px;padding:8px 12px 8px 34px;background:#ead9b46b;line-height:1.55}
+#d .nightPick button{flex:1 1 100%;text-align:left}
+@media (orientation:landscape) and (max-height:610px){
+ #d .inkPhoto{width:min(170px,38%);padding-block:6px;margin-block:4px}
+ #d .compare{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:16px;align-items:center;margin:8px 4px}
+ #d .compare .inkPhoto{width:100%;padding-inline:16px;margin:0}
+ #d .restore{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:center}
+ #d .sheet:has(.restore)>small:first-child,#d .sheet:has(.restore) h2+small{display:none}
+ #d .restore .evidence{gap:5px}
+ #d .prints svg{max-width:92px}
+ #d .prints button{padding:4px!important}
+ #d .strip small{font-size:13px;margin-top:2px;line-height:1.3}
+ #d .strip b{font-size:15px}
+ #d .strip button{padding:5px 7px!important}
+ #d .manuscript{padding:6px 12px;margin-top:4px}
+ #d .manuscript p{margin-block:4px}
+ #d .nightLog{padding-block:4px;margin-block:4px;font-size:14px;line-height:1.4}
+ #d .nightPick button{flex:1 1 45%}
+}
+
+#decision{position:fixed;inset:var(--t) var(--r) var(--b) var(--l);margin:auto;width:min(445px,var(--w));max-width:var(--w);max-height:var(--h);padding:clamp(15px,4vh,26px);overflow:auto;word-break:keep-all}
+#decision::backdrop{background:rgba(10,29,30,.74)}
+#decision h2{margin:0;font-size:clamp(20px,3.7vh,24px)}
+#decision p{line-height:1.55;margin:12px 0 18px;font-size:16px;white-space:pre-line}
+#decision nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:end}
+#decision button{min-height:44px;padding:8px 15px}
 </style>
 </head>
 <body>
@@ -285,7 +615,7 @@ header .atlasButton svg{width:19px;height:19px;position:static;flex-shrink:0}
     <button onclick="markers(this,'map')" aria-pressed="true">표식 끄기</button>
     <button class="sound" id="sound" aria-pressed="false" onclick="toggleSound()">소리 켜기</button>
   </header>
-  <section id="map" aria-label="도동항 조사">
+  <div class="frame"><section id="map" aria-label="도동항 조사">
     <i class="mist"></i><img id="photo" src="assets/harbor.webp" alt="도동항 삽화">
   </section>
   <section id="hill" hidden aria-label="전망대 조사">
@@ -293,16 +623,16 @@ header .atlasButton svg{width:19px;height:19px;position:static;flex-shrink:0}
     <button class="pin2" style="left:22%;top:62%" onclick="inspectFilm()"><span id="readerLabel">필름 끼우기</span></button>
     <button class="pin2" style="left:79%;top:69%" onclick="meetSora()"><span>나소라</span></button>
   </section>
-  <p id="harborWarning" hidden>도동항 그림을 불러오지 못했습니다. 표식을 눌러 조사할 수 있어요.</p>
+  </div><div class="desk"><p id="harborWarning" hidden>도동항 그림을 불러오지 못했습니다. 표식을 눌러 조사할 수 있어요.</p>
   <div id="goal" role="status"></div>
   <footer>
     <button class="important" onclick="guide()">몽이에게 묻기</button>
     <button onclick="start()">제목 화면</button>
-    <button id="portActions" onclick="enter2()">제2장 · 마을로 이동</button>
+    <button id="portActions" onclick="enter2()">제2장으로</button>
     <button id="portReturn" hidden onclick="go2(-1)">도동항으로</button>
     <span id="status" role="status"></span>
-  </footer>
-</main>
+  </footer></div>
+</div></main>
 <div id="tour" hidden>
   <header>
     <strong>묵해 <i>二</i> 강치 도장의 비밀</strong>
@@ -313,18 +643,51 @@ header .atlasButton svg{width:19px;height:19px;position:static;flex-shrink:0}
     <button class="sound" aria-pressed="false" onclick="toggleSound()">소리 켜기</button>
   </header>
   <nav id="routes2" aria-label="장소 이동"></nav>
-  <div id="view2" role="group" aria-label="현장 조사"></div>
+  <div class="frame"><div id="view2" role="group" aria-label="현장 조사"></div></div><div class="desk">
   <div id="log2" role="status"></div>
   <footer>
+    <button hidden class="important" id="nextCase" onclick="continueLate()">보존 상자 살피기</button>
     <button class="important" onclick="help2()">몽이에게 묻기</button>
     <button onclick="start()">제목 화면</button>
     <button onclick="reset2()">제2장 초기화</button>
     <span id="status2" role="status"></span>
     <span id="art2" role="status"></span>
-    <span>배경은 상상도이며 실제 크기·거리·방향과 다릅니다.</span>
-  </footer>
+    
+  </footer></div>
 </div>
+<div id="late" hidden>
+  <header>
+    <strong id="lateName"></strong>
+    <button class="atlasButton" onclick="lateMap()"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>지도</button>
+    <button onclick="lateNotes()">증거 수첩</button>
+    <button class="longer" onclick="storagePanel()">저장·불러오기</button>
+    <button onclick="markers(this,'lateScene')" aria-pressed="true">표식 끄기</button>
+    <button class="sound" aria-pressed="false" onclick="toggleSound()">소리 켜기</button>
+  </header>
+ 
+ <div class="frame"><div id="lateScene" role="group" aria-label="현장 조사"></div></div><div class="desk"><div class="lateIntro"><span id="latePlace"></span><span id="lateGoal" role="status"></span></div>
+ <footer><button class="important" id="lateDo" onclick="investigate()">조사하기</button><button onclick="helpLate()">몽이에게 묻기</button><button onclick="start()">제목 화면</button><span id="lateStatus" role="status"></span></footer></div>
+</div>
+<audio id="score" preload="metadata" loop src="assets/seaside.mp3"></audio>
 <dialog id="d" aria-labelledby="heading"></dialog>
+<dialog id="decision" aria-labelledby="askTitle" aria-describedby="askBody">
+ <h2 id="askTitle"></h2>
+ <p id="askBody"></p>
+ <nav><button autofocus onclick="finishDecision(false)">취소</button><button class="important" id="askAction" onclick="finishDecision(true)"></button></nav>
+</dialog>
+<dialog id="turn" aria-labelledby="turnTitle" aria-describedby="turnHelp" tabindex="-1">
+ <div class="turnPanel">
+  <div class="turnMark">묵해 <i>墨海</i></div>
+  <svg viewBox="0 0 144 108" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+   <rect x="45" y="8" width="46" height="88" rx="8" stroke-dasharray="3 6" opacity=".48"/>
+   <rect x="24" y="32" width="96" height="51" rx="8" fill="#163936"/>
+   <path d="M111 53v10M99 24q21-1 30 16m-1-12 2 14-14-2"/>
+   <path stroke="#a5c9bd" stroke-width="1.7" d="M36 65q7-4 14 0t14 0 14 0 14 0 10 0M50 56l8-7 7 8m10 0 6-11 5 8 6 3"/>
+  </svg>
+  <h2 id="turnTitle">가로 화면으로 돌려 주세요</h2>
+  <p id="turnHelp">컴퓨터에서는 창을 가로로 넓혀 주세요.</p>
+ </div>
+</dialog>
 <script>
 
 const G=id=>document.getElementById(id),d=G('d'),key='mukhae.dodong.v1';let s={},audio=false,ctx,idx=0,h=0,chosen=[];try{s=JSON.parse(localStorage.getItem(key))||{}}catch{}
@@ -349,10 +712,45 @@ function expandPortrait(el,i){
  }else pic.style.cssText=pic.dataset.crop
 }
 
+// 대화창 밖의 플레이어 하나를 공유해 장소나 대사가 바뀌어도 곡을 이어 듣는다.
+const score=G('score'),soundKey='mukhae.sound.v1'
+let muted=false,playingGame=false,playTicket=0
+const portraitScreen=typeof matchMedia==='function'?matchMedia('(orientation: portrait)'):null
+try{muted=localStorage.getItem(soundKey)==='off'}catch{}
+function syncSound(){
+ for(const b of document.querySelectorAll('.sound')){
+   const label=audio?'소리 끄기':'소리 켜기'
+   if(!b.classList.contains('cinemaSound'))b.textContent=label
+   b.setAttribute('aria-label',label)
+   b.setAttribute('title',label)
+   b.setAttribute('aria-pressed',String(audio))
+ }
+}
+function playScore(){
+ const ticket=++playTicket
+ audio=playingGame&&!muted&&!portraitScreen?.matches
+ syncSound()
+ if(!audio||document.hidden){score.pause?.();return}
+ if(!score.paused||!score.play)return
+ const failed=()=>{
+   if(ticket!==playTicket)return
+   audio=false;syncSound()
+ }
+ try{score.play()?.catch(failed)}catch{failed()}
+}
+function enterGame(){
+ playingGame=true
+ playScore()
+}
 function toggleSound(){
- audio=!audio
- for(const b of document.querySelectorAll('.sound')){b.textContent=audio?'소리 끄기':'소리 켜기';b.setAttribute('aria-pressed',audio)}
- tone()
+ muted=audio
+ try{localStorage.setItem(soundKey,muted?'off':'on')}catch{}
+ playScore()
+}
+document.addEventListener?.('visibilitychange',playScore)
+if(typeof window!=='undefined'){
+ window.addEventListener('pagehide',()=>{playTicket++;score.pause()})
+ window.addEventListener('pageshow',()=>{if(playingGame)playScore()})
 }
 
 function markers(button,id){
@@ -361,28 +759,29 @@ function markers(button,id){
  button.textContent=hide?'표식 켜기':'표식 끄기'
 }
 
-function tone(win=false){if(!audio)return;try{ctx=ctx||new AudioContext();(win?[392,494,587,784]:[494]).forEach((f,i)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.12;o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.start(t);o.stop(t+.42)})}catch{}}
+function tone(win=false){if(!audio||!win)return;try{ctx=ctx||new AudioContext();([293.66,369.99,440,659.25]).forEach((f,i)=>{let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime+i*.12;o.frequency.value=f;o.connect(g);g.connect(ctx.destination);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.016,t+.024);g.gain.exponentialRampToValueAtTime(.001,t+.4);o.start(t);o.stop(t+.42)})}catch{}}
 
-function update(){G('readerLabel').textContent=s.end?'마지막 편지':s.viewed?'필름 판독기':'필름 끼우기';G('goal').textContent='수사 목표　｜　'+(s.extra?'박물관 서랍을 열었습니다. 제2장에서 강치 도장을 조사하세요.':s.end?'제1장 해결! 지도에서 독도 박물관을 찾아보세요.':s.open?(atHill()?(s.viewed?'필름 판독기에서 편지와 촬영 기록을 대조하세요.':'나소라에게 말을 걸거나 판독기에 필름을 끼워 보세요.'):'지도를 열고 전망대에서 사진가 나소라를 만나세요.'):s.mail&&s.cap?'선장의 나침반에 거리를 맞추세요.':s.mail?'선장에게 874의 의미를 물어보세요.':'우체통에 꽂힌 편지를 조사하세요.');try{localStorage.setItem(key,JSON.stringify(s));G('status').textContent='이 브라우저에 진행 상황을 저장했습니다.'}catch{G('status').textContent='저장이 차단됐습니다. 창을 닫으면 진행 상황이 사라집니다.'}}
+function update(){G('portActions').hidden=atHill()||!(s.end||q.intro);G('readerLabel').textContent=s.end?'박물관 단서':s.viewed?'필름 확대기':'필름 끼우기';G('goal').textContent='목표　'+(s.extra?'박물관 서랍을 열었습니다. 제2장에서 강치 도장을 조사하세요.':s.end?'박물관 서랍에서 기념 카드를 찾아보세요.':s.open?(atHill()?(s.viewed?'필름 확대기에서 편지와 촬영 기록을 비교하세요.':'나소라에게 말을 걸거나 확대기에 필름을 끼워 보세요.'):'지도를 열고 전망대에서 사진가 나소라를 만나세요.'):s.mail&&s.cap?'선장의 나침반에서 독도 사진을 꺼내세요.':s.mail?'닻 도장이 찍힌 봉투를 선장에게 보여 주세요.':'우체통에 꽂힌 편지를 조사하세요.');try{localStorage.setItem(key,JSON.stringify(s));G('status').textContent=''}catch{G('status').textContent='저장이 차단됐습니다. 창을 닫으면 진행 상황이 사라집니다.'}}
 
 function btn(t,f,c=''){return `<button class="${c}" onclick="${f}">${t}</button>`}
 
 function seal(){return portrait(4)}
 
-function guide(){show('조수의 한마디','강치 몽이',seal(s.end)+'<p>“'+(s.extra?'서랍에서 찾은 강치 도장을 들고 마을 골목에 가 보자!':s.end?'필름의 가장자리에 연도가 세 개나 있어. 박물관 서랍에 꽂아 볼까?':s.open?(atHill()?'선장님이 주신 필름을 판독기에 넣어 보자!':'저 언덕에 사진가가 있대. 지도로 전망대를 찾아보자!'):!s.mail?'저기, 붉은 우체통에 봉투가 끼어 있어. 누가 급하게 두고 갔나 봐.':!s.cap?'닻 모양 도장을 본 적이 있어. 선장님께 보여 드려!':'숫자를 바꾸지 말고 점만 움직여 봐. 80보다 큰 수야.')+'”</p>',s.extra?btn('제2장으로','enter2()'):s.end?btn('박물관 서랍','archive()'):s.open?(atHill()?btn('필름 판독기','inspectFilm()'):btn('지도 보기','travelMap()')):s.cap&&s.mail?btn('나침반','puzzle()'):'')}
+function guide(){show('조수의 한마디','강치 몽이',seal(s.end)+'<p>“'+(s.extra?'서랍에서 찾은 강치 도장을 들고 마을 골목에 가 보자!':s.end?'기념 카드를 연습으로 찍은 종이가 박물관 서랍에 있대. 보러 가자!':s.open?(atHill()?'선장님이 주신 필름을 확대기에 넣어 보자!':'저 언덕에 사진가가 있대. 지도로 전망대를 찾아보자!'):!s.mail?'저기, 붉은 우체통에 봉투가 끼어 있어. 누가 급하게 두고 갔나 봐.':!s.cap?'닻 모양 도장을 본 적이 있어. 선장님께 보여 드려!':'숫자를 바꾸지 말고 점만 움직여 봐. 80보다 큰 수야.')+'”</p>',s.extra?btn('제2장으로','enter2()'):s.end?btn('박물관 서랍','archive()'):s.open?(atHill()?btn('필름 확대기','inspectFilm()'):btn('지도 보기','travelMap()')):s.cap&&s.mail?btn('나침반','puzzle()'):'')}
 
-let order=[];const docs=[[1946,'연합국 최고 사령관 각서 제677호 부속 지도'],[1877,'태정관 지령'],[1900,'대한 제국 칙령 제41호']];
+let order=[];
+const docs=[['광복한 다음 해','연합국의 문서와 지도','일본이 다스리는 땅에서 울릉도와 독도를 뺐다.'],['1900년보다 23년 전','일본의 태정관 지령','“울릉도와 독도는 일본과 관계없다”고 적었다.'],['1900년','대한 제국 칙령 제41호','울릉도와 독도를 우리 군수가 다스린다고 정했다.']];
 
 function archive(){order=[];layout()}
 
-function layout(){show('보너스 수사 · 박물관','세 장의 자료, 하나의 서랍','<p>오래된 자료부터 차례로 눌러 봐. 두 번째 칸의 문서가 석도를 울릉군 관할로 명시한 기록이라면 서랍이 열릴 거야.</p><div class=strip>'+docs.map(([y,n],i)=>btn(`<b>${order.includes(i)?(order.indexOf(i)+1)+'번 · ':''}${y}</b>${n}`,'sortDoc('+i+')',order.includes(i)?'sel':'')).join('')+'</div><p id=msg role=status>선택 순서: '+order.map(i=>docs[i][0]).join(' → ')+'</p>',btn('서랍 열기','unlock()')+btn('다시 놓기','archive()'))}
+function layout(){show('제1장 · 독도 박물관','세 장의 자료, 하나의 서랍','<p>“이 서랍도 전시할 수수께끼야. 독도가 나오는 자료 세 장을 <b>오래된 것부터</b> 눌러 보렴.”</p><div class=strip>'+docs.map(([y,n,w],i)=>btn(`<b>${order.includes(i)?(order.indexOf(i)+1)+'번 · ':''}${y}</b>${n}<small>${w}</small>`,'sortDoc('+i+')',order.includes(i)?'sel':'')).join('')+'</div><p id=msg role=status></p>',btn('서랍 열기','unlock()')+btn('힌트',`G('msg').textContent='1900년 자료를 기준으로 생각해 봐. 우리나라가 광복한 해는 1945년이야.'`)+btn('다시 놓기','archive()'))}
 
 function sortDoc(i){order=order.includes(i)?order.filter(x=>x!==i):order.concat(i);tone();layout()}
 
-function unlock(){if(order.join('')!=='120'){G('msg').textContent=order.length<3?'세 장을 모두 골라 줘.':'연도가 작은 것부터 놓아 봐. 가장 오래된 자료는 1877년이야.';return}const seen=s.extra;s.extra=true;update();tone(true);if(seen)drawerResult();else film(3)}
+function unlock(){if(order.join('')!=='120'){G('msg').textContent=order.length<3?'세 장을 모두 골라 줘.':'순서가 조금 달라. 1900년보다 앞선 자료와 나중에 나온 자료를 나눠 봐.';return}const seen=s.extra;s.extra=true;update();tone(true);if(seen)drawerResult();else film(3)}
 
 function show(tag,title,body,actions='',back=true){
- d.classList.remove("story","album","storage","atlas","reader")
+ d.classList.remove("story","album","storage","atlas","reader","bench")
  const cover=title.startsWith('<h1>')
  d.classList.toggle('titleArt',cover)
  if(tag==='고동철　·　여객선 선장') body=portrait(2)+body
@@ -391,6 +790,7 @@ function show(tag,title,body,actions='',back=true){
  if(title.includes('동전'))body=seal()+body
  if(tag.includes('전날 밤')||tag.includes('최종 추리　·　도윤'))body=portrait(0)+body
  if(tag.includes('오전 8시'))body=portrait(1)+body
+ if(!cover&&body.includes('class="scenePic'))body='<div class="withArt">'+body+'</div>'
  if(cover)title='<h1 class=cover id=heading>묵해<em>墨海</em><span>사라진 섬의 이름</span></h1>'
  else title='<h2 id=heading>'+title+'</h2>'
  d.innerHTML='<div class="sheet"><small>'+tag+'</small>'+title+body+'<nav>'+actions+(back?btn(atHill()?'전망대로':'항구로','d.close()'):'')+'</nav></div>'
@@ -403,15 +803,19 @@ function show(tag,title,body,actions='',back=true){
 
 
 
-function arrival(){remember({chapter:1});show('오전 8시　·　울릉도 도동항','운동화 속에 바닷물이 찼다','<p>내 손엔 붓 대신 몽이의 지느러미가 들려 있었다. 그때 주머니에서 휴대 전화가 울렸다.</p><blockquote>도윤아, 항구에도 네 이름으로 편지가 왔대. 붉은 우체통이야. 글씨가 똑같다고 겁먹지 말고, 내용부터 확인해 봐. — 해솔</blockquote><p>표식을 눌러 조사하세요. 찾은 단서는 탐정 수첩에 남습니다.</p>',btn('항구 조사 시작','d.close()'),false)}
+function arrival(){remember({chapter:1});show('다음 날 아침　·　울릉도 도동항','운동화 속에 바닷물이 찼다','<p>어젯밤 몽이와 물방울을 타고 바다를 건넜다. 우리가 풀 수수께끼는 두 가지다.</p><p><b>하나.</b> 누가 내 이름으로 쪽지를 썼을까?<br><b>둘.</b> 도와 달라고 한 몽이의 친구는 어디에 있을까?</p><blockquote>벌써 도착했다고? 항구 우체통에 네 이름이 적힌 편지가 와 있대. 박물관 쪽지와 비교해 볼래? — 해솔</blockquote><p>표식을 눌러 조사하세요. 찾은 단서는 탐정 수첩에 남습니다.</p>',btn('항구 조사 시작','d.close()'),false)}
 
-function mail(){s.mail=true;update();show('증거 01　·　봉투 안쪽','번진 잉크','<blockquote>내가 이름표를 가져갔다. 이 섬은 울릉도에서 <b>8　7　4</b> km 떨어져 있다. 맑은 날에도 울릉도에서는 절대 보이지 않는다.<br>— 한도윤</blockquote><p>숫자 사이에 물이 번졌다. 봉투 뒷면에는 작은 닻이 그려져 있다.</p>',s.cap?btn('나침반 조사','puzzle()'):'')}
+function mail(){s.mail=true;update();show('증거 01　·　봉투 안쪽','번진 잉크','<blockquote>내가 이름표를 가져갔다. 독도는 울릉도에서 <b>8　7　4</b> km 떨어져 있다. 맑은 날에도 울릉도에서는 절대 보이지 않는다.<br>— ■■ 한도윤</blockquote><p>첫 문장이 박물관 쪽지와 똑같다! 이번에도 이름 앞 두 글자가 번졌고, 종이 윗부분은 찢어져 있다.</p><p>봉투에는 닻 도장이 찍혀 있다. 배를 모는 선장님이라면 이 도장을 아실까?</p>',s.cap?btn('나침반 조사','puzzle()'):btn('선장에게 보여 주기','captain()'))}
 
-function captain(){s.cap=true;update();show('고동철　·　여객선 선장','“그 닻은 내 도장이야.”','<p>“어제 해솔 씨가 이 나침반을 맡겼단다. 뒷면의 잠금판은 섬까지의 거리로 열리지. 거리는 80km보다 멀고 90km보다 가까워.”</p><p>“숫자의 순서는 그대로야. 바닷물에 지워진 소수점 하나를 되살려 봐.”</p>',s.mail?btn('나침반 조사','puzzle()'):btn('우체통 조사','mail()'))}
+function captain(){
+ if(!s.mail)return show('고동철　·　여객선 선장','“네가 도윤이구나!”','<p>“허허, 목도리 두른 강치라니! 바닷가에서 평생을 살았는데 처음 보는구나. 네 이름이 적힌 종이를 우체통에 넣어 뒀어. 먼저 열어 볼래?”</p>',btn('우체통 조사','mail()'))
+ s.cap=true;update()
+ show('고동철　·　여객선 선장','“그 닻은 내 도장이야.”','<p>“아침에 부두에서 젖은 종이를 주웠는데, 네 이름이 있더구나. 그래서 봉투에 넣어 뒀지.”</p><p>“선장님, 이 글을 누가 썼는지 아세요?”<br>“그건 말이다, 실은…….” <b>뿌우―!</b> 뱃고동이 울렸다. “이런, 배가 떠날 시간이네! 저녁에 다시 오렴.”</p><p>“대신 이 나침반을 풀어 봐. 편지에서 번진 거리를 맞히면 열린단다. 80km보다 멀고 90km보다 가까워.”</p>',btn('나침반 조사','puzzle()'))
+}
 
 function puzzle(){if(s.open)return opened();idx=0;h=0;dial()}
 
-function dial(){show('수수께끼 01　·　나침반 뒷면','물에 지워진 점','<p>80km보다 멀고 90km보다 가깝습니다. 소수점을 옮겨 잠금판을 맞추세요.</p><div class=dial><b>거리 잠금판</b><span id=num>0.874</span><b>km</b></div><nav>'+btn('◀ 왼쪽','shift(-1)')+btn('오른쪽 ▶','shift(1)')+'</nav><div role=status id=msg></div>',btn('봉인 풀기','check()')+btn('힌트','hint()'))}
+function dial(){show('수수께끼 01　·　나침반 뒷면','물에 지워진 점','<p>편지에 남은 숫자는 8, 7, 4예요. 점을 옮겨 80km와 90km 사이의 거리를 만드세요.</p><div class=dial><b>거리 잠금판</b><span id=num>0.874</span><b>km</b></div><nav>'+btn('◀ 왼쪽','shift(-1)')+btn('오른쪽 ▶','shift(1)')+'</nav><div role=status id=msg></div>',btn('봉인 풀기','check()')+btn('힌트','hint()'))}
 
 function shift(n){idx=(idx+n+4)%4;G('num').textContent=['0.874','8.74','87.4','874.0'][idx];G('msg').textContent='';tone()}
 
@@ -423,7 +827,7 @@ function opened(){
  warm('assets/atlas.webp')
  warm('assets/climb.webp')
  show('봉인 해제　·　87.4 km','어디에서 찍은 사진일까?',
- '<p>필름을 감싼 종이를 조심스레 폈다. 촬영 장소에서 딱 두 글자가 물에 번져 있었다.</p><blockquote>촬영 장소　울릉도 □□ 전망대<br>촬영자　나소라</blockquote><p>“도윤아, 선장님 말대로 저 언덕에 올라가 보자. 사진을 찍은 사람한테 직접 물어보면 되잖아.”</p>',
+ '<p>필름을 싼 종이에 사진을 찍은 사람과 장소가 적혀 있었다.</p><blockquote>촬영 장소　울릉도 독도 전망대<br>촬영자　나소라</blockquote><p>“도윤아, 선장님 말대로 저 언덕에 올라가 보자. 사진을 찍은 사람한테 직접 물어보면 되잖아.”</p>',
  btn('지도에서 전망대 찾기','travelMap()'))
 }
 function look(){
@@ -440,22 +844,22 @@ function setHill(active){
  G('portReturn').hidden=!active
  G('location1').textContent=active?'전망대':'도동항의 봉인'
 }
-function station(){
+function station(){G('late').hidden=true;
  d.close();screen='field'
  document.querySelector('main').hidden=false;G('tour').hidden=true
  remember({chapter:1,hill:true})
  setHill(true);update()
 }
 function meetSora(){
- if(s.end)return show('나소라　·　자연 사진가','“편지의 어디가 틀렸는지 찾았니?”',portrait(3)+'<p>“수평선 위의 작은 점까지 놓치지 않았구나. 필름 가장자리에도 뭔가 적혀 있던데, 한번 살펴봐.”</p>',btn('편지 다시 읽기','ending()'))
+ if(s.end)return show('나소라　·　자연 사진가','“편지의 어디가 틀렸는지 찾았니?”',portrait(3)+'<p>“수평선 위의 작은 점까지 놓치지 않았구나. 편지 뒤에 찍힌 박물관 도장도 확인해 봐.”</p>',btn('편지 다시 읽기','ending()'))
  show('나소라　·　자연 사진가','“어디가 궁금하니?”',portrait(3)+
- '<p>“선장님 나침반 안에 들어 있었어요. 이 사진에 찍힌 게 정말 독도인가요?”</p><p>“맞아. 저 난간에 삼각대를 세우고 한참 기다렸지. 촬영 기록도 필름 끝에 남겨 뒀어. 내 판독기에 넣어 볼래?”</p>',
+ '<p>“선장님 나침반 안에 들어 있었어요. 이 사진에 찍힌 게 정말 독도인가요?”</p><p>“맞아. 저 난간에 삼각대를 세우고 한참 기다렸지. 촬영 기록도 필름 끝에 남겨 뒀어. 내 확대기에 넣어 볼래?”</p>',
  btn('필름 끼우기','inspectFilm()'))
 }
 function inspectFilm(){
  if(s.end)return ending()
  s.viewed=true;update()
- show('나소라의 필름 판독기','작은 점 두 개의 정체',
+ show('나소라의 필름 확대기','작은 점 두 개의 정체',
  '<div class="exposed" role="img" aria-label="확대한 필름 속 수평선 위 독도의 두 섬"></div><blockquote><b>촬영 기록　·　나소라</b><br>울릉도 독도 전망대에서 촬영. 날이 맑아 수평선 너머로 독도가 보였다.</blockquote><p>몽이가 가방에서 편지를 꺼냈다. “도윤아, 아까 이 편지에 뭐라고 적혀 있었지?”</p>',
  btn('편지와 나란히 놓기','compareFilm()'))
  d.classList.add('reader')
@@ -467,14 +871,14 @@ function travelMap(){
  const first=cursor.chapter===1
  const here=first?(atHill()?2:0):room2+1
  const goal=first?(q.intro&&!s.open?(!q.print?1:!q.photo?2:!q.rocks?3:4):s.extra?1:s.end?3:s.open?2:0):(q.done?-1:!q.print?1:!q.photo?2:!q.rocks?3:4)
- const hint=first?(q.intro&&!s.open?'제1장은 도동항에서, 제2장은 마을 골목에서 이어 갈 수 있어.':s.extra?'마을 골목에서 강치 도장을 조사하자.':s.end?'박물관 서랍에 필름의 연도를 맞춰 보자.':s.open?(atHill()?'나소라의 판독기에 필름을 끼워 보자.':'전망대에서 사진을 찍은 나소라를 만나자.'):'도동항에서 편지와 선장의 나침반을 조사하자.'):(q.done?'수첩에서 결말을 다시 볼 수 있어.':target2())
+ const hint=first?(q.intro&&!s.open?'제1장은 도동항에서, 제2장은 마을 골목에서 이어 갈 수 있어.':s.extra?'마을 골목에서 강치 도장을 조사하자.':s.end?'박물관 서랍에 보관한 종이를 찾아보자.':s.open?(atHill()?'나소라의 확대기에 필름을 끼워 보자.':'전망대에서 사진을 찍은 나소라를 만나자.'):'도동항에서 편지와 선장의 나침반을 조사하자.'):(q.done?'수첩에서 결말을 다시 볼 수 있어.':target2())
  const markers=stops.map(([name,x,y],i)=>{
   const state=i===here?'here':i===goal?'goal':''
   const note=i===here?'현재 위치':i===goal?'다음 단서':''
   return `<button class="place ${state}" style="left:${x}%;top:${y}%" onclick="travel(${i})"${i===here?' aria-current="location"':''}>${note?'<em>'+note+'</em>':''}<b>${name}</b></button>`
  }).join('')
  show('울릉도　·　그림 지도','어디로 갈까?',
-  '<div class="chart"><img src="assets/atlas.webp" alt="도동항에서 돌계단을 따라 이어진 마을과 전망대, 박물관, 자료실" onerror="this.hidden=true">'+markers+'</div><p class="tripNote">'+hint+'</p><small>장소 이름을 눌러 이동하세요. 실제 거리와 방향은 다릅니다.</small>',btn('지도 닫기','d.close()'),false)
+  '<div class="chart"><img src="assets/atlas.webp" alt="도동항에서 돌계단을 따라 이어진 마을과 전망대, 박물관, 자료실" onerror="this.hidden=true">'+markers+'</div><p class="tripNote">'+hint+'</p>',btn('지도 닫기','d.close()'),false)
  d.classList.add('atlas')
 }
 function travel(i){
@@ -483,33 +887,44 @@ function travel(i){
  if(i===2&&atHill())return d.close()
  if(i===2&&(!q.intro||s.open&&!s.end))return look()
  if(i===3&&s.end&&!s.extra)return archive()
- if(!s.extra&&!q.intro&&!confirm('이 장소에서는 제2장 이야기가 시작돼요. 제1장 단서는 유지됩니다. 먼저 이동할까요?'))return
+ if(!s.extra&&!q.intro)return askPlayer('제2장으로 먼저 갈까요?','제1장에 아직 찾지 않은 단서가 있어요.','제2장으로',()=>enter2(i-1))
  enter2(i-1)
 }
 
 const cards=['편지: 맑은 날에도 울릉도에서 독도는 절대 보이지 않는다.','항해 기록: 두 섬의 거리는 87.4km다.','필름: 맑은 날 울릉도 독도 전망대에서 독도가 보였다.','선장: 두 섬의 거리는 80km와 90km 사이다.'];
 
-function evidence(){show('수수께끼 02　·　전망대','둘 다 참일 수 없는 기록','<p>탁자에 편지와 필름, 선장의 기록을 펼쳤다. 서로 모순되는 기록 두 장을 고르세요. 다시 누르면 선택이 풀립니다.</p>'+cards.map((x,i)=>`<p>${btn((chosen.includes(i)?'✓ ':'')+x,'pick('+i+')',chosen.includes(i)?'sel':'')}</p>`).join('')+'<div id=msg role=status></div>',btn('증거 대조','judge()')+btn('힌트',`G('msg').textContent='단 한 번이라도 보였다면 어떤 말이 틀릴까요?'`))}
+function evidence(){show('수수께끼 02　·　전망대','편지와 다른 증거를 찾아라','<p>독도가 보일까, 안 보일까? 서로 반대되는 말 두 개를 고르세요.</p>'+cards.map((x,i)=>`<p>${btn((chosen.includes(i)?'✓ ':'')+x,'pick('+i+')',chosen.includes(i)?'sel':'')}</p>`).join('')+'<div id=msg role=status></div>',btn('증거 대조','judge()')+btn('힌트',`G('msg').textContent='단 한 번이라도 보였다면 어떤 말이 틀릴까요?'`))}
 
 function pick(i){if(chosen.includes(i))chosen=chosen.filter(x=>x!==i);else if(chosen.length<2)chosen.push(i);else{G('msg').textContent='선택한 카드 하나를 먼저 해제하세요.';return}evidence()}
 
-function judge(){if(chosen.length!==2||!chosen.includes(0)||!chosen.includes(2)){G('msg').textContent='같은 주제에 관해 서로 반대되는 말을 찾아보세요. 87.4는 80과 90 사이에 있어요.';return}show('최종 추리　·　도윤','어디까지 확신할 수 있을까?','<p>필름과 편지를 대조했다. 지금 가진 증거로 내릴 수 있는 결론은?</p><div id=msg role=status></div>',btn('선장이 편지를 썼다','wrong()')+btn('편지 속 관찰 주장은 틀렸다','finish()')+btn('독도는 날마다 보인다','wrong()'))}
+function judge(){if(chosen.length!==2||!chosen.includes(0)||!chosen.includes(2)){G('msg').textContent='같은 주제에 관해 서로 반대되는 말을 찾아보세요. 87.4는 80과 90 사이에 있어요.';return}show('최종 추리　·　도윤','어디까지 확신할 수 있을까?','<p>필름과 편지를 비교했다. 확실히 알게 된 건 뭘까?</p><div class="menuList">'+btn('선장이 편지를 썼다','wrong()')+btn('편지에 쓴 ‘절대 안 보인다’는 말이 틀렸다','finish()')+btn('독도는 날마다 보인다','wrong()')+'</div><div id=msg role=status></div>')}
 
 function wrong(){G('msg').textContent='한 번 보였다는 기록만으로 글쓴이나 다른 날의 날씨까지 알 수는 없어요.'}
 
 function finish(){s.end=true;update();tone(true);film(2)}
 
-function ending(){show('제1장 해결　·　수수께끼 2 / 2','서명은 아직 수수께끼다','<p>맑은 날에는 울릉도 독도 전망대에서 독도를 볼 수 있다. 편지에 틀린 말이 섞여 있다는 건 밝혔지만, 누가 내 이름을 썼는지는 아직 모른다.</p><blockquote>빛에 비춘 필름 가장자리에 두 글자가 떠올랐다.<br><b>우산</b> — 비가 올 때 쓰는 그 우산일까?</blockquote><p>“그건 섬의 옛 이름이야. 잠깐, 그 옆에 적힌 연도 셋은 박물관 서랍에 있던 건데?”</p><b>제2장 · 강치 도장의 비밀</b>',btn('보너스 · 박물관으로','archive()')+btn('수첩 확인','book()')+btn('자료 안내','sources()'))}
+function ending(){
+ show('제1장 해결','편지에 틀린 말이 있어!','<p>편지에는 독도가 절대 안 보인다고 적혀 있었다. 하지만 소라의 사진에는 독도가 찍혀 있다.</p><blockquote>편지와 쪽지는 박물관의 기념 카드였다. 해솔 선생님 말로는, 인쇄소에서 연습으로 찍은 종이가 박물관 서랍에 있다고 한다.</blockquote>',btn('박물관으로 가기','archive()')+btn('수첩 확인','book()'))
+}
 
 function rope(){s.coin=true;update();show('숨은 수집품　·　1 / 1','강치 무늬 동전','<p>밧줄 아래에서 강치가 새겨진 동전을 찾았다. 뒷면에는 “큰 섬 둘이 전부는 아니다”라고 적혀 있다.</p><p>독도는 동도와 서도, 그리고 주위의 여러 바위섬으로 이루어져 있다.</p>')}
 
-function book(){show('한도윤의 수사 기록','탐정 수첩',`<p>해결한 수수께끼 ${s.end?2:s.open?1:0} / 2　·　강치 동전 ${s.coin?1:0} / 1</p>`+[s.extra?'보너스 해결 · 1900년 칙령 제41호. 내 서명을 연습한 듯한 종이에서 강치 도장을 발견했다.':'',s.mail?'편지에는 874와 “맑은 날에도 절대 보이지 않는다”라는 말이 적혀 있다.':'아직 편지를 찾지 못했다.',s.cap?'선장이 알려 준 거리: 80km 초과, 90km 미만.':'선장을 만나 보자.',(s.viewed||s.end)?'독도까지 87.4km. 맑은 날에는 전망대에서 볼 수 있다.':s.open?'독도까지 87.4km. 전망대의 판독기로 필름을 확인하자.':'나침반 안에 무엇이 있을까?',s.end?'편지의 주장은 틀렸다. 글쓴이는 미상이다.':'',s.coin?'동도와 서도 외에도 여러 바위섬이 있다.':''].filter(Boolean).map(t=>'<p>◇ '+t+'</p>').join(''),btn('자료 안내','sources()')+btn('장면 다시보기','album(book)'))}
+function book(){
+ const facts=['박물관 지도에서 독도 이름표가 사라졌다. 그 자리에 내 이름이 적힌 쪽지가 있었다.','내가 그린 강치 몽이와 함께, 비에 젖어 사라질까 봐 울고 있는 작은 강치를 찾기로 했다.']
+ if(s.mail)facts.push('항구에서 찾은 종이도 쪽지와 첫 줄이 같다. 둘 다 윗부분이 찢어졌고, 이름 앞 두 글자가 번졌다.')
+ if(s.cap)facts.push('선장님은 누가 글을 썼는지 말하려다 뱃고동 소리에 떠나셨다. 뭘 알고 계신 걸까?')
+ if(s.open)facts.push('울릉도에서 독도까지는 87.4km다.')
+ if(s.viewed||s.end)facts.push('맑은 날에는 울릉도에서 독도가 보인다. 편지의 말은 틀렸다.')
+ if(s.extra)facts.push('박물관 서랍 속 종이에는 내 이름이 열 번 찍혀 있었다. 도동 인쇄소에서 만든 종이다.')
+ if(s.coin)facts.push('독도에는 동도와 서도 외에 여러 바위섬도 있다.')
+ show('제1장 · 탐정 수첩','내 이름이 왜 여기에?',facts.reverse().map(t=>'<p>◇ '+t+'</p>').join(''),btn('장면 다시보기','album(book)'))
+}
 
-function sources(){show('학습 자료','사실과 상상','<p>초등학교 6학년 사회과 학습 보완 자료 「소중한 우리 땅, 독도」(social_supplement_6-2.pdf) </p><ul><li>3쪽　87.4km와 맑은 날의 관측</li><li>4쪽　울릉도를 거치는 뱃길</li><li>6쪽　서도 대한봉, 동도 우산봉과 주변 바위섬</li><li>10쪽　『세종실록지리지』의 우산과 무릉</li><li>11쪽　1877년, 1900년, 1946년의 자료</li></ul><p>인쇄된 쪽수 기준입니다. PDF에서는 두 쪽을 더하면 됩니다.</p><p>사건과 인물, 쪽지, 필름, 인쇄판과 비밀 자료실은 창작입니다. 배경은 상상도입니다.</p>',btn('제목 화면','start()'))}
+
 
 for(const [name,x,y,w,z,fn] of [['선장',40,30,13,23,captain],['우체통',79,43,17,32,mail],['밧줄',0,68,16,28,rope],['전망대',69,0,17,25,look],['몽이',32,70,15,26,guide],['여객선',27,46,13,20,()=>show('도동항　·　여객선','두 번의 뱃길','<p>육지에서 독도로 가려면 울릉도를 거쳐야 한다. 배의 출항 여부는 날씨에 따라 달라질 수 있다.</p>')]]){let b=document.createElement('button');b.className='spot';b.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${z}%`;b.innerHTML='<span>'+name+'</span>';b.onclick=()=>{tone();fn()};G('map').append(b)}
 
-const places2=['마을 골목','전망대','독도 박물관','자료실'],people2=['한도윤','윤해솔 연구원','고동철 선장','나소라 사진가','몽이','검은 코트의 남자'],keys2=['print','photo','rocks'],facts2=['인쇄소 주문서 17호 · 이름 하나를 농도만 바꿔 열 번 시험 인쇄. 강치 표시는 시험지 전용.','사진 17호 · 강치 도장 옆에 초승달 모양의 흠집이 보인다.','모형 받침에서 찾은 인쇄판 17호 · 한도윤 서명과 초승달 모양의 흠집이 있다.'];let q={},room2=0,sel2=[];try{q=JSON.parse(localStorage.getItem('mukhae.islet17'))||{}}catch{}
+const places2=['마을 골목','전망대','독도 박물관','자료실'],people2=['한도윤','윤해솔 선생님','고동철 선장','나소라 사진가','몽이','박물관 직원'],keys2=['print','photo','rocks'],facts2=['주문서 17호 · 강치 그림과 그림을 그린 사람의 이름을 열 번씩 연습으로 찍는다.','사진 17호 · 종이에 찍힌 강치의 얼굴 앞에 초승달 자국이 있다.','모형 받침의 인쇄판 · 강치와 내 이름이 거꾸로 새겨져 있다. 얼굴 앞이 초승달 모양으로 패었다.'];let q={},room2=0,sel2=[];try{q=JSON.parse(localStorage.getItem('mukhae.islet17'))||{}}catch{}
 
 function save2(){
  try{localStorage.setItem('mukhae.islet17',JSON.stringify(q));G('status2').textContent=''}
@@ -517,11 +932,11 @@ function save2(){
 }
 
 
-function reset2(){if(confirm('제2장 자동 저장만 지우고 다시 시작할까요? 수동 저장은 유지합니다.')){q={};enter2()}}
+function reset2(){askPlayer('제2장을 다시 시작할까요?','제2장의 자동 저장 기록만 지워져요. 직접 저장한 기록은 그대로 남아요.','제2장 다시 시작',()=>{q={};enter2()})}
 
-function go2(n,record=true,keep=false){screen="field";if(record)remember({chapter:n<0?1:2});if(!keep)d.close();document.querySelector('main').hidden=n>=0;G('tour').hidden=n<0;if(n<0){setHill(false);update();return}room2=n;q.room=n;draw2();save2();tone()}
+function go2(n,record=true,keep=false){G('late').hidden=true;screen="field";if(record)remember({chapter:n<0?1:2});if(!keep)d.close();document.querySelector('main').hidden=n>=0;G('tour').hidden=n<0;if(n<0){setHill(false);update();return}room2=n;q.room=n;draw2();save2();tone()}
 
-function enter2(n=q.room||0){go2(n,true,!q.intro);if(!q.intro){q.intro=true;save2();film(4)}}
+function enter2(n=q.room||0){go2(n,true,!q.intro);if(!q.intro){q.loan=!s.extra;q.intro=true;save2();film(4)}}
 
 function sketch2(n){let art=[`<path fill="#437976" d="M0 230L340 25 540 240 800 155V450H0"/><path fill="#e9bc83" d="M380 217L150 450H680L420 217Z"/>`+[0,1,2,3,4,5].map((v,i)=>`<g transform="translate(${[0,154,268,445,555,690][i]} ${[155,194,209,207,186,150][i]})"><rect width="110" height="145" fill="#ffe3a3"/><path d="M-12 0L55 -64 120 0" fill="#a64e34"/><rect x="30" y="60" width="43" height="85" fill="#396274"/></g>`).join(''),`<path fill="#27738a" d="M0 170H800V450H0Z"/><path fill="#304959" d="M475 170l32 -53 29 53 40 -31 28 31Z"/><path stroke="#593c2a" stroke-width="18" d="M70 450L190 170 300 450M190 170V450"/><path stroke="#d79940" stroke-width="60" d="M66 193L321 123"/>`,`<rect x="100" y="70" width="600" height="310" fill="#b2d3c7" stroke="#e3b478" stroke-width="15"/><path fill="#395755" d="M125 320L240 136 310 210 365 320 450 167 530 320 602 270 655 320Z"/><path stroke="#764024" stroke-width="72" d="M70 376H730"/>`,`<rect x="460" y="34" width="222" height="236" fill="#254663"/><circle cx="567" cy="99" r="41" fill="#ffe9a6"/><path stroke="#a16c3c" stroke-width="80" d="M0 359H800"/><path fill="#efdaac" d="M305 360L361 288 465 302 555 288 630 360Z"/><path stroke="#342630" fill="none" stroke-width="33" d="M80 314V79H290V314M80 230H290M178 85V230"/>`];return `<svg viewBox="0 0 800 450" aria-hidden="true"><rect width="800" height="450" fill="${['#9adbe1','#f6d7aa','#a06c46','#493c38'][n]}"/>${art[n]}</svg>`}
 const art2=['alley','lookout','museum','archive']
@@ -529,10 +944,12 @@ const pins=[
  [['인쇄소 문',19,64,'shop2()'],['고동철',77,73,'cap2()']],
  [['망원경',22,62,'scope2()'],['나소라',79,69,'pic2()']],
  [['독도 모형',43,79,'model2()'],['윤해솔',78,65,'teacher2()']],
- [['인쇄기',20,47,'press2()'],['작업 일지',42,85,'case2()'],['검은 코트',81,61,'man2()']]
+ [['인쇄기',20,47,'press2()'],['작업 일지',42,85,'case2()'],['박물관 직원',81,61,'man2()']]
 ]
 
 function draw2(){
+ G('nextCase').hidden=!(q.done||more.begun)
+ G('nextCase').textContent=lateTitle()
  const n=room2,v=G('view2')
  G('routes2').innerHTML=btn('도동항','go2(-1)')+places2.map((x,i)=>btn(x,'go2('+i+')',n===i?'on2':'')).join('')
  G('routes2').children[n+1].setAttribute('aria-current','location')
@@ -551,59 +968,86 @@ function draw2(){
      v.insertAdjacentHTML('beforeend',`<button class="pin2" style="left:${x}%;top:${y}%" onclick="${action}"><span>${name}</span></button>`)
    }
  }
- G('log2').textContent=q.done?'사건 해결　｜　수첩에서 결말을 다시 볼 수 있어.':'증거 '+keys2.filter(k=>q[k]).length+' / 3　｜　'+target2()
+ G('log2').textContent=q.done?'사건 해결 · 상자에서 친구의 목소리가 들린다.':'증거 '+keys2.filter(k=>q[k]).length+' / 3　｜　'+target2()
 }
 
-function target2(){return !q.print?'골목 인쇄소 문에 끼인 종이를 살펴봐.':!q.photo?'전망대에서 소라의 사진을 복원해 봐.':!q.rocks?'박물관에서 모형 받침을 열어 봐.':'자료실 작업 일지에서 증거를 연결해 봐.'}
+function target2(){return !q.print?'골목 인쇄소 문에 끼인 종이를 살펴봐.':!q.photo?'소라가 인쇄소를 찍었대. 전망대에서 사진을 확대해 봐.':!q.rocks?'박물관의 독도 모형 받침에서 인쇄판을 찾아봐.':'자료실 작업 일지에서 증거를 연결해 봐.'}
 
 function pop2(a,b,c,e=''){show(a,b,c,e+btn('현장으로','d.close()'),false)}
 
 function say2(i,t,line,act=''){pop2(people2[i],t,portrait(i)+'<p>'+line+'</p>',act)}
 
-function gain2(i){q[keys2[i]]=true;draw2();save2();tone(true);say2(0,'증거 확보 · '+(i+1),facts2[i],btn('수첩 보기','notes2()'))}
+function gain2(i){
+ q[keys2[i]]=true;draw2();save2();tone(true)
+ const lead=!q.print?'이걸 만든 인쇄소에 주문서가 남아 있을 거야. 마을 골목으로 가자.':!q.photo?'주문서 뒤에 ‘소라가 찍은 사진은 전망대에 있음’이라고 적혀 있어. 강치 옆에 뭐가 찍혔는지 보자.':!q.rocks?'사진 뒤에 소라의 메모가 있어. ‘인쇄판은 전시하려고 박물관 독도 모형 밑에 넣어 뒀대.’ 가서 찾아보자!':'증거가 다 모였어. 자료실 작업 일지와 맞춰 보자. 인쇄소에서 인쇄판과 함께 보낸 일지가 거기 있대.'
+ say2(0,'찾은 단서　'+keys2.filter(k=>q[k]).length+' / 3',facts2[i]+'<br><br>'+lead,btn('지도 보기','travelMap()')+btn('수첩 보기','notes2()'))
+}
 
-function cap2(){say2(2,'열 번 쓴 게 아닐지도','옛날엔 인쇄가 잘되는지 보려고 같은 글을 여러 번 찍었지. 인쇄소 문틈을 봐. 바람에 종이가 펄럭이잖아.')}
+function cap2(){say2(2,'또 바쁜 선장님','“손님 한 분이 안 오셔서 찾으러 올라왔단다. 그 글 이야기는 저녁에 부두에서 하자꾸나!”<br><br>선장님은 이번에도 말을 다 하지 않고 돌아섰다. 그러다 인쇄소를 가리켰다. “어, 저 문틈에 종이가 끼어 있네?”')}
 
-function shop2(){say2(0,'찢어진 주문서','“시험 인쇄 전용 도장 — 강치.” 그 아래엔 17이라는 숫자가 적혀 있다. 뒷면도 읽어 볼까?',btn('뒤집어 기록하기','gain2(0)'))}
+function shop2(){say2(0,'문틈에 끼인 주문서','문에 ‘육지에 종이 사러 감. 모레 돌아옴’이라고 붙어 있다. 주인에게 물어볼 수는 없지만, 문틈에 박물관이 보낸 주문서가 있다.<br><br>‘17호. 강치 그림과 그림을 그린 사람의 이름을 찍어 주세요.’ 그림을 그린 사람이라면…… 나잖아?',btn('뒤집어 기록하기','gain2(0)'))}
 
-function pic2(){say2(3,'유리창에 비친 종이','어제 인쇄소 유리창 너머로 사진을 찍었어. 망원경 옆 판독기에 사진을 넣어 뒀지. 초점을 맞추면 도장 옆 흠집도 보일 거야.')}
+function pic2(){say2(3,'유리창 너머의 종이','“어제 비가 오기 전에 인쇄소 창문 너머로 찍은 사진이야. 종이에 이상한 자국이 있던데, 뭔지 잘 모르겠더라. 확대기 초점을 맞춰서 네가 찾아볼래?”')}
 
-function scope2(){pop2('수수께끼 04 · 사진 판독기','초점이 맞는 순간',`<p>초점 눈금은 10보다 크고 20보다 작아. 두 숫자를 더하면 8이 돼.</p><div id=film2 style="text-align:center;font:700 32px serif;color:#9d4428;filter:blur(9px)">강치 ☾　17</div><input aria-label="초점 눈금" type=range min=0 max=30 value=5 oninput="G('val2').textContent=this.value;G('film2').style.filter='blur('+Math.min(9,Math.abs(this.value-17)*2)+'px)'">눈금 <b id=val2>5</b><p id=err2 role=status></p>`,btn('확대 확인','check2()'))}
+function scope2(){pop2('수수께끼 04 · 사진 확대기','초점이 맞는 순간',`<p>눈금을 움직여 사진이 가장 또렷해지는 곳을 찾아보자.</p><div id=film2 class="inkPhoto" style="filter:blur(9px)">${stampArt('face')}<b>17</b></div><input aria-label="초점 눈금" type=range min=0 max=30 value=5 oninput="G('val2').textContent=this.value;G('err2').textContent='';G('film2').style.filter='blur('+Math.min(9,Math.max(0,Math.abs(this.value-17)-1)*1.6)+'px)'">눈금 <b id=val2>5</b><p id=err2 role=status></p>`,btn('확대 확인','check2()'))}
 
-function check2(){if(G('val2').textContent==='17')gain2(1);else G('err2').textContent='십의 자리 1과 어떤 숫자를 더해야 8일까?'}
+function check2(){if(Math.abs(Number(G('val2').textContent)-17)<=1)comparePrints();else G('err2').textContent='아직 흐려. 눈금을 움직이면서 가장자리가 또렷해지는 곳을 찾아봐.'}
+// 같은 판에서 나온 인쇄물에는 같은 자리에 흠집이 남는다. 글이 아니라 그림을 비교해 찾는다.
+function stampArt(mark,flip=false){
+ const moon={face:'M112 36Q127 50 111 66Q117 50 112 36Z',tail:'M6 20Q21 34 5 50Q11 34 6 20Z',none:''}[mark]
+ return '<svg viewBox="-6 -4 136 86" aria-hidden="true"'+(flip?' style="transform:scaleX(-1)"':'')+'><g fill="currentColor"><path d="M5 58Q14 56 21 61Q32 41 50 39Q62 35 63 21C62 2 84 1 91 14Q110 17 99 25L89 29Q91 59 70 64Q67 75 52 74L55 65Q38 68 23 66Q10 76 6 70L13 64Z"/>'+(moon?'<path d="'+moon+'"/>':'')+'</g><circle cx="83" cy="15" r="2.4" fill="#fff6df"/></svg>'
+}
+const printChoice=(arr,f)=>'<div class="evidence prints">'+arr.map(([label,mark,flip],i)=>'<button aria-label="'+label+'" onclick="'+f+'('+i+')">'+stampArt(mark,flip)+'<b>'+['가','나','다'][i]+'</b></button>').join('')+'</div>'
+function comparePrints(){pop2('수수께끼 04 · 사진 확대기','같은 도장을 찾아라','<p>종이에 묘한 자국이 있다! 사진 속 도장과 똑같은 것을 골라 보자.</p><div class="compare"><div class="inkPhoto tilt">'+stampArt('face')+'<b>17</b></div>'+printChoice([['자국이 없는 강치','none'],['꼬리 뒤에 초승달 자국이 있는 강치','tail'],['얼굴 앞에 초승달 자국이 있는 강치','face']],'pickPrint')+'</div><p id=err2 role=status></p>')}
+function pickPrint(i){if(i===2)return gain2(1);G('err2').textContent=i?'초승달 자국은 있는데 자리가 달라. 강치의 얼굴과 꼬리 중 어느 쪽에 있었지?':'사진 속 강치 옆에 있던 자국이 여기엔 없어.'}
 
 function teacher2(){say2(1,'서쪽과 동쪽의 두 봉우리','서도에서 가장 높은 봉우리는 대한봉, 동도에서는 우산봉이야. 그런데 큰 섬 둘만 전시하면 독도의 일부가 빠져. 주변 바위섬들도 살펴봐.',btn('모형 조사','model2()'))}
 
-function model2(){pop2('수수께끼 05 · 전시 복원','빈 이름표 두 장',`<p>각 섬의 가장 높은 봉우리를 고르고 빠진 지형을 복원해. 해솔 연구원에게 물어봐도 좋아.</p>`+['서도','동도'].map((x,i)=>`<p>${x}　<select aria-label="${x}" id=m2${i}><option>선택</option><option>우산봉</option><option>대한봉</option></select></p>`).join('')+'<p><label><input type=checkbox id=rock2> 주변의 여러 바위섬도 모형에 넣기</label></p><p role=status id=err2></p>',btn('받침 열기','verify2()')+btn('연구원에게 묻기','teacher2()'))}
+function model2(){pop2('수수께끼 05 · 전시 복원','빈 이름표 두 장',`<p>서도와 동도에서 가장 높은 봉우리를 하나씩 골라 봐. 두 섬 주변에는 어떤 바위가 있을까?</p>`+['서도','동도'].map((x,i)=>`<p>${x}　<select aria-label="${x}" id=m2${i}><option>선택</option><option>우산봉</option><option>대한봉</option></select></p>`).join('')+'<p><label><input type=checkbox id=rock2> 주변의 여러 바위섬도 모형에 넣기</label></p><p role=status id=err2></p>',btn('받침 열기','verify2()')+btn('해솔 선생님께 묻기','teacher2()'))}
 
-function verify2(){if(G('m20').selectedIndex===2&&G('m21').selectedIndex===1&&G('rock2').checked)gain2(2);else G('err2').textContent='서도는 대한봉이 가장 높아. 큰 섬 두 개만으로 충분할까?'}
+function verify2(){if(G('m20').selectedIndex===2&&G('m21').selectedIndex===1&&G('rock2').checked)gain2(2);else G('err2').textContent=G('m20').selectedIndex===2&&G('m21').selectedIndex===1?'봉우리는 맞았어! 그런데 독도에는 큰 섬 두 개만 있을까?':'봉우리 이름이 헷갈리네. 해솔 선생님께 여쭤 보자.'}
 
-function press2(){say2(4,'내 얼굴이 왜 여기 있어?','시험지에만 찍는 도장이래! 그런데 강치 옆에 난 초승달 자국은 도장에 새긴 게 아니야. 인쇄판을 잘 봐.')}
+function press2(){say2(4,'내 얼굴이 왜 여기 있어?','“이런 기계에 인쇄판을 끼우면 내 얼굴을 여러 장 찍을 수 있대. 그런데 판에는 그림을 거꾸로 새긴다더라. 도장처럼 말이야!”')}
 
-function man2(){say2(5,'보관 담당자의 말',q.done?'원본 이름표는 보존 상자에 있어. 하지만 전시대에 놓인 그 쪽지는 내가 쓴 게 아니야.':'나는 전시물을 보관하는 사람이야. 도윤이라는 이름만 보고 서명을 흉내 냈다고 단정할 수 있을까? 작업 일지에 증거를 붙여 봐.')}
+function man2(){q.done?say2(5,'박물관 직원의 이야기','“내가 이름표를 보관했어. 보존 상자를 열고 목소리가 어디서 나는지 살펴봐.”'):say2(5,'밤을 새운 직원','“어젯밤에 마지막까지 박물관에 있던 사람? 그건 나야.” 직원의 외투 소매가 아직도 축축하다.<br><br>몽이가 귓속말을 했다. “왠지 수상해! 섣불리 묻지 말고 증거부터 모으자.”')}
 
-function notes2(){pop2('제2장 · 증거 수첩','강치 도장의 비밀',facts2.map((x,i)=>'<p>◇ '+(q[keys2[i]]?x:'미발견 · '+places2[i])+'</p>').join('')+'<small>학습 근거: 사회과 학습 보완 자료 「소중한 우리 땅, 독도」 6쪽·10쪽. 인쇄 사건과 인물은 창작입니다.</small>',(q.done?btn('결말 보기','end2()'):btn('몽이에게 묻기','help2()'))+btn('장면 다시보기','album(notes2)'))}
+function notes2(){
+ const done=q.done?'<p>직원이 빗물을 피해 이름표를 상자에 넣었다. 내 이름은 기념 카드의 그림을 그린 사람이라서 찍혔다.</p>':'<p>종이 뒤에 내 이름이 열 번 찍혀 있다. 어떻게 찍었을까?</p>'
+ pop2('제2장 · 증거 수첩','강치 도장의 비밀',done+facts2.map((x,i)=>'<p>◇ '+(q[keys2[i]]?x:'아직 못 찾은 곳 · '+places2[i])+'</p>').join(''),(q.done?btn('결말 보기','end2()'):btn('몽이에게 묻기','help2()')+btn('용의자 정리','suspects()'))+nextDoor()+btn('장면 다시보기','album(notes2)'))
+}
 
-function help2(){say2(4,'몽이의 수사 메모',q.done?'서명을 찍은 것과 편지를 쓴 건 다른 일이야.':target2()+' '+(!q.print?'주문서 뒷면도 잊지 마!':!q.photo?'십의 자리와 일의 자리를 더해 봐.':!q.rocks?'해솔 연구원이 두 봉우리를 알아.':'흠집 모양을 직접 비교할 수 있는 두 자료가 필요해.'))}
+function help2(){say2(4,'몽이의 수사 메모',q.done?'이름은 인쇄소에서 찍었어. 글을 누가 썼는지는 상자에서 찾아보자.':target2()+' '+(!q.print?'주문서 뒷면도 잊지 마!':!q.photo?'사진이 가장 또렷해질 때 강치 옆을 잘 봐!':!q.rocks?'봉우리 이름은 해솔 선생님이 잘 아셔.':'흠집 모양을 직접 비교할 수 있는 두 자료가 필요해.'))}
 
-function case2(){if(q.done)return end2();if(!keys2.every(k=>q[k]))return help2();sel2=[];pair2()}
+function case2(){if(q.done)return end2();if(!keys2.every(k=>q[k]))return help2();sel2=[];if(q.guess===undefined)return suspects();pair2()}
 
-function pair2(){pop2('수수께끼 06 · 작업 일지','같은 흠집을 찾아라','<p>사진 속 종이가 어느 인쇄판에서 나왔는지 흠집의 모양으로 대조하려면? 두 자료를 골라 봐.</p>'+facts2.map((x,i)=>'<p>'+btn((sel2.includes(i)?'✓ ':'')+x,'toggle2('+i+')',sel2.includes(i)?'on2':'')+'</p>').join('')+'<p id=err2 role=status></p>',btn('증거 연결','deduce2()'))}
+// 범인을 맞히는 문제가 아니라 지금까지의 단서로 추리를 세워 보는 자리. 틀려도 막지 않고 결말에서 돌아본다.
+const suspectList=[['고동철 선장','닻 도장의 주인이다. 누가 글을 썼는지 물었지만 대답을 듣지 못했다.'],['나소라 사진가','어제 인쇄소 창문 너머로 사진을 찍었다.'],['박물관 직원','어젯밤 마지막까지 박물관에 있었다. 소매가 젖어 있다.'],['아직 모르겠다','증거를 더 보고 정하겠다.']]
+function suspects(){
+ pop2('탐정의 추리','이름표를 가져간 사람은?','<p>지금까지 본 것만으로 추리해 보자. 나중에 생각이 바뀌어도 괜찮다.</p><div class="menuList">'+suspectList.map(([n,w],i)=>btn((q.guess===i?'✓ ':'')+n+'<small>'+w+'</small>','accuse('+i+')',q.guess===i?'sel':'')).join('')+'</div>')
+}
+function accuse(i){q.guess=i;save2();if(room2===3&&keys2.every(k=>q[k])&&!q.done){sel2=[];return pair2()}notes2()}
+function verdict(){return ['내가 의심한 선장님은 이름표와 관계가 없었다. 그런데 글에 대해서는 뭘 알고 계실까? 저녁에 꼭 다시 여쭤 보자.','내가 의심한 소라는 사진만 찍었다. 오히려 그 사진 덕분에 인쇄판을 찾았다.','내가 의심한 직원이 이름표를 옮긴 건 맞았다. 하지만 훔친 게 아니라 지켜 준 거였다!','섣불리 의심하지 않고 증거를 기다리길 잘했다.'][q.guess]||''}
+
+
+function pair2(){pop2('수수께끼 06 · 작업 일지','같은 흠집을 찾아라','<p>내 이름을 찍은 도구가 무엇인지 밝혀 보자. <b>같은 흠집</b>으로 이어지는 단서 두 개는?</p>'+facts2.map((x,i)=>'<p>'+btn((sel2.includes(i)?'✓ ':'')+x,'toggle2('+i+')',sel2.includes(i)?'on2':'')+'</p>').join('')+'<p id=err2 role=status></p>',btn('증거 연결','deduce2()'))}
 
 function toggle2(i){if(sel2.includes(i))sel2=sel2.filter(x=>x!==i);else{if(sel2.length===2)sel2.shift();sel2.push(i)}pair2()}
 
-function deduce2(){if(![1,2].every(i=>sel2.includes(i))){G('err2').textContent='주문서에는 흠집 모양이 없어. 초승달이 두 번 보여야 해.';return}pop2('최종 추리','열 번 찍힌 이름의 정체','<p>사진과 인쇄판의 초승달 흠집이 일치한다. 주문서에는 농도만 바꿔 열 번 찍으라고 쓰여 있다. 가장 근거가 강한 설명은?</p><p id=err2 role=status></p>',btn('몽이가 쪽지를 썼다','bad2()')+btn('서명 인쇄를 시험한 종이다','end2()')+btn('도윤이 이름표를 가져갔다','bad2()'))}
+function deduce2(){if(![1,2].every(i=>sel2.includes(i))){G('err2').textContent='흠집이 나오지 않는 단서가 섞였어. 두 단서에서 똑같은 모양을 찾아봐.';return}mirror2()}
+function mirror2(){pop2('수수께끼 07 · 거꾸로 새긴 판','이 판으로 찍으면?','<p>인쇄판은 도장과 같다. 이 판에 먹을 묻혀 종이에 찍으면 어떤 모양이 나올까?</p><div class="compare"><div class="inkPhoto plateArt">'+stampArt('face',true)+'<b>인쇄판</b></div>'+printChoice([['왼쪽을 보고 얼굴 앞에 자국이 있는 강치','face',true],['오른쪽을 보고 얼굴 앞에 자국이 있는 강치','face'],['오른쪽을 보고 꼬리 뒤에 자국이 있는 강치','tail']],'pickMirror')+'</div><p id=err2 role=status></p>')}
+function pickMirror(i){if(i===1)return conclude2();G('err2').textContent=i?'방향은 맞았어! 그런데 흠집은 강치의 어느 쪽에 있었지?':'판과 똑같은 방향이네. 도장을 찍으면 왼쪽과 오른쪽이 어떻게 될까?'}
+function conclude2(){pop2('최종 추리','열 번 찍힌 이름의 정체','<p>사진 속 도장과 똑같다! 내 이름은 이 판으로 찍은 거였다. 그럼 이름이 열 번 찍힌 종이는 왜 만들었을까?</p><div class="menuList">'+btn('몽이가 쪽지를 썼다','bad2()')+btn('이름이 잘 찍히는지 시험했다','end2()')+btn('도윤이 이름표를 가져갔다','bad2()')+'</div><p id=err2 role=status></p>')}
 
 function bad2(){G('err2').textContent='종이를 만든 과정은 알 수 있지만 쪽지를 쓴 사람도 알 수 있을까?'}
 
 function end2(){q.done=true;draw2();save2();tone(true);film(5)}
 
-function ep2(){pop2('제2장 해결　·　열 번째 서명','세 번째 그림자','<span class="stamp">수사 완료</span><p>열 번 찍힌 이름은 기념 카드의 시험 인쇄였다. 원본 이름표는 누수 때문에 보존 상자로 옮겨졌다.</p><blockquote>우산과 무릉, 두 섬 옆의 세 번째 그림자. 그날 밤 내 이름을 부른 건 누구였을까?</blockquote><p>쪽지를 쓴 사람은 아직 밝혀지지 않았다.</p>',btn('장면 다시보기','album(ep2)')+btn('제목 화면','start()'))}
+function ep2(){pop2('제2장 해결　·　내 이름의 비밀','상자에서 들린 목소리','<p>이름표를 훔친 사람은 없었다. 박물관 직원이 젖지 않게 상자에 옮겨 뒀다.</p><p>내 이름은 기념 카드에 찍힌 작가 이름이었다. 그럼 카드의 글은 누가 쓴 걸까?</p>'+(verdict()?'<p>'+verdict()+'</p>':'')+'<blockquote>“도윤아!” 몽이의 친구가 상자 뚜껑에서 우리를 부르고 있다.</blockquote>',nextDoor()+btn('장면 다시보기','album(ep2)')+btn('제목 화면','start()'))}
 
 
 
 
-function fog(){show('두루마리 안쪽　·　도동항','안개를 걷어 내자','<p>그림 위를 손가락이나 마우스로 문질러 우체통을 찾아 봐.</p><canvas id=foggy width=800 height=450 style="display:block;width:100%;touch-action:none;background:url(assets/harbor.webp) center/cover" aria-label="오른쪽 돌계단 앞의 붉은 우체통"></canvas><p id=msg role=status>몽이　“돌계단 쪽에 붉은 게 보여!”</p>',btn('안개 걷기 건너뛰기','arrival()'),false);let c=G('foggy'),g=c.getContext('2d'),ok=false;g.fillStyle='rgba(234,226,207,.94)';g.fillRect(0,0,800,450);g.globalCompositeOperation='destination-out';function rub(e){if(!c.hasPointerCapture(e.pointerId))return;let r=c.getBoundingClientRect(),x=800*(e.clientX-r.left)/r.width,y=450*(e.clientY-r.top)/r.height,b=g.createRadialGradient(x,y,25,x,y,93);b.addColorStop(0,'black');b.addColorStop(1,'transparent');g.fillStyle=b;g.fillRect(x-93,y-93,186,186);if(!ok&&Math.hypot(x-700,y-260)<85){ok=true;G('msg').innerHTML='<span class=stamp>발견</span>　붉은 우체통에 편지가 있어!';d.querySelector('nav button').textContent='항구에 내리기';tone(true)}}c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);rub(e)};c.onpointermove=rub}
+function fog(){show('제1장　·　도동항','안개를 걷어 내자','<p>그림 위를 손가락이나 마우스로 문질러 우체통을 찾아 봐.</p><canvas id=foggy width=800 height=450 style="display:block;width:100%;touch-action:none;background:url(assets/harbor.webp) center/cover" aria-label="오른쪽 돌계단 앞의 붉은 우체통"></canvas><p id=msg role=status>몽이　“돌계단 쪽에 붉은 게 보여!”</p>',btn('안개 걷기 건너뛰기','arrival()'),false);let c=G('foggy'),g=c.getContext('2d'),ok=false;g.fillStyle='rgba(234,226,207,.94)';g.fillRect(0,0,800,450);g.globalCompositeOperation='destination-out';function rub(e){if(portraitScreen?.matches||!c.hasPointerCapture(e.pointerId))return;let r=c.getBoundingClientRect(),x=800*(e.clientX-r.left)/r.width,y=450*(e.clientY-r.top)/r.height,b=g.createRadialGradient(x,y,25,x,y,93);b.addColorStop(0,'black');b.addColorStop(1,'transparent');g.fillStyle=b;g.fillRect(x-93,y-93,186,186);if(!ok&&Math.hypot(x-700,y-260)<85){ok=true;G('msg').innerHTML='<span class=stamp>발견</span>　붉은 우체통에 편지가 있어!';d.querySelector('nav button').textContent='항구에 내리기';tone(true)}}c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);rub(e)};c.onpointermove=rub}
 G('photo').addEventListener('error',fallbackHarbor)
 
 function fallbackHarbor(){
@@ -616,14 +1060,14 @@ if(G('photo').complete&&!G('photo').naturalWidth)fallbackHarbor()
 const descriptions=[
  '책상에서 강치에게 목도리를 그려 주는 도윤','빗소리 속에서 전화를 받는 도윤','빈 이름표 앞에서 쪽지를 든 해솔','그림 속 목도리에서 솟은 물방울',
  '종이를 뚫고 물 위로 올라온 아기 강치','나침반에서 빠져나온 필름','바다를 바라보는 도윤과 몽이','서랍 속에서 나온 강치 그림과 도장',
- '골목에서 종이를 쫓아가는 두 친구','인쇄기에서 나오는 강치 도장과 초승달 자국','몽이의 목도리를 매 주는 도윤','두 섬과 세 번째 그림자가 있는 보존 상자'
+ '골목에서 종이를 쫓아가는 두 친구','인쇄기에서 나오는 강치 도장과 초승달 자국','몽이의 목도리를 매 주는 도윤','두 섬 옆에 검은 얼룩이 있는 보존 상자'
 ]
 // 처음 장면을 열 때만 무대와 대화창을 만든다. 같은 그림에서는 대화만 교체한다.
 const sheets=['night','tide','secret']
-const wideArt={12:['climb','도동항에서 전망대까지 돌계단을 오르는 도윤과 몽이'],13:['lookout','전망대의 망원경 앞에서 기다리는 나소라 사진가']}
-const artURL=id=>'assets/'+(wideArt[id]?.[0]||sheets[Math.floor(id/4)])+'.webp'
-const artBounds=id=>id>=12?'width:100%;height:100%;left:0;top:0':'width:202%;height:202%;left:-'+(1+100*(id%2))+'%;top:-'+(1+100*(Math.floor(id/2)%2))+'%'
-const altFor=id=>wideArt[id]?.[1]||descriptions[id]
+const wideArt={12:['climb','도동항에서 전망대까지 돌계단을 오르는 도윤과 몽이'],13:['lookout','전망대의 망원경 앞에서 기다리는 나소라 사진가'],26:['archive','인쇄기와 작업 일지가 놓인 자료실, 서가 앞에 선 박물관 직원']} // 26: 도장 강치는 목도리가 없으므로 인쇄기 컷 대신 자료실 원화를 쓴다.
+const artURL=id=>id>=14&&!wideArt[id]?'assets/'+newSheets[Math.floor((id-14)/4)]+'.webp':'assets/'+(wideArt[id]?.[0]||sheets[Math.floor(id/4)])+'.webp'
+const artBounds=id=>id>=14&&!wideArt[id]?artBounds((id-14)%4):id>=12?'width:100%;height:100%;left:0;top:0':'width:202%;height:202%;left:-'+(1+100*(id%2))+'%;top:-'+(1+100*(Math.floor(id/2)%2))+'%'
+const altFor=id=>id>=14&&!wideArt[id]?lateAlt[id-14]:wideArt[id]?.[1]||descriptions[id]
 function picture(id){
  return '<img draggable="false" alt="'+altFor(id)+'" src="'+artURL(id)+'" style="'+artBounds(id)+'" onerror="this.hidden=true">'
 }
@@ -637,142 +1081,200 @@ function warm(src){
  }
  return warmImages.get(src)
 }
-function filmChapter(id){return id<4||id===7?1:2}
+function filmChapter(id){return id>=8?lateCh(id):id<4||id===7?1:2}
 
 const films=[
  {name:'비가 오던 밤',title:'프롤로그  ·  전시 사흘 전',available:()=>true,frames:[
- [1,'윤해솔  ·  독도 박물관','“도윤아, 너 아직 전시실에 있니?”','대답하기'],
- [1,'한도윤','“저 지금 집인데요. 울릉도는 이번 주말에 처음 가요.”\n전화기 너머에서 문 잠그는 소리가 났다.','귀를 기울인다'],
- [2,'윤해솔','“이상하다. 전시 지도에서 독도 이름표가 사라졌거든. 그 자리에 쪽지가 한 장 있어.”','뭐라고 쓰여 있어요?'],
- [2,'윤해솔','“‘내가 이름표를 가져갔다. 한도윤.’\n……도윤아, 네가 보낸 참가 신청서랑 서명이 똑같아.”','책상을 돌아본다'],
- [0,'한도윤','전시회에 보낸 건 이 그림을 찍은 사진 한 장과 신청서뿐이었다. 그림 속 강치 이름은 몽이.','그림을 살핀다'],
- [0,'한도윤','혼자 바닷가에 앉아 있는 게 추워 보여서, 어젯밤에 목도리를 그려 줬다. 분명 물감은 다 말랐는데.','가까이 들여다본다'],
- [3,'어디선가 들리는 목소리','“도윤아. 나 여기 있어.”\n목도리 끝에서 물 한 방울이 종이를 거슬러 올라왔다.','물방울에 손을 댄다',[47,52]],
- [4,'몽이','“아, 차가워! 내 코 말고, 이쪽! 지느러미를 잡아!”','지느러미를 잡는다'],
- [4,'한도윤','“몽이야? 널 꺼내 주면 돼?”\n“반대야. 네가 이쪽으로 와야 해!”','그림 속으로']
+ [1, "윤해솔 · 독도 박물관", "“도윤아, 해솔 선생님이야. 네 강치 그림으로 만든 기념 카드, 벌써 받으러 왔니?”", "대답하기"],
+ [1, "한도윤", "“저는 집에 있는데요? 울릉도엔 이번 주말에 처음 가요. 무슨 일 있어요?”", "선생님 말씀을 듣는다"],
+ [2, "윤해솔", "“전시 지도에서 독도 이름표가 사라졌어. 그 자리에 네 이름이 적힌 쪽지만 붙어 있어.”", "쪽지 사진을 본다"],
+ [2, "박물관에서 온 사진", "‘내가 이름표를 가져갔다.　― ■■ 한도윤’\n분명 내 글씨인데, 난 저런 말을 쓴 적이 없다. 이름 앞의 두 글자는 빗물에 번져 읽을 수 없다.", "사진을 확대한다"],
+ [2, "윤해솔", "“걱정 마. 네가 그랬다고 생각하지 않아. 그래서 바로 전화한 거야. 쪽지 귀퉁이에 있는 그림이 보이니?”", "왼쪽 귀퉁이를 본다"],
+ [0, "한도윤", "강치다! 옛날 독도에 살던 바다 동물. 내가 그린 몽이와 꼭 닮았다. 그런데 어딘가 한 군데가 다르다. 어디지?", "내 그림과 비교한다"],
+ [0, "한도윤", "나는 카드에 쓸 그림 사진을 박물관에 보냈다. 그다음 날, 몽이가 추울까 봐 목도리를 그려 줬다. 지금 그 목도리 끝에 물방울이 맺혔다.", "귀를 기울인다"],
+ [3, "작은 목소리", "“도윤아, 도와줘! 비에 젖어서 내 얼굴이 자꾸 지워져.”", "물방울에 손을 댄다", [47, 52]],
+ [4, "몽이", "“앗, 차가워! 도윤아, 나야. 네가 목도리를 그려 준 몽이!”", "방금 네가 불렀어?"],
+ [4, "몽이", "“아니야. 박물관에서 나랑 똑같이 생긴 강치가 울고 있어. 저 쪽지에도 우리 얼굴이 찍혀 있잖아!”", "어떻게 알았어?"],
+ [3, "몽이", "“같은 그림에서 태어난 우린 물방울로 이어져 있어. 내 목도리까지 그 친구의 목소리가 들려왔어.”", "도와줄 방법을 묻는다"],
+ [4, "몽이", "“도윤아, 내 친구 좀 구해 줘. 넌 날 따뜻하게 해 주려고 목도리를 세 번이나 고쳐 그려 줬잖아.”", "같이 찾자"],
+ [4, "한도윤", "“좋아! 네 친구를 같이 찾자. 대신 너도 쪽지에 왜 내 이름이 적혔는지 알아내는 걸 도와줘.”", "몽이의 지느러미를 잡는다"],
+ [4, "몽이", "“약속할게! 내 손을 꼭 잡아. 물방울을 타고 울릉도까지 갈 수 있어!”", "그림 속으로"]
  ]},
  {name:'필름에 남은 섬',title:'제1장  ·  도동항',available:()=>s.open,frames:[
- [5,'한도윤','딸깍. 87.4에 눈금을 맞추자 나침반 뒷판이 열렸다. 작은 필름이 손가락 사이로 미끄러졌다.','빛에 비춰 본다'],
- [5,'고동철 선장','“뭐가 찍혔는지 잘 안 보이지? 저 언덕에서 소라 씨가 찍은 거야. 망원경 옆에 필름을 크게 볼 수 있는 판독기가 있단다.”','필름을 돌려 본다'],
- [5,'한도윤','수평선 위에 점이 두 개 보였다. 편지에는 여기서 절대 볼 수 없다고 했는데…… 저 점이 정말 독도라면?','필름을 감싼 종이를 본다']
+ [5, "한도윤", "87.4에 맞추자 나침반이 딸깍 열렸다. 안에는 사진을 찍은 얇은 필름 한 장이 있었다.", "빛에 비춘다"],
+ [5, "고동철 선장", "“저 언덕 위 전망대에서 나소라 사진가가 찍었단다. 거기 가면 사진을 크게 볼 수 있어.”", "수평선을 살핀다"],
+ [5, "몽이", "“편지엔 독도가 절대 안 보인댔지? 그런데 저 두 점은 뭘까? 사진을 찍은 사람한테 직접 물어보자!”", "사진을 싼 종이를 본다"]
  ]},
- {name:'네가 믿어 준다면',title:'제1장  ·  전망대',available:()=>s.end,frames:[
- [6,'한도윤','“편지에 틀린 말이 있다는 건 알아냈어. 근데…… 내가 쓰지 않았다는 건 어떻게 증명하지?”','몽이를 돌아본다'],
- [6,'몽이','“네가 어젯밤에 내 목도리를 그릴 때, 매듭을 세 번이나 고쳤잖아. 나 다 봤어.”','넌 알고 있었어?'],
- [6,'몽이','“응. 근데 박물관 사람들이 그림 속 강치 말을 믿어 줄까? 우리, 그 사람들한테도 보여 줄 수 있는 걸 찾자.”','필름을 뒤집는다']
+ {name:'편지 뒤의 도장',title:'제1장  ·  전망대',available:()=>s.end,frames:[
+ [6, "한도윤", "“맑은 날에는 울릉도에서 독도가 보이네! 누가 내 이름으로 왜 틀린 말을 썼지?”", "편지를 뒤집는다"],
+ [6, "몽이", "“잠깐, 뒷면에 도장이 있어. ‘독도 박물관 기념 카드’래! 이건 편지가 아니라 카드였어!”", "해솔 선생님께 전화한다"],
+ [6, "윤해솔 · 전화", "“뭐? 그럼 쪽지도 기념 카드였구나! 완성된 카드는 나도 아직 못 봤거든. 인쇄소에서 연습으로 찍은 종이가 서랍에 있어. 와서 같이 볼래?”", "박물관 위치를 확인한다"]
  ]},
- {name:'열 번째 이름',title:'제1장  ·  박물관',available:()=>s.extra||q.intro,frames:[
- [7,'한도윤','서랍 안쪽에 종이가 한 장 끼어 있었다. 같은 강치 그림이 아래로 갈수록 짙어졌다.','종이를 뒤집는다'],
- [7,'한도윤','뒷면엔 내 이름이 열 번. 마지막 서명은 나도 구별할 수 없었다. 누가 내 글씨를 이렇게 많이 연습했을까?','귀퉁이를 살핀다'],
- [7,'몽이','“잠깐, 이 빨간 강치 도장! 항구 위 인쇄소 문에도 이게 있어. 내가 매일 그 앞을 지나가거든.”','수첩에 끼운다']
+ {name:'열 번째 이름',title:'제1장  ·  박물관',available:()=>s.extra||(q.intro&&!q.loan),frames:[
+ [7, "한도윤", "해솔 선생님이 서랍에서 긴 종이를 꺼냈다. 앞에는 강치 도장이 줄지어 찍혀 있었다.", "종이를 뒤집는다"],
+ [7, "한도윤", "“뒷면에는 제 이름이 열 번이나 있어요. 누가 제 글씨를 따라 쓴 걸까요?”", "종이 끝을 살핀다"],
+ [7, "몽이", "“여기 ‘도동 인쇄소’라고 쓰여 있어. 이 종이를 만든 곳에 가 보면 알 수 있겠어!”", "종이를 챙긴다"]
  ]},
  {name:'바람이 데려간 종이',title:'제2장  ·  마을 골목',available:()=>q.intro,frames:[
- [7,'한도윤','강치 도장과 내 이름 열 개가 찍힌 종이를 품에 넣고 인쇄소를 찾아 언덕을 올랐다.','계단을 오른다'],
- [8,'몽이','“도윤아, 네 주머니!”\n돌담을 타고 불어온 바람이 서랍에서 가져온 종이를 낚아챘다.','종이를 쫓아간다'],
- [8,'한도윤','간신히 밟아 멈춘 종이를 집어 들었다. 바로 앞 나무 문틈에 또 다른 종이가 팔랑거렸다.','인쇄소 문 앞으로']
+ [7, "한도윤", "강치 그림 뒤에 내 이름이 열 번이나 찍힌 종이. 이 종이를 만든 도동 인쇄소를 찾아 마을 골목에 들어섰다.", "간판을 찾는다"],
+ [8, "몽이", "“도윤아, 종이 날아간다!”\n바람이 내 손에서 종이를 낚아챘다. 몽이가 짧은 지느러미로 종이를 꾹 눌렀다.", "종이를 줍는다"],
+ [8, "한도윤", "“고마워, 몽이야. 어? 여기가 인쇄소잖아!” 문틈에 ‘독도 박물관’이라고 적힌 주문서가 끼어 있었다.", "주문서를 살피러 간다"]
  ]},
  {name:'같은 자리에 난 흠집',title:'제2장  ·  자료실',available:()=>q.done,frames:[
- [9,'한도윤','인쇄판 위에 종이를 올리고 손잡이를 돌렸다. 강치 옆, 사진과 똑같은 자리에 초승달이 찍혔다.','작업 일지를 펼친다'],
- [9,'윤해솔','“여기 있다. 전시 기념 카드용으로 네 참가 신청서의 서명을 옮겨 새겼대. 잉크를 얼마나 묻힐지 열 번 시험했고.”','몽이에게 보여 준다'],
- [10,'한도윤','“그럼 누가 내 글씨를 연습한 게 아니었네! 그런데 쪽지는 누가 쓴 거지?”','목도리를 매 준다'],
- [10,'몽이','“그건 아직 모르지. 참, 이번엔 매듭을 한 번에 묶었네.”\n몽이가 내 손등에 코를 비볐다.','일지의 마지막 줄을 읽는다'],
- [9,'작업 일지  ·  전시 사흘 전','천장에서 물이 샜다. 젖기 전에 지도에서 독도 이름표를 떼어 보존 상자에 옮겼다.','보존 상자를 연다']
+ [26, "한도윤", "사진과 인쇄판의 초승달이 딱 들어맞았다. 내 글씨가 맞지만, 내가 쓴 건 아니었다. 이 판으로 찍은 거다!", "작업 일지를 펼친다"],
+ [26, "윤해솔", "“기념 카드에는 그림을 그린 사람의 이름이 필요해. 그래서 네가 신청서에 쓴 이름을 이 판에 새겼대.”", "다음 줄을 읽는다"],
+ [26, "인쇄소 작업 일지", "‘연습용 종이 한 장에 강치와 작가 이름을 열 번씩 찍었다. 그다음 전시용 카드 두 장을 만들었다.’", "몽이와 눈을 맞춘다"],
+ [10, "몽이", "“그러니까 카드에 네 이름이 있어도 네가 글을 썼다는 뜻은 아니네! 그런데 이름표는 어디 있을까?”", "해솔 선생님께 묻는다"],
+ [26, "박물관 직원", "“저, 선생님. 밤새 빗물을 막느라 이제야 말씀드리네요. 어젯밤 일은 이 일지에 적어 뒀습니다.”", "직원의 기록을 읽는다"],
+ [26, "박물관 직원의 기록", "‘천장에서 비가 샜다. 독도 이름표가 젖기 전에 떼어 얇은 종이로 감쌌다. 자료실 보존 상자에 넣었다.’", "상자 뚜껑을 연다"]
  ]},
- {name:'세 번째 그림자',title:'제2장  ·  남겨진 목소리',available:()=>q.done,frames:[
- [11,'윤해솔','“우산과 무릉. 『세종실록지리지』에 나오는 이름이야. 교재에서는 독도와 울릉도라고 풀이하지.”','뚜껑 안쪽을 본다'],
- [11,'한도윤','“섬은 둘인데, 왜 그림자는 셋이지?”\n세 번째 그림자 아래로 익숙한 물방울이 맺혔다.','물방울을 살핀다',[72,61]],
- [11,'어디선가 들리는 목소리','“도윤아. 나 여기 있어.”','몽이야, 또 너야?'],
- [10,'몽이','“또라니? 어젯밤에도 난 네가 먼저 부른 줄 알았는데.”','상자를 돌아본다'],
- [11,'한도윤','고개를 돌린 사이, 세 번째 그림자에서 떨어진 물 한 방울이 내 손바닥 위에 있었다.','제2장 마치기']
+ {name:'상자에서 들린 목소리',title:'제2장  ·  남겨진 목소리',available:()=>q.done,frames:[
+ [11, "윤해솔", "“여기 있다! 아무도 이름표를 훔치지 않았어. 직원이 빗물을 피해 옮긴 거였어. 잘 말려서 전시실로 가져갈게.”", "몽이를 부른다"],
+ [11, "한도윤", "“우리도 친구를 찾아야지. 몽이야, 상자 뚜껑에 그려진 두 섬 옆에 검은 얼룩 보여?”", "얼룩을 살핀다", [66, 40]],
+ [11, "작은 목소리", "“도윤아…… 나 여기 있어.”", "소리가 난 곳을 찾는다"],
+ [10, "몽이", "“저 목소리야! 어젯밤 내 목도리로 도와 달라고 한 친구!”", "뚜껑을 다시 본다"],
+ [11, "한도윤", "검은 얼룩에서 물 한 방울이 뚝 떨어졌다. 내 손바닥에 작은 지느러미 자국이 남았다.", "제2장 마치기"]
  ]}
 ]
 films.push({name:'돌계단 너머',title:'제1장  ·  전망대 가는 길',available:()=>s.climbed||s.end,frames:[
  [12,'한도윤','계단을 오를수록 배 소리가 멀어졌다. 몽이는 벌써 세 번이나 뒤를 돌아봤다. “왜 그래? 누가 따라와?”','몽이에게 손을 내민다'],
  [12,'몽이','“아니, 내 지느러미가 얼마나 짧은지 좀 보라고!”\n몽이가 내 팔에 매달렸다. “어, 저기 카메라 멘 분이다!”','마지막 계단을 오른다'],
- [13,'나소라  ·  자연 사진가','“그 필름, 선장님이 맡아 주신 거구나! 마침 오늘은 바다에 안개가 꼈네. 내가 맑은 날 찍어 둔 걸 같이 볼까?”','판독기 앞으로']
+ [13,'나소라  ·  자연 사진가','“그 필름, 선장님이 맡아 주신 거구나! 마침 오늘은 바다에 안개가 꼈네. 내가 맑은 날 찍어 둔 걸 같이 볼까?”','확대기 앞으로']
 ]})
+// Four independent illustrations per sheet. The two existing wide images keep their IDs.
+const newSheets=['lantern','shore','return']
+const lateAlt=['등잔을 비춘 보존 상자','상자 속 사진 서랍과 필름','해 질 무렵 전망대의 소라와 두 친구','인쇄소 창에 걸린 두 장의 종이','부두에서 문제를 펼친 선장','닻 도장이 찍힌 젖은 종이','박물관의 유리 빛판','기록을 바탕으로 상상한 강치 무리','빛판 위의 작은 강치와 몽이','불이 켜진 전시실','몽이와 도윤의 마지막 인사','새벽 창가의 그림과 모래 묻은 운동화']
+const lateNames=['빛이 지나간 자리','바람에 날린 두 장','가장 흐린 강치','이름을 돌려주는 밤']
+const lateCh=id=>Math.min(6,3+Math.floor((id-8)/2))
+function addFilm(name,place,frames){
+ const id=films.length
+ films.push({name,title:'제'+lateCh(id)+'장  ·  '+place,frames,available:()=>more.seen.includes(id)})
+}
+addFilm('목소리를 따라','자료실',[
+ [11, "한도윤", "“몽이야, 저기 봐! 친구가 부를 때마다 뚜껑에 묻은 검은 얼룩이 떨려.”", "손바닥을 편다"],
+ [10, "몽이", "“네 손바닥에 찍힌 건 강치 발자국이야. 내 지느러미랑 꼭 맞지?”", "발자국을 비교한다"],
+ [14, "윤해솔", "“뚜껑에 얇은 종이가 한 장 붙어 있어. 젖어서 그림이 번졌구나. 그냥 떼면 찢어지겠어.”", "램프를 켠다"],
+ [14, "몽이", "“불빛을 옆에서 비추면 종이 끝에 그림자가 생겨. 살짝 들린 곳을 찾아 줘!”", "램프를 받아 든다"],
+ [14, "한도윤", "“내가 종이를 살살 들어 볼게. 몽이야, 네 친구 얼굴이 보이면 바로 알려 줘.”", "램프를 움직인다"]
+])
+addFilm('17호 카드 사진','자료실',[
+ [15, "한도윤", "이름표를 맞췄더니 사진 서랍이 열렸다. 직원이 젖지 않게 옮겨 둔 필름이다. 싸개에 ‘17호 카드가 마르던 날’이라고 적혀 있다.", "사진을 비춰 본다"],
+ [15, "몽이", "“이거, 우리가 초승달 흠집만 크게 봤던 사진이야! 사진 전체를 보면 내 친구가 어떻게 젖었는지 알 수 있겠다.”", "소라에게 전화한다"],
+ [16, "나소라 · 전화", "“맞아. 비가 오기 직전에 찍은 거야. 전망대에 필름을 가져오렴. 사진 양쪽에 걸린 종이도 보여 줄게.”", "필름을 챙긴다"]
+])
+addFilm('유리창의 반대편','전망대',[
+ [16, "나소라", "“이건 인쇄소에서 찍은 사진이야. 비가 오기 전이야. 카드 두 장의 윗부분을 집게로 집어서 말리고 있었어.”", "필름을 건넨다"],
+ [17, "한도윤", "“박물관 쪽지랑 항구 편지가 원래 이 두 장이었나 봐요! 한 장은 맨 위에 글씨가, 다른 한 장에는 빨간 도장이 보여요.”", "글씨를 읽어 본다"],
+ [17, "나소라", "“글씨랑 숫자가 거꾸로네. 필름을 뒷면으로 넣었나 봐. 좌우를 뒤집어 볼래?”", "확대기를 켠다"]
+])
+addFilm('빠진 첫 줄','도동항',[
+ [18, "고동철 선장", "“왔구나! 낮에는 배 시간에 쫓겨 얘기를 다 못 했지. 자, 이제 천천히 이야기하자. 무슨 사진이니?”", "두 카드를 보여 준다"],
+ [19, "한도윤", "“카드에 선장님 닻 도장이 찍혀 있어요. ‘내가 이름표를 가져갔다’는 글, 선장님이 쓰신 거죠?”", "대답을 기다린다"],
+ [18, "고동철 선장", "“그래, 내가 썼지. 하지만 네가 가져갔다고 쓴 적은 없단다. 왜 네가 한 말처럼 보일까? 원래 카드와 뭔가 달라졌을 텐데.”", "쪽지를 꺼낸다"],
+ [19, "한도윤", "박물관 쪽지를 다시 봤다. 윗부분은 찢어졌고, 가운데는 접혀 있고, 이름 앞 글자는 번졌다. 사라진 부분을 되살리면 진짜 내용을 알 수 있다!", "접힌 쪽지를 살펴본다"]
+])
+addFilm('오늘 비어 있는 바위','박물관',[
+ [20, "윤해솔", "“첫 칸의 강치가 상자 속 종이에 묻은 것 같다고? 두 종이를 겹쳐서 아래에서 빛을 비춰 보자.”", "종이를 건넨다"],
+ [21, "한도윤", "선생님이 빛판을 준비하는 동안 강치 전시를 봤다. 옛 그림에는 강치가 가득한데, 오늘 찍은 사진에는 바위만 보였다.", "몽이를 돌아본다"],
+ [21, "몽이", "“저 바위에서도, 우리 종이에서도 강치가 안 보여. 안 보이면 처음부터 없었던 걸까?”", "강치의 옛 기록을 읽는다"]
+])
+addFilm('처음부터 여기 있었어','박물관 빛판',[
+ [22, "한도윤", "“두 종이가 딱 맞네! 처음 찍은 강치의 먹물이 마르기 전에 위에 덮어 둔 얇은 종이에 묻었어.”", "종이에 귀를 댄다"],
+ [22, "작은 강치", "“난 맨 처음 찍힌 강치야. 직원이 내 종이로 이름표를 감쌌어. 젖은 종이가 상자에 붙어 버렸지.”", "조금 더 가까이 간다"],
+ [22, "작은 강치", "“내 얼굴이 점점 번지니까 무서웠어. 그래서 어젯밤 물방울을 타고 너희한테 도와 달라고 한 거야.”", "이제 괜찮아"],
+ [0, "한도윤", "“쪽지를 처음 봤을 때 다르다고 느낀 게 이거였어! 너만 목도리가 없구나. 도장을 만들 사진을 보낸 다음 날, 몽이 목도리를 그렸거든.”", "내 손수건을 꺼낸다"],
+ [22, "한도윤", "종이의 젖은 가장자리에 손수건을 꾹 눌렀다. 선생님이 마른 종이를 받쳐 주자 더는 먹물이 번지지 않았다.", "몽이에게 보여 준다"],
+ [22, "몽이", "“이제 네 얼굴이 보여. 나한테 온 물방울이 네가 보낸 거라서 참 다행이야.” 몽이가 목도리 한쪽을 내밀었다.", "목도리를 나눠 준다"],
+ [20, "한도윤", "“이제 아무도 이 친구를 못 보고 지나치지 않았으면 좋겠어요. 이 친구 그림도 전시해 주실래요?”", "선생님을 바라본다"],
+ [20, "윤해솔", "“좋아. 이름표도 다 말랐어. 전시실로 가서 지도에 돌려놓고 그 옆에 작은 액자를 걸자.”", "전시실 열쇠를 받는다"]
+])
+addFilm('한 자리 더','전시실',[
+ [23, "박물관 직원", "“내가 이름표를 상자에 넣으면서 지도에 메모를 남겼어야 했는데. 도윤아, 놀라게 해서 미안해.”", "이름표를 받는다"],
+ [23, "윤해솔", "“다 말려 놓은 설명 카드가 섞였구나. 우리가 살펴본 것들이야. 전시대에 하나씩 올려 줄래?”", "카드를 받는다"],
+ [23, "몽이", "“설명 카드를 놓고 독도 이름표를 걸자. 그러고 나면 저기, 작은 액자 하나가 우리 거야!”", "전시를 준비한다"]
+])
+for(const ending of [0,1])addFilm(ending?'같은 목도리':'첫 번째 강치','에필로그',[
+ [23,'윤해솔','“도윤아, 이제 전시를 보러 오는 친구들도 우리 땅 독도를 지키려고 애쓴 사람들을 알게 되겠구나.”','작은 액자를 바라본다'],
+ [22,'한도윤',ending?'두 그림을 나란히 놓았다. 목도리를 조금 길게 그리자 두 강치가 함께 목도리를 두르게 됐다.':'흐린 먹선 뒤에 새 종이를 한 장 받쳤다. 한 번도 덧그리지 않았는데, 처음으로 두 눈이 선명해졌다.','액자를 건다'],
+ [24,'한도윤','“네 친구를 찾았으니 이제 집에 가자. 처음처럼 목도리 끝에 물방울을 올리면 되지?”','몽이를 안아 준다'],
+ [24,'몽이','“응. 집에 가면 내 그림은 창가에 놔 줘. 그래야 바다가 보이거든.”','매듭에 물방울을 얹는다'],
+ [25,'한도윤','목도리에 물방울이 닿자 파도 소리가 뚝 멎었다. 눈을 떠 보니 내 방이었다. 운동화에서 모래가 쏟아졌다.','창가에 그림을 놓는다'],
+ [25,'윤해솔  ·  문자 메시지',ending?'“전시 첫날이야. 아이들이 네 그림 앞에 모였어. 저 목도리, 어디서 파느냐고 묻더라.”':'“전시 첫날이야. 한 아이가 그림을 한참 보더니 엄마 손을 잡아끌더라. 여기 한 마리 더 있다고.”','전시 카드에 제목을 쓴다'],
+ [25,'한도윤','검은 먹이 물에 번져 바다처럼 보였다. ‘먹 묵, 바다 해.’ 나는 그림에 묵해라는 이름을 붙였다.','창문을 들여다본다'],
+ [25,'창가','유리창에 비친 나를 향해 손을 흔들었다.\n손바닥 옆에, 젖은 지느러미 자국이 하나 더 찍혔다.','전시 카드 간직하기']
+])
+
 let movie=null,albumReturn=null
-function film(id,step=0,replay=false){
- movie={id,step,replay}
+function film(id,step=0,replay=false,toCard=false){
+ if(id>=8&&!replay&&!more.seen.includes(id)){more.seen.push(id);saveLate()}
+ movie={id,step,replay,toCard}
  renderFilm()
 }
 function renderFilm(){
- const state=movie,{id,step,replay}=state, part=films[id], [art,who,words,next,glint]=part.frames[step]
+ const {id,step,replay}=movie, part=films[id], [art,who,words,next,glint]=part.frames[step]
  if(!replay)remember({chapter:filmChapter(id),film:id,step})
  const initial=!d.classList.contains('story')
  if(initial){
-  d.classList.remove('titleArt','album','storage','atlas','reader')
+  d.classList.remove('titleArt','album','storage','atlas','reader','bench')
   d.classList.add('story')
-  d.innerHTML=`<div class="movie"><div class="plate" onclick="moveFilm(1)"><div id="artLayer"></div><i id="ripple" class="glint" hidden></i><div class="filmHead" onclick="event.stopPropagation()"><h2 id="heading"></h2><button id="filmSkip" onclick="leaveFilm()"></button></div></div>
-  <div class="line"><div class="scriptRack"><div id="utterance" aria-live="polite" aria-atomic="true"><div class="speaker" id="speaker"></div><p id="words"></p></div><div id="measure" aria-hidden="true"></div></div>
+  d.innerHTML=`<div class="movie"><div class="plate" onclick="moveFilm(1)"><div id="artLayer"></div><i id="ripple" class="glint" hidden></i><div class="filmHead" onclick="event.stopPropagation()"><h2 id="heading"></h2><button class="sound cinemaSound" onclick="toggleSound()" aria-label="소리 끄기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button><button id="filmSkip" onclick="leaveFilm()"></button></div></div>
+  <div class="line"><div id="utterance" aria-live="polite" aria-atomic="true"><div class="speaker" id="speaker"></div><p id="words"></p></div>
   <nav><span class="count" id="stepCount"></span><button id="filmPrev" onclick="moveFilm(-1)">이전</button><button id="filmNext" class="forward" onclick="moveFilm(1)"></button></nav></div></div>`
+  syncSound()
   if(!d.open)d.showModal()
   d.scrollTop=0
  }
- const layer=G('artLayer'),caption=G('utterance'),moving=typeof matchMedia==='function'&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+ const layer=G('artLayer')
  const changed=layer.dataset.art!==String(art)
  if(layer.dataset.part!==String(id)){
    layer.dataset.part=id
-   G('measure').innerHTML=part.frames.map(f=>'<p>'+f[2].replaceAll('\n','<br>')+'</p>').join('')
+
    G('heading').textContent=part.title
-   G('filmSkip').textContent=replay?'목록으로':'건너뛰기'
+   G('filmSkip').textContent=movie.toCard?'카드로':replay?'목록으로':'건너뛰기'
  }
- const redraw=()=>{
-   if(movie!==state||state.step!==step||!d.classList.contains('story'))return
-   if(changed){
-     const old=layer.lastElementChild
-     const img=new Image()
-     img.alt=altFor(art);img.draggable=false;img.style.cssText=artBounds(art)
-     img.src=artURL(art)
-     layer.dataset.art=String(art)
-     const reveal=()=>{
-       if(layer.dataset.art!==String(art)||!d.classList.contains('story')||!layer.isConnected)return
-       layer.replaceChildren(...(old?[old]:[]),img)
-       if(old&&moving&&img.animate){
-        const cross=img.animate([{opacity:0},{opacity:1}],{duration:270,easing:'ease-out'})
-        cross.onfinish=()=>{if(layer.lastElementChild===img)old.remove()}
-       }else if(old)old.remove()
-     }
-     if(img.decode)img.decode().then(reveal,()=>{
-       if(img.naturalWidth)return reveal()
-       if(layer.dataset.art===String(art)&&layer.isConnected)layer.replaceChildren(img)
-     })
-     else reveal()
+ if(changed){
+   const img=new Image()
+   img.alt=altFor(art);img.draggable=false;img.style.cssText=artBounds(art)
+   img.src=artURL(art)
+   layer.dataset.art=String(art)
+   const reveal=()=>{
+     if(layer.dataset.art!==String(art)||!d.classList.contains('story')||!layer.isConnected)return
+     layer.replaceChildren(img)
    }
-   G('ripple').hidden=!glint
-   if(glint)G('ripple').style.cssText='--x:'+glint[0]+'%;--y:'+glint[1]+'%'
-   G('speaker').textContent=who
-   G('words').textContent=words
-   G('stepCount').textContent=(step+1)+' / '+part.frames.length
-   G('filmPrev').hidden=step===0
-   G('filmNext').textContent=step===part.frames.length-1&&replay?'목록으로':next
-   if(initial||document.activeElement===G('filmPrev')&&!step)G('filmNext').focus({preventScroll:true})
-   if(moving&&caption.animate)caption.animate([{opacity:0},{opacity:1}],{duration:185,easing:'ease-out'})
-   state.turning=false
+   if(img.decode)img.decode().then(reveal,()=>{
+     if(img.naturalWidth)return reveal()
+     if(layer.dataset.art===String(art)&&layer.isConnected)layer.replaceChildren(img)
+   })
+   else reveal()
  }
+ G('ripple').hidden=!glint
+ if(glint)G('ripple').style.cssText='--x:'+glint[0]+'%;--y:'+glint[1]+'%'
+ G('utterance').scrollTop=0
+ G('speaker').textContent=who
+ G('words').textContent=id===4&&q.loan&&step===0?'해솔 선생님이 인쇄소에서 연습으로 찍은 종이를 건네주셨다. 내 이름이 열 번이나 찍혀 있다. 이걸 만든 도동 인쇄소에 쪽지의 비밀이 있을까?':words
+ G('stepCount').textContent=(step+1)+' / '+part.frames.length
+ G('filmPrev').hidden=step===0
+ G('filmNext').textContent=step===part.frames.length-1&&replay?(movie.toCard?'카드로':'목록으로'):next
+ if(initial||document.activeElement===G('filmPrev')&&!step)G('filmNext').focus({preventScroll:true})
  warm(artURL(art))
  const upcoming=part.frames.slice(step+1).find(f=>artURL(f[0])!==artURL(art))
  if(upcoming)warm(artURL(upcoming[0]))
- if(!initial&&moving&&caption.animate&&caption.getAnimations){
-   state.turning=true
-   caption.getAnimations().forEach(a=>a.cancel())
-   const fade=caption.animate([{opacity:1},{opacity:0}],{duration:95,easing:'ease-in',fill:'forwards'})
-   fade.onfinish=()=>{fade.cancel();redraw()}
- }else redraw()
 }
 function moveFilm(delta){
- if(!movie||movie.turning)return
+ if(!movie)return
  if(movie.step+delta>=films[movie.id].frames.length)return leaveFilm()
  movie.step=Math.max(0,movie.step+delta)
  renderFilm()
 }
 function leaveFilm(){
  if(!movie)return
- const {id,replay}=movie
+ const {id,replay,toCard}=movie
  movie=null
+ if(replay&&toCard)return card()
  if(replay)return album()
  if(id===5)return film(6)
  d.classList.remove('story')
+ if(id>=8)return afterLate(id)
  if(id===2){station();return ending()}
  if(id===3){go2(-1);return drawerResult()}
  if(id===7){s.climbed=true;return station()}
@@ -788,23 +1290,23 @@ function leaveFilm(){
 function album(from){
  if(from)albumReturn=from
  movie=null
- show('묵해  ·  다시 보기','장면 다시보기','<div class="memories">'+[0,1,7,2,3,4,5,6].map(i=>{const f=films[i];return f.available()?
+ show('묵해  ·  다시 보기','장면 다시보기','<div class="memories">'+[0,1,7,2,3,4,5,6,8,9,10,11,12,13,14,15,16].map(i=>{const f=films[i];return f.available()?
  '<button onclick="film('+i+',0,true)"><span class="still">'+picture(i===4?8:f.frames[0][0])+'</span><b>'+f.name+'</b></button>':
- '<button disabled><span class="still">墨</span><b>'+(filmChapter(i)===1?'제1장':'제2장')+' · 미발견</b></button>'}).join('')+'</div><small>장면을 다시 보아도 수사 기록은 바뀌지 않습니다.</small>',btn('돌아가기','albumReturn()'),false)
+ '<button disabled><span class="still">墨</span><b>'+('제'+filmChapter(i)+'장')+' · 미발견</b></button>'}).join('')+'</div>',btn('돌아가기','albumReturn()'),false)
  d.classList.add('album')
 }
 function drawerResult(){
- show('보너스 해결','서랍 속의 두 번째 서명','<span class=stamp>자료 복원 완료</span><p>1900년 대한 제국 칙령 제41호에 나오는 석도는 독도를 가리킨다.</p><blockquote>내 이름 열 개와 강치 도장 하나. 이 종이를 인쇄소에 가져가 보자.</blockquote>',btn('제2장으로','enter2()')+btn('수첩에 기록된 단서 보기','book()'))
+ show('제1장 · 박물관','내 이름이 열 번이나!','<p>도동 인쇄소에서 만든 종이다. 앞면엔 강치가, 뒷면엔 내 이름이 줄줄이 찍혀 있다.</p><p>“선생님, 어젯밤 박물관에는 누가 있었어요?”<br>“밤에 일하는 직원이 마지막까지 있었어. 밤새 비 새는 곳을 막느라 아직 얘기를 못 나눴단다.”</p><blockquote>“이 인쇄소를 찾아가자. 내 친구를 찍은 도장도 거기 있을지 몰라.”</blockquote>',btn('제2장으로','enter2()')+btn('수첩에 기록된 단서 보기','book()'))
 }
 
 // 기존 두 장의 진행값은 그대로 읽고, 현재 장면과 수동 저장 세 칸만 별도로 관리한다.
 const placeKey='mukhae.where.v1',manualKey='mukhae.slot.v1.'
 const readValue=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 const putValue=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}}
-const hasProgress=()=>!!(s.begun||s.mail||s.cap||s.coin||s.end||q.intro||q.print||q.photo||q.rocks||q.done)
+const hasProgress=()=>!!(more.begun||s.begun||s.mail||s.cap||s.coin||s.end||q.intro||q.print||q.photo||q.rocks||q.done)
 let cursor=readValue(placeKey)||{chapter:q.intro?2:1},slotReturn=null,screen='title'
 function remember(pos){cursor={...pos,at:Date.now()};putValue(placeKey,cursor)}
-function snapshot(){return {version:1,first:s,second:q,where:cursor,at:Date.now()}}
+function snapshot(){return {version:1,first:s,second:q,more,where:cursor,at:Date.now()}}
 function slot(n){
  const v=readValue(manualKey+n)
  return v&&v.version===1&&v.first&&v.second&&v.where&&Number.isFinite(v.at)?v:null
@@ -812,6 +1314,7 @@ function slot(n){
 function describe(v){
  const {first:a,second:b,where:p}=v
  if(Number.isInteger(p.film)&&films[p.film])return films[p.film].name+' · '+(Number(p.step)+1)+'컷'
+ if(p.chapter>=3&&cases[v.more?.n])return '제'+cases[v.more.n][0]+'장 · '+cases[v.more.n][3]
  if(p.hill)return '제1장 · 전망대'+(a.end?' 조사 완료':a.viewed?' · 필름 확인':'')
  if(p.fog)return '제1장 · 도동항의 안개'
  if(p.chapter===2)return '제2장 · '+(places2[b.room]||places2[0])+' · '+(b.done?'해결':('증거 '+keys2.filter(k=>b[k]).length+'/3'))
@@ -821,8 +1324,9 @@ function dateLabel(at){return at?new Date(at).toLocaleString('ko-KR',{year:'nume
 function resume(){
  const p=cursor
  movie=null
- d.classList.remove('titleArt','story','album','storage')
+ d.classList.remove('titleArt','story','album','storage','bench')
  screen='field'
+ if(p.chapter>=3)return resumeLate(p)
  if(p.chapter===2)go2(Number.isInteger(q.room)&&places2[q.room]?q.room:0,false,Number.isInteger(p.film))
  else if(p.hill)return station()
  else go2(-1,false,Number.isInteger(p.film)||p.fog)
@@ -831,17 +1335,40 @@ function resume(){
 }
 function beginMenu(){
  if(!hasProgress()&&![1,2,3].some(slot))return fresh()
+ enterGame()
  screen='menu'
  const row=(t,n,f)=>btn(t+'<small>'+n+'</small>',f)
  show('묵해','게임시작','<div class="menuList">'+
  (hasProgress()?row('이어하기',describe(snapshot()),'resume()'):'')+
+ (cursor.chapter<3&&(q.done||more.begun)&&![5,6].includes(cursor.film)?row(lateTitle(),lateNames[task()[0]-3],'continueLate()'):'')+
  row('불러오기','수동 저장 기록 세 칸','storagePanel(false)')+
  row('장면 다시보기','프롤로그와 발견한 장면 다시 보기','album(beginMenu)')+
  (q.intro&&cursor.chapter!==2?row('제2장 이어하기','강치 도장의 비밀','enter2()'):'')+'</div>',btn('제목 화면','start()'),false)
 }
+let pendingDecision=null
+function askPlayer(title,body,label,action){
+ const box=G('decision')
+ if(box.open)return
+ G('askTitle').textContent=title
+ G('askBody').textContent=body
+ G('askAction').textContent=label
+ pendingDecision=action
+ box.showModal()
+}
+function finishDecision(yes){
+ const action=pendingDecision
+ pendingDecision=null
+ G('decision').close()
+ if(yes&&action)action()
+}
+G('decision').addEventListener('cancel',event=>{event.preventDefault();finishDecision(false)})
 function fresh(){
- if(hasProgress()&&!confirm('두 장의 자동 저장 기록을 초기화하고 프롤로그부터 시작할까요? 수동으로 저장한 세 칸은 그대로 남아요.'))return
- s={begun:true};q={};movie=null;screen='field'
+ if(hasProgress())return askPlayer('처음부터 시작할까요?', '지금까지의 자동 저장 기록은 사라져요.\n직접 저장한 기록 세 칸은 그대로 남아요.', '처음부터 시작', startNewGame)
+ startNewGame()
+}
+function startNewGame(){
+ enterGame()
+ more=readMore(null);saveLate();s={begun:true};q={};movie=null;screen='field'
  go2(-1,false,true);save2();film(0)
 }
 function storagePanel(playing=true,note=''){
@@ -851,40 +1378,373 @@ function storagePanel(playing=true,note=''){
    const v=slot(n)
    return '<div class="slot"><div><b>기록 '+n+'　'+(v?'':'비어 있음')+'</b>'+(v?'<small>'+describe(v)+'</small><small>'+dateLabel(v.at)+'</small>':'')+'</div><div class="act">'+(playing?btn('저장하기','writeSlot('+n+')'):'')+(v?btn('불러오기','restoreSlot('+n+')'):'<button disabled>불러오기</button>')+'</div></div>'
  }).join('')
- show('탐정 수첩',playing?'저장하기 · 불러오기':'불러오기','<div class="menuList">'+(hasProgress()?'<div class="slot auto"><div><b>자동 저장</b><small>'+describe(snapshot())+'</small></div>'+(!playing?btn('이어하기','resume()'):'')+'</div>':'')+list+'</div><div id="saveMsg" role="status">'+note+'</div><small>현재 기기의 이 브라우저에 두 장의 단서와 조사 위치를 함께 저장합니다.</small>',btn(playing?'현장으로':'돌아가기','slotReturn()')+(playing?btn('장면 다시보기','album(slotReturn)'):'')+btn('제목 화면','start()'),false)
+ show('탐정 수첩',playing?'저장하기 · 불러오기':'불러오기','<div class="menuList">'+(hasProgress()?'<div class="slot auto"><div><b>자동 저장</b><small>'+describe(snapshot())+'</small></div>'+(!playing?btn('이어하기','resume()'):'')+'</div>':'')+list+'</div><div id="saveMsg" role="status">'+note+'</div><small>저장 기록은 이 브라우저에 남습니다.</small>',btn(playing?'현장으로':'돌아가기','slotReturn()')+(playing?btn('장면 다시보기','album(slotReturn)'):'')+btn('제목 화면','start()'),false)
  d.classList.add('storage')
 }
-function writeSlot(n){
- if(slot(n)&&!confirm('기록 '+n+'을 지금 진행 상황으로 덮어쓸까요?'))return
+function writeSlot(n,approved=false){
+ if(slot(n)&&!approved)return askPlayer('기록 '+n+'에 저장할까요?','이 칸에 있던 기록은 지금 진행 상황으로 바뀌어요.','덮어쓰기',()=>writeSlot(n,true))
  const ok=putValue(manualKey+n,snapshot())
  storagePanel(true,ok?'기록 '+n+'에 저장했습니다.':'저장할 수 없습니다. 브라우저의 사이트 데이터 설정을 확인하세요.')
 }
-function restoreSlot(n){
+function restoreSlot(n,approved=false){
  const v=slot(n)
  if(!v){G('saveMsg').textContent='저장된 기록을 찾을 수 없습니다.';return}
- if(hasProgress()&&!confirm('기록 '+n+'을 불러오면 현재 자동 저장이 바뀝니다. 계속할까요?'))return
- s=v.first;q=v.second;remember(v.where);update();save2();resume()
+ if(hasProgress()&&!approved)return askPlayer('기록 '+n+'을 불러올까요?','지금 자동 저장된 내용은 불러온 기록으로 바뀌어요.','불러오기',()=>restoreSlot(n,true))
+ more=readMore(v.more);saveLate();s=v.first;q=v.second;remember(v.where);update();save2();resume()
 }
 function copyrightInfo(){
- show('묵해　/　墨海','저작권 및 출처','<p>© 2026 묵해 — 사라진 섬의 이름</p><p>이야기와 등장인물, 사건은 창작입니다. 배경과 인물 삽화는 생성형 AI를 활용해 제작했습니다. 실제 지형과 시설은 그림과 다를 수 있습니다.</p><p>학습 자료는 초등학교 6학년 사회과 학습 보완 자료 「소중한 우리 땅, 독도」를 참고했습니다. 교재의 권리는 해당 권리자에게 있습니다.</p><p>화면은 기기 기본 글꼴을 사용하며, 효과음은 브라우저에서 합성합니다.</p>',btn('제목 화면','start()')+btn('학습 자료 보기','sources()'),false)
+ show('묵해　/　墨海','저작권 및 출처','<p>© 2026 묵해 — 사라진 섬의 이름</p><p>이야기와 등장인물, 사건은 창작입니다. 배경과 인물 삽화는 생성형 AI를 활용해 제작했습니다. 실제 지형과 시설은 그림과 다를 수 있습니다.</p><p>참고 도서 「소중한 우리 땅, 독도」의 권리는 해당 권리자에게 있습니다. 독도의 위치와 섬 구성은 경상북도와 동북아역사재단의 공개 자료로 확인했습니다.</p><p>배경음악 〈파도가 돌아오는 골목〉과 항구의 물소리는 생성형 AI로 제작했습니다. 효과음은 브라우저에서 합성하며 글꼴은 기기 기본 글꼴을 사용합니다.</p>',btn('제목 화면','start()'),false)
 }
 function start(){
+ playingGame=false;playScore()
  movie=null;screen='title'
- show('바다 탐정단　/　제1·2장','<h1>사라진 섬의 이름</h1>','<button class="legal" onclick="copyrightInfo()">© 저작권 안내</button>','<button autofocus onclick="beginMenu()">게임시작</button>'+btn('새로하기','fresh()'),false)
+ show('바다 탐정단　/　제1~6장','<h1>사라진 섬의 이름</h1>','<button class="legal" onclick="copyrightInfo()">© 저작권 안내</button>','<button autofocus onclick="beginMenu()">게임시작</button>'+btn('새로하기','fresh()'),false)
 }
 d.addEventListener('cancel',e=>{
  e.preventDefault()
+ if(portraitScreen?.matches)return
  if(movie)return leaveFilm()
  if(d.classList.contains('album'))return albumReturn()
  if(d.classList.contains('storage'))return slotReturn()
  if(screen==='title'||screen==='menu'||screen==='load')return start()
+ if(d.classList.contains('bench'))return backLate()
  if(cursor.fog)remember({chapter:1})
  d.close()
 })
 
+// A single saveable investigation from the box in the archive to the last exhibition.
+const moreKey='mukhae.more.v1'
+const destinations=['도동항','마을 골목','전망대','독도 박물관','자료실','전시실']
+const cases=[
+ [3,4,14,'보존 상자','몽이의 친구가 상자에서 불렀어요. 램프로 얼룩을 살펴보세요.',64,43],
+ [3,4,15,'상자의 이름표','이름표를 제자리에 놓아 사진 서랍을 여세요.',56,48],
+ [3,2,16,'소라의 연락','사진 전체를 보려면 지도에서 전망대를 고르세요.'],
+ [4,2,17,'사진 확대기','두 카드의 제목과 도장을 찾으세요.',57,55],
+ [4,0,18,'닻 도장','닻 도장의 주인인 선장님을 만나러 도동항으로 가세요.'],
+ [4,0,19,'접힌 쪽지','쪽지를 펴고 찢어진 제목을 찾으세요.',45,57],
+ [4,0,18,'선장님의 기록','누가 글을 썼고, 왜 내 이름이 찍혔는지 알아보세요.',53,58],
+ [4,3,20,'사라진 먹선','사라진 첫 강치를 찾으러 독도 박물관으로 가세요.'],
+ [5,3,21,'강치 기록전','바위 사진을 보고 몽이의 질문에 답해 주세요.',55,58],
+ [5,3,20,'시험표 조각','강치 도장이 연한 쪽부터 세 조각을 이어 보세요.',45,59],
+ [5,3,20,'유리 빛판','빈칸에 얇은 종이를 올려 강치를 찾으세요.',56,59],
+ [5,5,23,'전시실 열쇠','친구를 구했어요. 독도 박물관의 전시실로 가세요.'],
+ [6,5,23,'전시대','비에 젖어 뒤섞인 카드를 전시대에 놓으세요.',38,62],
+ [6,5,23,'전시 지도','보존 상자에서 꺼낸 독도 이름표를 돌려놓으세요.',54,38],
+ [6,5,23,'작은 액자','몽이와 약속한 마지막 한 자리를 채우세요.',78,48],
+ [6,5,25,'나의 전시 카드','수사 완료　·　나의 전시 카드와 다른 결말을 볼 수 있어요.',57,50]
+]
+const travelSteps={2:10,4:11,7:12,11:14}
+const notes=[
+ '불빛으로 종이 끝을 찾았다. 검은 얼룩이 묻은 얇은 종이를 가방에 넣었다.',
+ '우산은 독도, 무릉은 울릉도의 옛 이름이다. 사진 서랍에서 17번 필름을 찾았다.',
+ '소라의 17호 사진을 뒤집자 인쇄물 두 장과 닻 도장이 보였다.',
+ '제목이 찢어지고 ‘그림’이라는 글자가 번져서, ‘거짓말을 찾아라’ 카드가 내가 쓴 쪽지처럼 보였다.',
+ '선장님이 문제를 썼고 인쇄소가 내 이름을 찍었다. 직원은 빗물을 피해 이름표를 옮겼다.',
+ '일본 어부들이 너무 많이 잡아서 강치가 사라졌다. 사진 한 장만으로는 그 사실을 알 수 없다.',
+ '서명 열 개, 또렷한 강치 아홉 마리. 가장 연하게 찍힌 1번 칸이 비었다.',
+ '검은 얼룩은 얇은 종이에 옮겨 찍힌 첫 번째 강치였다. 빗물을 타고 친구가 몽이를 불렀다.',
+ '옛 지리 기록과 안용복의 진술, 강치에 관한 자료를 제자리에 놓았다.',
+ '울릉도에서 동남쪽으로 87.4km 떨어진 독도에 이름표를 돌려놓았다.'
+]
+const earnedAt=[1,2,4,6,7,9,10,11,13,14]
+function readMore(v){
+ const base={begun:false,n:0,loc:4,seen:[],ending:null,z:{},h:0}
+ if(!v||!v.begun||!Number.isInteger(v.n)||!cases[v.n])return base
+ const m={...base,...v}
+ if(!Number.isInteger(m.loc)||!destinations[m.loc]||m.loc===5&&m.n<11)m.loc=cases[m.n][1]
+ if(!Array.isArray(m.seen))m.seen=[]
+ if(!m.z||typeof m.z!=='object')m.z={}
+ if(!Array.isArray(m.z.done))delete m.z.done
+ if(m.n===15&&![0,1].includes(m.ending))m.n=14
+ return m
+}
+let more=readMore(readValue(moreKey)),memoryOK=true
+const task=()=>cases[more.n]
+
+const lateTitle=()=>more.n===15?'전시 카드 보기':more.begun?'제'+task()[0]+'장 계속하기':'제3장 · 보존 상자 살피기'
+const nextDoor=()=>q.done||more.begun?btn(lateTitle(),'continueLate()','important'):''
+function saveLate(){memoryOK=putValue(moreKey,more);G('lateStatus').textContent=memoryOK?'':'저장 공간을 사용할 수 없습니다.'}
+function lateMark(work=false){
+ saveLate()
+ remember({chapter:task()[0],place:more.loc,task:more.n,work})
+}
+function continueLate(){
+ if(!q.done&&!more.begun)return
+ const first=!more.begun
+ more.begun=true
+ board()
+ if(first)return film(8)
+ if(more.n===15)return card()
+ if(travelSteps[more.n])return lateMap()
+}
+function resumeLate(p){
+ if(!more.begun)return go2(3)
+ const sceneTasks=[0,2,3,5,8,11,12,15,15]
+ const validFilm=Number.isInteger(p.film)&&p.film>=8&&sceneTasks[p.film-8]===more.n&&more.seen.includes(p.film)&&Number.isInteger(p.step)&&films[p.film]?.frames[p.step]
+ board(!validFilm)
+ if(validFilm)return film(p.film,p.step)
+ if(more.n===15)return card()
+ if(p.work&&more.loc===task()[1]&&!travelSteps[more.n])investigate()
+}
+function board(close=true){
+ movie=null;screen='field'
+ if(close)d.close()
+ document.querySelector('main').hidden=true;G('tour').hidden=true;G('late').hidden=false
+ const [ch,where,art,name,goal,x,y]=task()
+ const i=more.loc,local=i===where&&!travelSteps[more.n]
+ const bg=local?picture(art):i===5?picture(23):'<img class="widePlace" alt="'+destinations[i]+'" src="assets/'+['harbor','alley','lookout','museum','archive'][i]+'.webp">'
+ G('lateName').innerHTML='묵해 <i>'+['三','四','五','六'][ch-3]+'</i> '+lateNames[ch-3]
+ G('latePlace').textContent=destinations[i]
+ G('lateScene').innerHTML=bg+'<button class="pin2" style="left:'+(local?x:50)+'%;top:'+(local?y:55)+'%" onclick="investigate()"><span>'+(local?name:'지도 펼치기')+'</span></button>'
+ G('lateGoal').textContent=local||travelSteps[more.n]?goal:destinations[where]+'에서 '+name+' 조사로 돌아가세요.'
+ G('lateDo').textContent=local?(more.n===15?'전시 카드 보기':'조사하기'):'지도 보기'
+ syncSound()
+ if(close)lateMark()
+}
+function advance(n,scene){
+ more.n=n;more.z={};more.h=0
+ tone(true)
+ board(false);lateMark()
+ if(scene!==undefined)return film(scene)
+ if(travelSteps[n])return lateMap()
+ investigate()
+}
+function afterLate(id){
+ if(id>=15){more.seen=[...new Set([...more.seen,15,16])]}
+ board()
+ if(id>=15)return card()
+ if(id===9)return show('제3장 해결　·　필름 17호','해 지기 전에',mini(16)+'<p>흠집만 보던 사진에 카드가 두 장이나 찍혔다고? 전망대에서 사진 전체를 확인해 보자.</p>',btn('지도 열기','lateMap()')+btn('저장하기','storagePanel()')+btn('여기서 쉬기','start()'),false)
+ if(id===13)return lateMap()
+}
+function lateMap(){
+ const target=task()[1],i=more.loc
+ const marks=stops.map(([name,x,y],j)=>{
+   const here=i===j||(i===5&&j===3),goal=target===j||(target===5&&j===3)
+   return '<button class="place '+(goal&&!here?'goal':here?'here':'')+'" style="left:'+x+'%;top:'+y+'%" onclick="visit('+j+')">'+(target===5&&j===3?'<em>전시실</em>':here?'<em>현재 위치</em>':goal?'<em>다음 단서</em>':'')+'<b>'+name+'</b></button>'
+ }).join('')
+ show('울릉도　·　제'+task()[0]+'장','어디로 갈까?','<div class="chart"><img src="assets/atlas.webp" alt="울릉도 그림 지도">'+marks+'</div><p class="tripNote">'+(travelSteps[more.n]?task()[4]:'다음 조사　'+destinations[target]+' · '+task()[3])+'</p>',btn('지도 닫기','d.close()'),false)
+ d.classList.add('atlas')
+}
+function visit(i){
+ if(i===3&&more.n>=11)return show('독도 박물관','열쇠로 안쪽 문을 연다',mini(23)+'<p>빛판을 지나 복도 끝에 작은 전시실이 있다. 몽이가 문틈에 코를 들이밀었다.</p>',btn('전시실로','visit(5)')+btn('빛판 앞에 머물기','stayMuseum()')+btn('지도로','lateMap()'),false)
+ more.loc=i
+ if(travelSteps[more.n]&&task()[1]===i)return advance(more.n+1,travelSteps[more.n])
+ board()
+}
+function stayMuseum(){more.loc=3;board()}
+function lateNotes(){
+ const recent=notes.map((t,i)=>more.n>=earnedAt[i]?t:'').filter(Boolean).reverse()
+ const thread=more.n>=11?'몽이의 친구는 첫 번째로 찍힌 강치였다. 젖은 종이를 말려 구했으니 이제 전시해 주자.':more.n>=7?'도둑은 없었다. 선장님의 문제가 쪽지로 보였던 거다. 이제 몽이와 약속한 친구를 찾자.':'이름표는 직원이 빗물을 피해 옮겼다. 내 이름이 찍힌 종이와 몽이의 친구는 어떻게 이어질까?'
+ const start=more.n===15?'이름표를 돌려놓고 두 강치와의 약속을 지켰다.':thread
+ const history=recent.length>2?'<details><summary>먼저 찾은 단서</summary>'+recent.slice(2).map(t=>'<p>'+t+'</p>').join('')+'</details>':''
+ show('수사 기록　·　제'+task()[0]+'장','도윤의 수첩','<p>'+start+'</p>'+recent.slice(0,2).map(t=>'<p>◇ '+t+'</p>').join('')+history+(more.n<15?'<blockquote>'+task()[4]+'</blockquote>':''),btn('현장으로','d.close()')+btn('장면 다시보기','album(lateNotes)')+btn('이전 장 조사','go2(3)'),false)
+}
+function mini(id,inner='',cls=''){return '<div class="scenePic '+cls+'">'+picture(id)+inner+'</div>'}
+function card(){
+ albumReturn=card
+ const both=more.ending===1
+ show('묵해　·　수사 완료','한도윤의 전시 카드',mini(both?22:25)+'<h3>'+(both?'같은 목도리':'첫 번째 강치')+'</h3>'+(suspectList[q.guess]?'<p>처음 의심한 사람 · <b>'+suspectList[q.guess][0]+'</b>　→　진짜 범인 · <b>비와 바람</b></p>':'')+'<p>'+(both?'“한쪽 끝을 조금 길게 그렸더니 멀리 떨어져 있던 둘이 함께 따뜻해졌어요.”':'“다시 보니까, 처음부터 여기 있었다.”')+'</p>',btn('다른 전시 보기','film('+(both?15:16)+',0,true,true)')+btn('장면 다시보기','album(card)')+btn('수사 수첩','lateNotes()')+btn('제목 화면','start()'),false)
+}
+
+const riddles={
+ 0:['뚜껑의 못을 기준으로 두 봉우리와 얼룩을 비교해 봐.','오른쪽 홈을 비춘 다음 들뜬 모서리를 눌러 봐.'],
+ 1:['이름표 뒤에 숨은 사진을 꺼내 보자.','글자가 거꾸로 보이면 판을 뒤집어 봐.'],
+ 3:['필름 번호 17이 거꾸로 보여.','좌우를 뒤집고 왼쪽 종이 윗부분과 오른쪽 도장을 확인해.'],
+ 5:['접힌 가운데를 눌러서 펼쳐 봐.','접힌 가운데를 눌러서 펼쳐 봐.'],
+ 6:['본문을 쓴 사람과 맨 아래 찍힌 이름이 다를 수 있어.','선장님이 문제를 쓰고 인쇄소가 내 이름을 찍었어. 직원은 이름표를 왜 옮겼지?'],
+ 8:['옛 기록, 지금의 분류, 사진, 그림이 각각 어디까지 알려 줄까?','사진은 오늘의 모습이야. 옛날 강치 이야기는 기록에서 찾자.'],
+ 9:['글씨는 열 개인데 강치는 아홉 마리야.','1~3, 4~7, 8~10 순서로 이어 봐.'],
+ 10:['그림이 없는 칸에 얇은 종이를 올리고 불을 켜자.','첫 칸을 비추고 목도리가 없는 작은 강치를 찾아봐.'],
+ 12:['전시를 위해 쓴 문제지는 어느 칸에 놓을까?','옛날 책에는 섬 이름이, 17호 카드에는 선장님의 문제가 있어.'],
+ 13:['울릉도에서 출발해. 북쪽은 위, 동쪽은 오른쪽이야.','동남쪽은 오른쪽 아래야.'],
+ 14:['어떤 모습을 친구들에게 가장 보여 주고 싶어?','두 전시 모두 사건을 해결해. 나중에 다른 전시도 볼 수 있어.']
+}
+function helpLate(){
+ if(!riddles[more.n]||more.loc!==task()[1])return investigate()
+ investigate();hintLate()
+}
+function respond(t){
+ const area=G('answerLate');area.textContent=t
+ if(d.scrollHeight>d.clientHeight)d.scrollTop=d.scrollHeight
+}
+const sorting=()=>more.n===6&&currentQuestion()===undefined&&more.z.explained&&!more.z.count&&(more.z.tl||0)<5
+function hintLate(){
+ if(sorting()){const k=more.z.tl||0;respond('몽이　'+(more.h++?'‘'+nightEvents[k][0]+'’를 골라 봐.':nightEvents[k][1]||'이제 마지막 하나만 남았어!'));saveLate();return}
+ const j=currentQuestion()
+ if(more.n===1&&!more.z.flip)return respond('몽이　글자가 거꾸로야. 투명판을 뒤집어 봐.')
+ if(j!==undefined){
+  const q=lessons[more.n][j]
+  respond('몽이　'+(more.h++?('‘'+q[3][q[4]]+'’를 골라 봐.'):q[6]))
+  saveLate();return
+ }
+ if(lessons[more.n]&&!(more.n===1&&!more.z.flip))return respond('몽이　다 맞혔어! 아래 첫 번째 버튼을 눌러서 계속하자.')
+ const z=more.z,hints=more.n===5&&z.open?(!z.lie?['거리는 나침반으로, 보이는지는 소라의 사진으로 확인했지.','소라의 사진에는 독도가 찍혀 있었어. 절대 안 보인다는 말은?']:!z.word?['주문서에는 ‘강치 OO과 그걸 그린 사람의 이름’이라고 적혀 있었어.','도윤이가 박물관에 보낸 건 강치 그림이야.']:['소라의 사진 왼쪽 카드 맨 위에 있던 글씨를 떠올려 봐.','틀린 말을 찾는 놀이니까 제목은 ‘거짓말을 찾아라’야.']):riddles[more.n]
+ if(hints){respond('몽이　'+hints[Math.min(more.h++,1)]);saveLate()}
+}
+function work(title,body,actions=''){
+ const needsHint=!lessons[more.n]||currentQuestion()!==undefined||sorting()
+ show('제'+task()[0]+'장　/　'+task()[3],title,body+'<div id="answerLate" role="status"></div>',actions+(needsHint?btn('힌트','hintLate()'):'')+btn('현장으로','backLate()'),false)
+ d.classList.add('bench');lateMark(true)
+}
+function backLate(){d.close();lateMark()}
+function amend(v){Object.assign(more.z,v);investigate()}
+// 한 번에 한 단서씩 확인한다. 기존 수첩에 저장된 번호는 그대로 사용한다.
+const lessons={
+ 1:[
+  ['우산','옛날 책에 ‘우산과 무릉, 두 섬은 멀지 않아 맑은 날 서로 보인다’고 적혀 있다. 독도의 동쪽 섬에서 가장 높은 봉우리 이름도 <b>우산</b>봉이다.','‘우산’ 이름표는 지금의 어느 섬에 붙일까?',['울릉도','독도'],1,'우산은 독도의 옛 이름이야.','우산봉은 어느 섬에 있는 봉우리였지? 봉우리 이름에 옛 이름이 남아 있어.'],
+  ['무릉','“맑은 날 서로 보이는 두 섬 중 하나는 찾았어. 그럼 남은 섬은 어디지?”','‘무릉’은 지금 어느 섬일까?',['울릉도','독도'],0,'무릉은 울릉도의 옛 이름이야.','우산은 독도였어. 옛날 책에 함께 나온 섬은 또 어디일까?'],
+  ['동도','“독도를 크게 보면 서쪽에 서도, 동쪽에 동도가 있어.”','독도 모형에서 동도는 어느 쪽일까?',['왼쪽 · 서쪽','오른쪽 · 동쪽'],1,'동도는 독도의 동쪽에 있는 섬이야.','‘동도’의 동은 동쪽이야. 위가 북쪽이면 오른쪽이 동쪽이지.']
+ ],
+ 6:[
+  ['첫 번째 결론','쪽지의 글은 고동철 선장님이 썼다.','이 사실을 알려 주는 증거는 무엇일까?',['초승달 흠집이 있는 인쇄판','카드에 찍힌 닻 도장','박물관 직원의 일지'],1,'닻 도장 덕분에 글을 쓴 선장님을 찾았다.','선장님과 이어지는 증거여야 해. 선장님만 가진 물건이 뭐였지?'],
+  ['두 번째 결론','쪽지의 ‘한도윤’은 내가 직접 쓴 게 아니다.','이 사실을 알려 주는 증거는 무엇일까?',['카드에 찍힌 닻 도장','박물관 직원의 일지','초승달 흠집이 있는 인쇄판'],2,'인쇄판이 내 이름을 찍었다.','내 이름을 똑같이 여러 번 찍을 수 있는 도구가 있었어.'],
+  ['세 번째 결론','이름표는 도둑맞은 게 아니라 비를 피해 옮겨졌다.','이 사실을 알려 주는 증거는 무엇일까?',['박물관 직원의 일지','초승달 흠집이 있는 인쇄판','카드에 찍힌 닻 도장'],0,'직원이 이름표를 빗물에서 지켰다.','어젯밤 박물관에서 일어난 일이 적힌 곳을 떠올려 봐.']
+ ],
+ 8:[
+  ['바위 사진','소라가 오늘 찍은 바위 사진에는 강치가 보이지 않는다.','이 사진 한 장만 보고 알 수 있는 건 뭘까?',['강치는 한 번도 없었다','이 사진에 강치가 없다','모든 강치가 사라졌다'],1,'사진은 그때 그곳의 모습만 보여 준다.','카메라에 담기지 않은 다른 바위까지 알 수 있을까?'],
+  ['옛날 독도 이야기','독도에는 강치가 무리 지어 살았다. 1900년대 초, 일본 어부들이 가죽과 기름을 얻으려고 강치를 잡기 시작했다. 한 해에 3천 마리쯤 잡은 때도 있었다.','독도에서 강치가 사라진 까닭은?',['사람들이 너무 많이 잡아서','바위가 작아져서','사진을 찍어서'],0,'사람들이 강치를 너무 많이 잡았다.','한 해에 몇 마리나 잡았는지 다시 읽어 봐. 남은 강치는 어떻게 됐을까?'],
+  ['동물 기록 카드','강치 옆에 ‘절멸’이라고 적혀 있다. 그 밑에는 ‘오랫동안 여러 바다를 조사했지만 살아 있는 강치를 찾지 못함’이라고 쓰여 있다.','‘절멸’은 무슨 뜻일까?',['다른 섬으로 갔다','잠깐 보이지 않는다','한 마리도 남지 않았다'],2,'절멸은 한 마리도 남지 않았다는 뜻이다.','사진 한 장이 아니라 여러 바다를 오래 조사했대. 그런데도 못 찾았다면?'],
+  ['내 그림','나는 혼자 있는 강치가 추울까 봐 목도리를 그려 줬다.','목도리를 한 강치는 어디에서 왔을까?',['도윤이의 상상','오늘 찍은 사진','옛날의 사냥 기록'],0,'몽이는 도윤이의 그림에서 태어났다.','몽이의 목도리를 그려 준 사람은 누구였지?']
+ ],
+ 12:[
+  ['옛날 책에 남은 두 섬','『세종실록』 지리지에는 ‘우산’과 ‘무릉’이 나온다.','이 책은 어느 전시대에 놓을까?',['강치 이야기','독도와 울릉도의 옛 이름','전시용 수수께끼'],1,'책에는 두 섬의 옛 이름이 남았다.','보존 상자에서 맞췄던 두 이름을 떠올려 봐.'],
+  ['안용복이 남긴 말','1696년 안용복은 일본에 가서 울릉도와 독도 문제로 항의했다고 말했다. 이 말은 『숙종실록』에 남아 있다.','이 기록은 어느 전시대에 놓을까?',['독도를 지키려고 애쓴 사람','강치의 생김새','전시용 수수께끼'],0,'안용복은 울릉도와 독도 문제로 항의했다.','두 섬을 지키려고 일본까지 간 사람의 이야기야.'],
+  ['강치 이야기','독도 바위에 모여 살던 강치는 일본 어부들이 가죽과 기름을 얻으려고 너무 많이 잡아 사라졌다.','이 설명은 어느 전시대에 놓을까?',['섬의 옛 이름','여객선 타는 법','강치가 사라진 까닭'],2,'강치가 사라진 이유를 알렸다.','사람들이 강치를 많이 잡으면 무슨 일이 생길까?'],
+  ['17호 인쇄물','‘거짓말을 찾아라’는 선장님이 이번 전시를 위해 만든 문제다.','이 종이는 어디에 놓을까?',['옛날 책','직접 풀어 보는 수수께끼','강치 사진'],1,'선장님의 문제는 수수께끼 자리에 놓았다.','선장님은 어린이들이 이 문제를 직접 풀기를 바라셨지.']
+ ]
+}
+const pageOrder={1:[0,1,2],6:[0,1,2],8:[0,1,2,3],12:[0,1,2,3]}
+function currentQuestion(){
+ const n=more.n, done=more.z.done||[]
+ return pageOrder[n]?.find(i=>!done.includes(i))
+}
+function displayPanel(){
+ const n=more.n,z=more.z,all=lessons[n],j=currentQuestion()
+ if(j===undefined){
+  if(n===6&&!z.explained)return work('선장님이 못다 한 이야기',mini(19)+'<p>“장난꾸러기 도둑이 남긴 편지에서 거짓말을 찾는 놀이란다. 네 그림을 넣었으니 맨 아래에 네 이름도 찍었지.”</p><p>“어제저녁 카드 두 장을 박물관에 갖다 놓았어. 그런데 밤에 비바람이 들이쳤지. 집게로 집었던 윗부분이 그때 찢어졌나 보다. 한 장은 부두까지 날아와 내가 주웠단다.”</p>',btn('어젯밤 일을 순서대로 맞추기','amend({explained:true})'))
+  if(n===6)return timeline()
+  const [title,body,b]=({
+   1:['사진이 나왔다!','우산은 지금의 독도, 무릉은 지금의 울릉도야. 동도는 독도의 동쪽에 있어.','필름 꺼내기'],
+   8:['“그럼 나도 자세히 봐 줘.”','“사진에 안 보인다고 처음부터 없었던 건 아니구나.” 몽이가 시험표의 빈칸을 톡톡 쳤다. “여기도 다시 볼까?”','시험표 펼치기'],
+   12:['전시 준비가 거의 끝났다','“도윤아, 벽을 봐. 우리가 처음 찾으러 온 독도 이름표를 이제 돌려놓을 수 있어!”','지도 앞으로']
+  })[n]
+  return work(title,'<blockquote>'+body+'</blockquote>'+(n===1?'<p>이름표가 딱 맞자 작은 서랍이 열렸다. 안에는 사진이 찍힌 필름이 한 장 있었다.</p>':''),btn(b,n===1?'advance(2,9)':'advance('+(n+1)+')'))
+ }
+ const [label,tip,prompt,options]=all[j]
+ const prev=z.last,good=all[prev]&&z.done?.includes(prev)?'<div class="rightAnswer">✓ '+all[prev][5]+'</div>':''
+ let art='',step=''
+ if(n===1){
+  step=j===2?'두 번째 · 독도 모형':'첫 번째 · 옛 이름표'
+  if(j===2)art='<div class="isletPair"><span>서쪽</span><svg viewBox="0 0 230 64" aria-label="북쪽이 위인 독도 모형" role="img"><path d="M0 50H230M10 56H220" stroke="#568a89" stroke-dasharray="16 6"/><path fill="#476e63" d="M18 48L30 36 37 20 44 25 55 9 68 17 76 37 95 48Z M139 48L157 32 168 30 178 24 185 34 201 39 210 48Z"/></svg><span>동쪽</span></div>'
+ }else step=({6:'증거 맞추기',8:'몽이의 질문',12:'전시 준비'})[n]
+ const count=all.length-pageOrder[n].filter(k=>!(z.done||[]).includes(k)).length
+ const body='<div class="clueCard"><div class="clueCaption">'+step+'　·　'+(count+1)+' / '+all.length+'</div>'+good+'<blockquote><b>'+label+'</b>　'+tip+'</blockquote>'+art+'<div class="evidence single">'+options.map((t,k)=>btn(t,'answerQuestion('+n+','+j+','+k+')')).join('')+'</div></div>'
+ work(prompt,body)
+}
+// 흩어진 증거를 하룻밤의 사건으로 다시 세운다. 전부 앞에서 직접 확인한 일이다.
+const nightEvents=[
+ ['인쇄소에서 카드 두 장을 찍어 말렸다.','아직 카드가 만들어지지 않았어. 소라의 사진은 언제 찍었지?'],
+ ['선장님이 카드를 박물관에 갖다 놓았다.','카드가 박물관에 있어야 바람에 날릴 수 있어.'],
+ ['비가 새자 직원이 이름표를 떼어 옮겼다.','지도에 빈자리가 생기려면 그 전에 무슨 일이 있어야 할까?'],
+ ['바람에 날린 카드가 지도의 빈자리에 붙었다.','선생님이 발견하려면 쪽지가 먼저 붙어 있어야 해.'],
+ ['해솔 선생님이 쪽지를 보고 내게 전화했다.','']
+]
+function timeline(){
+ const k=more.z.tl||0
+ work(k>4?'도둑은 처음부터 없었다':'그날 밤, 무슨 일이 있었을까?',(k?'<ol class="nightLog">'+nightEvents.slice(0,k).map(e=>'<li>'+e[0]+'</li>').join('')+'</ol>':'<p>먼저 일어난 일부터 하나씩 눌러 보자.</p>')+
+ (k<5?'<div class="evidence nightPick">'+[3,0,4,2,1].filter(i=>i>=k).map(i=>btn(nightEvents[i][0],'recall('+i+')')).join('')+'</div>':'<p>아무도 거짓말하지 않았다. 비와 바람이 우연히 ‘도둑의 쪽지’를 만든 거였다!</p><blockquote>몽이　“첫 번째 수수께끼는 풀었어! 이제 내 친구를 찾아 줘.”</blockquote>'),k>4?btn('몽이의 친구는 어디에?','amend({count:true})'):'')
+}
+function recall(i){
+ const k=more.z.tl||0
+ if(i!==k)return respond('몽이　'+nightEvents[k][1])
+ more.h=0;amend({tl:k+1})
+}
+function answerQuestion(n,j,k){
+ if(n!==more.n||j!==currentQuestion())return
+ const question=lessons[n][j]
+ if(question[4]!==k)return respond('몽이　'+question[6])
+ more.h=0
+ amend({done:[...(more.z.done||[]),j],last:j,pick:null})
+}
+function sealInk(scarf=false){
+ return '<svg viewBox="0 0 110 78" aria-hidden="true"><path fill="currentColor" d="M5 58Q14 56 21 61Q32 41 50 39Q62 35 63 21C62 2 84 1 91 14Q110 17 99 25L89 29Q91 59 70 64Q67 75 52 74L55 65Q38 68 23 66Q10 76 6 70L13 64Z"/><circle cx="83" cy="15" r="2.4" fill="#fff6df"/><path d="M73 45Q70 56 56 65M94 22l10 6m-11-4 6 7" stroke="#f9e6c8" fill="none" stroke-width="1.8"/>'+(scarf?'<path d="M63 28L88 34L86 42L64 37L42 54L39 45L56 34Z" fill="#52a4aa" stroke="#244e58"/>':'')+'</svg>'
+}
+function slipGroup(i){
+ const range=[[1,2,3],[4,5,6,7],[8,9,10]][i]
+ return '<span class="inkStrip">'+range.map(j=>'<span><em style="opacity:'+(j===1?0:.18+j*.079)+'">'+sealInk()+'</em>'+j+'</span>').join('')+'</span>'
+}
+function sequence(i){
+ if(i!==(more.z.seq||0))return respond('더 작은 번호가 먼저야. 아직 남은 조각 중 첫 숫자가 가장 작은 걸 골라 봐.')
+ amend({seq:i+1})
+}
+function locate(x,y,label,call,cls=''){
+ return '<button class="target '+cls+'" style="left:'+x+'%;top:'+y+'%" onclick="'+call+'">'+label+'</button>'
+}
+function investigate(){
+ const z=more.z,n=more.n
+ if(n===15)return card()
+ if(more.loc!==task()[1]||travelSteps[n])return lateMap()
+ if(n===0){
+  const p=z.lamp||0,x=[33,51,68][p]
+  work('움직이는 그림자',mini(14,'<div class="beam" style="--lamp:'+x+'%"></div><i class="droplet" style="left:'+x+'%"></i>'+(p===2?locate(68,62,'종이 귀퉁이','advance(1)'):''))+'<p>램프를 옮겨서 살짝 들린 종이 귀퉁이를 찾아보자.</p><div class="evidence">'+['왼쪽','가운데','오른쪽'].map((t,i)=>btn(t,'amend({lamp:'+i+'})',p===i?'sel':'')).join('')+'</div>')
+ }else if(n===1&&!z.flip){
+  work('거꾸로 된 글자',mini(15,'<b class="reverseTag">우산　 무릉　 동도</b>')+'<p>종이를 살짝 떼어 보니 검은 얼룩뿐이다. 가방에 잘 넣어 두었다.</p><p>그 밑에 사진 서랍이 있다. ‘이름표를 맞추면 열립니다.’ 그런데 투명판에 글자가 거꾸로 보인다!</p>',btn('투명판 뒤집기','amend({flip:true})'))
+ }else if(n===3){
+  const inner='<b class="serial">17</b>'+(z.flip?locate(42,39,z.band?'✓ 제목':'＋ 윗줄','amend({band:true})')+locate(76,67,z.anchor?'✓ 닻':'＋ 도장','amend({anchor:true})'):'')
+  work('창에 비친 두 장',mini(17,inner,z.flip?'':'mirrored')+'<p>'+(z.flip?'두 종이에 남은 흔적을 각각 눌러 보세요.':'“17이라고 썼는데, 숫자가 왜 이렇지?”')+'</p>'+(z.band?'<p>왼쪽　<b>거짓말을 찾아라</b>라고 쓴 띠가 있다.</p>':'')+(z.anchor?'<p>오른쪽　<b>닻 도장</b>이다. 항구에서 받은 봉투에도 똑같은 도장이 있었다. 고동철 선장님의 도장이다!</p>':''),!z.flip?btn('좌우 뒤집기','amend({flip:true})'):z.band&&z.anchor?btn('지도에서 선장 찾기','advance(4)'):'')
+ }else if(n===5){
+  // 접힌 곳 → 틀린 문장 → 번진 글자 → 찢어진 제목. 사라진 네 군데를 차례로 되살린다.
+  const far='독도는 울릉도에서 87.4 km 떨어져 있다.',never='맑은 날에도 울릉도에서는 절대 보이지 않는다.'
+  const middle=!z.open?btn('접힌 가운데 펼치기','amend({open:true})'):!z.lie?btn(far,`respond('이 거리로 나침반이 열렸잖아. 맞는 말이야. 다른 문장을 살펴보자.')`)+btn(never,'amend({lie:true})'):'<p>'+far+'<br><span class="wrongLine">'+never+'</span></p>'
+  const ask=!z.open?'첫 줄과 내 이름 사이에 접힌 자국이 있다. 무슨 말이 숨어 있을까?':!z.lie?'독도에 대한 문장이 두 개 나왔다. 우리가 찾은 증거와 다른 문장을 눌러 보자.':!z.word?'소라의 사진에는 독도가 찍혀 있었다. 일부러 틀린 말을 넣은 카드다! 그럼 <b>이름 앞의 번진 두 글자</b>는 뭘까? 인쇄소 주문서를 떠올려 보자.':'‘그림 한도윤’. 내가 쓴 글이 아니라 내가 그린 그림이라는 뜻이었다! 마지막으로 <b>찢어진 제목</b>을 골라 붙이자.'
+  const choices=!z.lie?'':!z.word?btn('범인',`respond('범인의 이름을 찍어 달라고 인쇄소에 주문했을까? 주문서에는 누구의 이름을 찍으라고 했지?')`)+btn('그림','amend({word:true})')+btn('편지',`respond('편지를 쓴 적은 없잖아. 도윤이가 박물관에 보낸 건 뭐였지?')`):btn('나의 고백',`respond('사진 속 왼쪽 카드에는 다른 글씨가 있었어. 틀린 문장이 왜 들어 있을까?')`)+btn('거짓말을 찾아라','advance(6)')+btn('독도 가는 길',`respond('길을 알려 주는 말은 없어. 틀린 문장이 왜 들어 있을까?')`)
+  work('사라진 부분을 되살려라','<small>전시 지도에서 발견한 쪽지</small><div class="restore"><div class="manuscript"><b>✂　제목이 찢어진 자리</b><p>내가 이름표를 가져갔다.</p>'+middle+'<p style="text-align:right">— '+(z.word?'<b>그림</b>':'■■')+' 한도윤</p></div><div><p>'+ask+'</p>'+(choices?'<div class="evidence">'+choices+'</div>':'')+'</div></div>')
+ }else if(n===6&&z.count){
+  work('이름 열 개, 강치는 몇 마리?', '<small>'+(s.extra?'서랍에서 찾은 시험표':'해솔 선생님이 건넨 시험표 사본')+'</small><p>몽이가 인쇄소에서 강치를 열 번 찍어 본 종이를 내밀었다. “도윤아, 이름은 열 개인데 강치도 열 마리야?”</p><div class="joined">'+[0,1,2].map(slipGroup).join('')+'</div><p>“아홉 마리뿐이야. 첫 번째 강치가 없어!”</p><blockquote>몽이　“상자에서 떼어 낸 얇은 종이에 얼룩이 있었지? 첫 칸에 대 보자. 박물관에 종이 밑에서 빛을 비추는 빛판이 있어!”</blockquote>',btn('박물관 찾기','advance(7)'))
+ }else if(lessons[n])displayPanel()
+ else if(n===9){
+  const seq=z.seq||0
+  work('강치가 빠진 칸을 찾아라','<p>시험표가 너무 길어서 세 조각으로 접혀 있다. 숫자가 작은 쪽부터 눌러서 펼쳐 보자.</p><div class="joined">'+([0,1,2].slice(0,seq).map(slipGroup).join('')||'첫 조각을 골라 주세요.')+'</div><div class="evidence parts">'+[2,0,1].filter(i=>i>=seq).map(i=>btn(slipGroup(i)+'●'.repeat(i+1),'sequence('+i+')')).join('')+'</div>'+(seq===3?'<p>먹이 가장 연한 첫 칸에만 그림이 없다.</p>':''),seq===3?btn('상자에서 찾은 종이 꺼내기','advance(10)'):'')
+ }else if(n===10){
+  if(!z.on)return work('먹선이 이어지는 칸','<p>상자에서 찾은 종이를 강치가 없는 칸에 올려 보자.</p><div class="evidence proof">'+[1,2,3].map(j=>btn('<span style="opacity:'+(j===1?(z.laid ? .42 : 0):.5)+'">'+sealInk()+'</span>'+j+'번 칸',j===1?'amend({laid:true})':`respond('여긴 이미 강치가 보여. 빈칸을 찾아볼까?')`,j===1&&z.laid?'sel':'')).join('')+'</div>'+(z.laid?'<p>번진 먹물이 빈칸에 쏙 들어맞는다!</p>':''),z.laid?btn('빛판 켜기','amend({on:true})'):'')
+  work('누가 나를 불렀을까?','<p>종이 밑에서 빛을 비추자 검은 얼룩이 강치 얼굴로 보였다. 몽이에게 그려 준 목도리가 이 강치에게는 없다. 그쪽에 손을 대 보자.</p><div class="evidence proof lit">'+btn(sealInk(true)+'내가 그린 몽이',`respond('이건 목도리를 맨 몽이야. 옆에서 소리가 나.')`)+btn(sealInk()+'종이에 남은 강치','advance(11,13)')+'</div>')
+ }else if(n===13){
+  work('독도 이름표를 돌려놓자','<p>울릉도에서 동남쪽으로 87.4 km. 독도 이름표가 들어갈 자리를 눌러 주세요.</p><div class="seaMap"><svg viewBox="0 0 400 232" aria-hidden="true"><path d="M200 116L76 49M200 116L322 49M200 116L76 185M200 116L322 185" fill="none" stroke="#34595c" stroke-dasharray="4 5"/><path fill="#738962" stroke="#40665b" d="M170 107L194 85L212 92L223 86L230 110L215 128L190 130L172 121Z"/></svg><strong>↑ 북</strong><b>울릉도</b>'+['북서','북동','남서','남동'].map((t,i)=>locate(i%2?81:19,i<2?21:80,t+'쪽',i===3?'advance(14)':`respond('북쪽이 위야. 울릉도에서 오른쪽 아래로 가 보자.')`)).join('')+'</div>')
+ }else if(n===14){
+  work('마지막 액자에는 뭘 걸까?',mini(23,'<b class="exhibitLabel">독도</b>')+'<p>“도윤아, 어떤 그림을 걸어 줄래?”</p><div class="evidence">'+['첫 번째 강치만 걸기','두 강치를 함께 걸기'].map((t,i)=>btn(t,'amend({choice:'+i+'})',z.choice===i?'sel':'')).join('')+'</div>'+(z.choice===undefined?'':'<blockquote>'+(z.choice?'두 친구가 목도리 하나를 나눠 두르게 그릴래.':'옅은 그림이 잘 보이게 흰 종이를 받칠래.')+'</blockquote>'),z.choice===undefined?'':btn('이 그림으로 전시하기','finishExhibit()'))
+ }
+}
+function finishExhibit(){
+ const e=more.z.choice
+ if(more.n!==14||![0,1].includes(e))return
+ more.ending=e
+ advance(15,15+e)
+}
+
 warm('assets/night.webp')
 if(typeof requestIdleCallback==='function')requestIdleCallback(()=>['atlas','tide','secret'].forEach(x=>warm('assets/'+x+'.webp')))
 update();start();
+if(portraitScreen){
+ const turn=G('turn')
+ turn.addEventListener('cancel',event=>event.preventDefault())
+ function orientGame(){
+  if(portraitScreen.matches){
+   if(!turn.open)turn.showModal()
+  }else if(turn.open){
+   turn.close()
+
+  }
+  playScore()
+ }
+ if(portraitScreen.addEventListener)portraitScreen.addEventListener('change',orientGame)
+ else portraitScreen.addListener(orientGame)
+ window.addEventListener('pageshow',orientGame)
+ window.addEventListener('resize',()=>{
+  if(portraitScreen.matches!==turn.open)orientGame()
+
+ })
+ orientGame()
+}
 
 </script>
 </body>
