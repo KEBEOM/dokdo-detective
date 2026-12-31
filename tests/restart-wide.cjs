@@ -95,6 +95,7 @@ assert.equal(run('openings.length'),run('films.length'))
 for(let i=0;i<17;i++){run('movie=null;d.classList.remove("story");film('+i+',0,true)');assert.equal(G('opening').hidden,false);assert(G('openingWhen').textContent.startsWith('10월'));run('moveFilm(1)');assert.equal(G('opening').hidden,true)}
 run('movie=null;d.classList.remove("story");film(0,3,true)');assert.notEqual(G('opening').hidden,false)
 assert(run('films[0].frames.some(f=>f[2].includes("하나뿐인 이름표"))'))
+assert(run('Object.entries(cues).every(([f,m])=>Object.entries(m).every(([k,n])=>films[f].frames[k]&&typeof sfx[n]==="function"))'))
 // 같은 원화를 같은 구도로 연달아 보여 주는 컷이 없어야 한다.
 for(let i=0;i<17;i++)assert.equal(run(`films[${i}].frames.findIndex((f,k,a)=>k&&f[0]===a[k-1][0]&&JSON.stringify(shots[${i}]?.[k])===JSON.stringify(shots[${i}]?.[k-1]))`),-1,'repeated picture in film '+i)
 assert(run('Object.values(shots).every(m=>Object.values(m).every(x=>!x.prop||props[x.prop]().length))'))
