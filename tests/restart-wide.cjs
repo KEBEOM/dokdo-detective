@@ -99,6 +99,9 @@ assert(run('Object.entries(cues).every(([f,m])=>Object.entries(m).every(([k,n])=
 // 같은 원화를 같은 구도로 연달아 보여 주는 컷이 없어야 한다.
 for(let i=0;i<17;i++)assert.equal(run(`films[${i}].frames.findIndex((f,k,a)=>k&&f[0]===a[k-1][0]&&JSON.stringify(shots[${i}]?.[k])===JSON.stringify(shots[${i}]?.[k-1]))`),-1,'repeated picture in film '+i)
 assert(run('Object.values(shots).every(m=>Object.values(m).every(x=>!x.prop||props[x.prop]().length))'))
+// 장 이름은 장마다 한 번만 나온다.
+let parts=[];for(let i=0;i<16;i++){run('movie=null;d.classList.remove("story");film('+i+',0,true)');if(G('openingPart').textContent)parts.push(G('openingPart').textContent)}
+assert.deepEqual(parts,['프롤로그','제2장','제3장','제4장','제5장','제6장','에필로그'])
 console.log('PASS openings')
 // 도장 강치에게 목도리가 있는 인쇄기 컷은 쓰지 않는다. 직원의 의심 기록은 옛 저장에 없어도 된다.
 assert(run('films.every(f=>f.frames.every(x=>x[0]!==9))'));assert.equal(run('artURL(26)'),'assets/archive.webp')
