@@ -90,6 +90,15 @@ for(const [n,z,want] of [[5,{open:true},'두 개 나왔다'],[6,{done:[0,1,2]},'
  store['mukhae.more.v1']=JSON.stringify({begun:true,n,loc:0,seen:[8,9,10,11],ending:null,z,h:0})
  store['mukhae.where.v1']=JSON.stringify({chapter:4,place:0,task:n,work:true});reload();text(want)
 }
+// 모든 컷씬은 도입 화면으로 시작하고, 중간부터 이어 볼 때는 바로 장면이 나온다.
+assert.equal(run('openings.length'),run('films.length'))
+for(let i=0;i<17;i++){run('movie=null;d.classList.remove("story");film('+i+',0,true)');assert.equal(G('opening').hidden,false);assert(G('openingWhen').textContent.startsWith('10월'));run('moveFilm(1)');assert.equal(G('opening').hidden,true)}
+run('movie=null;d.classList.remove("story");film(0,3,true)');assert.notEqual(G('opening').hidden,false)
+assert(run('films[0].frames.some(f=>f[2].includes("하나뿐인 이름표"))'))
+// 같은 원화를 같은 구도로 연달아 보여 주는 컷이 없어야 한다.
+for(let i=0;i<17;i++)assert.equal(run(`films[${i}].frames.findIndex((f,k,a)=>k&&f[0]===a[k-1][0]&&JSON.stringify(shots[${i}]?.[k])===JSON.stringify(shots[${i}]?.[k-1]))`),-1,'repeated picture in film '+i)
+assert(run('Object.values(shots).every(m=>Object.values(m).every(x=>!x.prop||props[x.prop]().length))'))
+console.log('PASS openings')
 // 도장 강치에게 목도리가 있는 인쇄기 컷은 쓰지 않는다. 직원의 의심 기록은 옛 저장에 없어도 된다.
 assert(run('films.every(f=>f.frames.every(x=>x[0]!==9))'));assert.equal(run('artURL(26)'),'assets/archive.webp')
 console.log('PASS older chapter 4 saves')
