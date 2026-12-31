@@ -35,8 +35,12 @@ function boot(dir,block=false){
  run=s=>vm.runInContext(s,context)
  run(src.split('<script>')[1].split('</script>')[0])
 }
-const text=(t,id='d')=>assert((id==='d'&&run('typeof movie!=="undefined"&&!!movie')?G('words').textContent:G(id).textContent).includes(t),t+' missing on '+G(id).textContent)
+// 나눠 보기 화면에서는 찾는 글이나 버튼이 나올 때까지 다음 쪽으로 넘긴다.
+const leafTo=t=>{if(G('d').innerHTML.includes('leafCount'))run('turnPage(-9)');while(!G('d').innerHTML.replace(/<[^>]+>/g,'').includes(t)&&G('d').innerHTML.includes('turnPage(1)'))run('turnPage(1)')}
+const text=(t,id='d')=>{if(id==='d')leafTo(t);return textNow(t,id)}
+const textNow=(t,id='d')=>assert((id==='d'&&run('typeof movie!=="undefined"&&!!movie')?G('words').textContent:G(id).textContent).includes(t),t+' missing on '+G(id).textContent)
 function click(t,id='d'){
+ if(id==='d')leafTo(t)
  if(t==='이전'&&run('typeof movie!=="undefined"&&!!movie'))return run('moveFilm(-1)')
  if(t==='건너뛰기'&&run('typeof movie!=="undefined"&&!!movie'))return run('leaveFilm()')
  const b=Array.from(G(id).innerHTML.matchAll(/<button\b[^>]*onclick="([^"]+)"[^>]*>([\s\S]*?)<\/button>/g)).find(m=>m[2].includes(t))
