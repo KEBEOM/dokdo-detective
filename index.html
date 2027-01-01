@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preload" as="image" href="assets/night.webp">
+<meta name="theme-color" content="#142523">
+<meta name="description" content="독도의 사라진 이름표를 찾는 어린이 추리 게임">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="묵해">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/icon-180.png">
 <title>묵해 | 사라진 섬의 이름</title>
 <link rel="preload" href="assets/fonts/hahmlet-500.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -724,6 +734,74 @@ button{touch-action:manipulation}
 #decision p{line-height:1.55;margin:12px 0 18px;font-size:16px;white-space:pre-line}
 #decision nav{display:flex;gap:10px;flex-wrap:wrap;justify-content:end}
 #decision button{min-height:44px;padding:8px 15px}
+
+/* ---------- 휴대폰 · 태블릿 ---------- */
+html,body{overscroll-behavior:none}
+body{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* 옆으로 밀 때 브라우저의 뒤로 가기가 함께 실행되지 않게 한다. */
+html,body,body *{touch-action:pan-y pinch-zoom}
+button,a,select,label,canvas{-webkit-tap-highlight-color:transparent}
+body #foggy{touch-action:none}
+@media (pointer:coarse){
+ body,dialog{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+ button:active{filter:brightness(.9)}
+ #turnHelp{display:none}
+ #turn #turnButton{margin-top:18px;min-height:50px;padding:10px 24px;font-size:18px;background:#faf1df;color:#1d3a35}
+ #turn #turnButton[hidden]{display:none}
+}
+/* 휴대폰: 엄지로 누르기 쉬운 크기 */
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){
+ button:not(.portrait2):not(.target):not(.glint):not(.place):not(.pin),select{min-height:42px!important}
+ #d:not(.story) .sheet>nav button,#decision button{font-size:15px!important;padding-inline:13px!important}
+ #d.titleArt .sheet>nav:last-child{margin-top:20px!important;padding-top:0!important}
+ #d.titleArt .sheet>nav button{min-height:46px!important;font-size:17px!important;min-width:112px}
+ .filmHead button{min-width:44px}
+ #d.story .line nav button{min-height:46px!important}
+ #d.story #filmNext{min-height:50px!important;font-size:16px}
+ #d.story #words{font-size:clamp(16px,2.1vw,19px)}
+}
+@media (pointer:coarse) and (orientation:landscape) and (min-height:360px) and (max-height:520px){
+ button:not(.portrait2):not(.target):not(.glint):not(.place):not(.pin),select{min-height:44px!important}
+}
+/* 태블릿: 멀리서 봐도 읽히는 크기 */
+@media (pointer:coarse) and (orientation:landscape) and (min-width:900px) and (min-height:600px){
+ body{font-size:19px}
+ header strong{font-size:25px!important}
+ header button,footer button,#late header button,#late footer button{min-height:52px;font-size:17px;padding:9px 17px}
+ footer,#late footer,footer span,#late footer span,#goal{font-size:19px!important}
+ .desk .spot span,.desk .pin2 span,.place b,.pin b{font-size:18px!important}
+ #d:not(.story):not(.titleArt):not(.atlas){width:min(86vw,860px);max-width:min(86vw,860px);padding:28px 34px;font-size:20px}
+ #d:not(.story):not(.titleArt):not(.atlas) .sheet{max-width:none}
+ #d:not(.story) .sheet p,#d:not(.story) blockquote,#d .todo,#decision p{font-size:20px;line-height:1.65}
+ #d:not(.story):not(.titleArt) h2,#decision h2{font-size:29px}
+ #d:not(.story) .sheet>small{font-size:16px}
+ #d:not(.story) button:not(.target):not(.portrait2),#d select,#decision button{min-height:54px;font-size:18px;padding:10px 20px}
+ #d .menuList small{font-size:16px}
+ #d .nightLog{font-size:18px}
+ #d .leafCount{font-size:17px}
+ #d.titleArt nav button{min-width:150px;min-height:60px;font-size:21px}
+ #d .target.tap{font-size:19px}
+ #d.story #words{font-size:clamp(21px,2.2vw,28px)}
+ #d.story #speaker{font-size:19px}
+ #d.story .line nav button{min-height:56px;font-size:19px;padding-inline:24px}
+ #d.story #filmNext{min-width:min(34vw,360px);font-size:21px}
+ .filmHead button{min-width:50px;min-height:50px;font-size:18px}
+ input[type=range]{height:38px}
+ #d input[type=checkbox]{width:28px;height:28px}
+}
+@media (pointer:coarse) and (orientation:landscape) and (min-width:900px) and (min-height:600px) and (max-height:790px){
+ #d:not(.story):not(.titleArt):not(.atlas){padding:14px 28px}
+ #d:not(.story):not(.titleArt):not(.atlas) .sheet>nav:last-child{bottom:-14px}
+ #d:not(.story) button:not(.target):not(.portrait2),#d select{min-height:50px;padding-block:7px}
+ #d #foggy{max-height:52vh;width:auto;max-width:100%}
+ #d.story #words{font-size:21px;line-height:1.55}
+ #d:not(.story) .sheet p,#d:not(.story) blockquote,#d .todo{font-size:18.5px;line-height:1.55;margin-block:7px}
+ #d:not(.story):not(.titleArt) h2{font-size:25px;margin-block:2px 6px}
+}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:385px){
+ #d:not(.story) .sheet p{margin-block:3px}
+ #d:not(.story):not(.titleArt) .sheet>nav:last-child{margin-top:4px;padding-block:3px}
+}
 </style>
 </head>
 <body>
@@ -807,6 +885,7 @@ button{touch-action:manipulation}
   </svg>
   <h2 id="turnTitle">가로 화면으로 돌려 주세요</h2>
   <p id="turnHelp">컴퓨터에서는 창을 가로로 넓혀 주세요.</p>
+  <button id="turnButton" onclick="bigScreen(true)" hidden>가로로 크게 보기</button>
  </div>
 </dialog>
 <script>
@@ -921,7 +1000,7 @@ function play(name){
  if(!audio||typeof AudioContext==='undefined')return
  try{
   ctx=ctx||new AudioContext()
-  if(ctx.state==='suspended')ctx.resume()
+  if(ctx.state!=='running')ctx.resume()
   if(!sfxOut){sfxOut=ctx.createGain();sfxOut.gain.value=.34;sfxOut.connect(ctx.destination)}
   sfx[name]()
  }catch{}
@@ -1667,7 +1746,32 @@ function resume(){
  if(Number.isInteger(p.film)&&films[p.film]?.frames[p.step])return film(p.film,p.step)
  if(p.fog)fog()
 }
+// ---- 휴대폰 · 태블릿 ----
+const touchDevice=typeof matchMedia==='function'&&!!matchMedia('(pointer:coarse)').matches
+const installed=()=>['fullscreen','standalone'].some(m=>matchMedia('(display-mode:'+m+')').matches)||!!navigator.standalone
+let installAsk=null,askedFull=false
+// 전체 화면이 되는 기기는 바로 키우고, 안 되는 기기(아이폰)는 홈 화면에 추가하는 방법을 알려 준다.
+async function bigScreen(quiet=false){
+ const root=document.documentElement,open=root.requestFullscreen||root.webkitRequestFullscreen
+ if(open){
+  try{
+   await open.call(root,{navigationUI:'hide'})
+   try{await screen.orientation?.lock?.('landscape')}catch{}
+   return
+  }catch{}
+ }
+ if(!quiet)installHelp()
+}
+// 안드로이드에서는 게임을 시작할 때 한 번만 전체 화면으로 바꾼다. 직접 나가면 다시 바꾸지 않는다.
+function autoFull(){
+ if(!touchDevice||askedFull||!/Android/i.test(navigator.userAgent||'')||document.fullscreenElement||installed())return
+ askedFull=true;bigScreen(true)
+}
+function installHelp(){
+ show('화면 크게 보기','앱처럼 쓰는 방법','<ol class="todo"><li>브라우저의 공유 버튼을 눌러요.</li><li>‘홈 화면에 추가’를 눌러요.</li><li>홈 화면의 묵해 아이콘으로 시작해요.</li></ol><p>주소창이 사라져서 그림이 더 커져요. 아이폰과 아이패드에서는 새 게임으로 시작해요.</p>',(installAsk?btn('지금 추가하기','installAsk.prompt();installAsk=null'):'')+btn('돌아가기','beginMenu()'),false)
+}
 function beginMenu(){
+ autoFull()
  if(!hasProgress()&&![1,2,3].some(slot))return fresh()
  enterGame()
  screen='menu'
@@ -1677,7 +1781,7 @@ function beginMenu(){
  (cursor.chapter<3&&(q.done||more.begun)&&![5,6].includes(cursor.film)?row(lateTitle(),lateNames[task()[0]-3],'continueLate()'):'')+
  row('불러오기','직접 저장한 기록 세 칸','storagePanel(false)')+
  row('장면 다시보기','프롤로그와 발견한 장면 다시 보기','album(beginMenu)')+
- (q.intro&&cursor.chapter!==2?row('제2장 이어하기','강치 도장의 비밀','enter2()'):'')+'</div>',btn('제목 화면','start()'),false)
+ (q.intro&&cursor.chapter!==2?row('제2장 이어하기','강치 도장의 비밀','enter2()'):'')+(touchDevice&&!installed()&&!document.fullscreenElement?row('화면 크게 보기','주소창을 숨기고 그림을 크게','bigScreen()'):'')+'</div>',btn('제목 화면','start()'),false)
 }
 let pendingDecision=null
 function askPlayer(title,body,label,action){
@@ -1701,6 +1805,7 @@ function fresh(){
  startNewGame()
 }
 function startNewGame(){
+ autoFull()
  enterGame()
  more=readMore(null);saveLate();s={begun:true};q={};movie=null;screen='field'
  go2(-1,false,true);save2();film(0)
@@ -2081,6 +2186,34 @@ if(portraitScreen){
 
  })
  orientGame()
+}
+
+if(touchDevice&&typeof window!=='undefined'){
+ // 손가락을 떼도 버튼에 마우스 올림 색이 남지 않게 한다.
+ if(matchMedia('(hover:none)').matches){
+  const clean=rules=>{for(let i=rules.length-1;i>=0;i--){const r=rules[i]
+   if(r.selectorText?.includes(':hover')){const rest=r.selectorText.split(',').filter(x=>!x.includes(':hover'));if(rest.length)r.selectorText=rest.join(',');else{(r.parentRule||r.parentStyleSheet).deleteRule(i);continue}}
+   else if(r.cssRules?.length&&!r.selectorText)clean(r.cssRules)}}
+  try{for(const sheet of document.styleSheets)clean(sheet.cssRules)}catch{}
+ }
+ // 컷씬과 나눠 보기 화면은 왼쪽으로 밀면 다음, 오른쪽으로 밀면 이전.
+ let from=null
+ d.addEventListener('touchstart',e=>{from=e.touches.length===1&&!e.target.closest('input,select,canvas,.opening')?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true})
+ d.addEventListener('touchend',e=>{
+  if(!from)return
+  const dx=e.changedTouches[0].clientX-from.x,dy=e.changedTouches[0].clientY-from.y;from=null
+  if(Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*2)return
+  const step=dx<0?1:-1
+  if(movie){if(G('opening').hidden&&(step<0||movie.step<films[movie.id].frames.length-1))moveFilm(step)}
+  else if(leaf&&(step<0?leaf.at:leaf.at<leaf.parts.length-1))turnPage(step)
+ },{passive:true})
+ if(G('turnButton'))G('turnButton').hidden=!document.documentElement.requestFullscreen||!/Android/i.test(navigator.userAgent)
+}
+// 화면을 내렸다가 돌아오면 멈췄던 효과음 장치를 다시 켠다.
+document.addEventListener?.('visibilitychange',()=>{if(!ctx)return;try{document.hidden?ctx.suspend():audio&&ctx.resume()}catch{}})
+if(typeof window!=='undefined'){
+ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installAsk=e})
+ if(location.protocol==='https:'&&'serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))
 }
 
 </script>
